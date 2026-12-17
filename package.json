@@ -1,0 +1,13 @@
+{
+  "name": "quiet-garden",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A calm learning game for young autistic children.",
+  "scripts": {
+    "test": "node --test --test-concurrency=1 tests/*.test.cjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.10.2",
+    "playwright": "1.63.0"
+  }
+}

@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiet Garden</title>
+<meta name="claude:search" content="Quiet Garden is a calm learning game for young children with six gentle activities: naming feelings, sorting by colour and shape, ordering daily routines, finishing patterns, choosing kind words and a breathing exercise. Levels adjust to the child, a Next button waits after each answer, hints glow after two tries, and each finished activity grows a flower in an illustrated garden. It has a feelings check-in, a progress view and settings for grown-ups, read-aloud and no timers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--sky:light-dark(#cfe6ef,#1b2a44);--sky2:light-dark(#eaf4f2,#2a3b5a);
+--hill:light-dark(#a9cf95,#3c5a49);--hill2:light-dark(#8dbd7b,#2f4a3c);--soil:light-dark(#b98d68,#5c4535);
+--bg:light-dark(#f7fbf8,#14202e);--card:light-dark(#ffffff,#1e2d40);--ink:light-dark(#24363d,#e8f0ef);--soft:light-dark(#4f6369,#b4c6ca);
+--line:light-dark(#d7e5e2,#33475e);--lav:light-dark(#6a58b8,#b3a6ee);--lavbg:light-dark(#ece8fb,#2d2a4d);--onlav:light-dark(#fff,#1b1838);
+--sun:light-dark(#f4c75a,#f1e6b8);--leaf:#3f7d39;--good:light-dark(#3f7d39,#7fc777);--ongood:light-dark(#fff,#10240e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,"Atkinson Hyperlegible",sans-serif;font-weight:600;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:4px solid var(--lav);outline-offset:3px}
+.band{padding-block:clamp(20px,3vw,40px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(5vw,16px);background:var(--sky)}
+header h1{font-size:clamp(28px,4vw,40px)}
+.pill{min-height:48px;padding:10px 18px;border-radius:999px;background:var(--card);border:2px solid var(--line);font-weight:700}
+.pill.main,.opt.main{background:var(--lav);border-color:var(--lav);color:var(--onlav)}
+#garden{display:block;width:100%;height:auto;background:var(--sky)}
+.check{background:var(--sky2);padding-block:20px}
+.check h2{font-size:clamp(24px,3vw,30px);margin-bottom:12px}
+.feelrow{display:flex;flex-wrap:wrap;gap:10px}
+.feelrow button{display:flex;align-items:center;gap:8px;min-height:56px;padding:6px 16px 6px 8px;border-radius:999px;background:var(--card);border:2px solid var(--line);font-weight:700;font-size:18px}
+.feelrow button[aria-pressed=true]{border-color:var(--lav);box-shadow:0 0 0 3px var(--lav)}
+.feelrow svg{width:44px;height:44px}
+#feelout:not(:empty){display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:14px;font-size:19px}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.act{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center;text-align:left;padding:16px;border-radius:22px;background:var(--card);border:2px solid var(--line);min-height:104px}
+.act:hover{border-color:var(--lav)}
+.act h3{font-size:24px}.act p{margin:2px 0 0;color:var(--soft);font-size:16px}
+.act svg{width:72px;height:72px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 12px;color:var(--lav);font-weight:700;font-size:15px;margin-top:4px}
+.notes{background:var(--lavbg)}
+.notes h2{font-size:clamp(26px,3vw,34px);margin-bottom:12px}
+.notes h3{font-size:22px;margin:28px 0 10px}
+.notes ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:8px 28px;padding:0;margin:0;list-style:none}
+.notes li{padding:10px 0;border-top:2px solid var(--line)}
+.notes b{font-family:Fredoka,sans-serif;font-weight:600}
+.prog{display:grid;gap:2px}
+.prow{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) minmax(0,12em);gap:6px 16px;align-items:center;padding:10px 0;border-top:2px solid var(--line)}
+.prow small{color:var(--soft);font-size:15px}
+.track{height:14px;border-radius:7px;background:var(--card);overflow:hidden}
+.track i{display:block;height:100%;background:var(--lav);border-radius:7px}
+@media(max-width:620px){.prow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.prow .track{grid-column:1/-1;order:3}}
+.empty{color:var(--soft)}
+/* play */
+#play{min-height:100%;display:none;flex-direction:column}
+body.playing #home{display:none}body.playing #play{display:flex}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px max(5vw,16px);background:var(--sky)}
+.bar h2{font-size:clamp(24px,3vw,32px);flex:1 0 auto}
+#goNext{min-width:200px}
+.count{font-weight:700;color:var(--soft)}
+.lvl{font-weight:700;color:var(--ink);font-size:16px;white-space:nowrap}
+.dots{display:flex;flex-wrap:wrap;gap:8px}.dots i{width:18px;height:18px;border-radius:50%;background:var(--card);border:2px solid var(--soft)}
+.dots i.on{background:var(--good);border-color:var(--good)}.dots i.now{border-color:var(--lav);border-width:4px}
+.stage{flex:1;display:flex;flex-direction:column;align-items:center;gap:20px;padding:24px max(5vw,16px) 40px;text-align:center;outline:none}
+.helper{display:flex;align-items:center;gap:12px;max-width:640px;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:10px 18px 10px 10px;text-align:left;font-size:19px;min-height:72px}
+.helper svg{width:56px;height:56px;flex:none}
+.q{font-family:Fredoka,sans-serif;font-size:clamp(24px,3.4vw,34px);font-weight:500;max-width:720px;margin:0}
+.story{font-family:Fredoka,sans-serif;font-size:clamp(26px,4vw,38px);font-weight:500;max-width:620px;margin:0;padding:28px 32px;border-radius:28px;background:var(--sky2);border:3px solid var(--line)}
+.rule{display:inline-flex;align-items:center;gap:10px;margin:0;padding:10px 22px;border-radius:999px;background:var(--lav);color:var(--onlav);font:600 clamp(22px,3vw,28px) Fredoka,sans-serif}
+.opts{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;max-width:860px}
+.opt{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:64px;min-width:140px;padding:12px 22px;border-radius:20px;background:var(--card);border:3px solid var(--line);font-size:21px;font-weight:700}
+.opt:hover{border-color:var(--lav)}
+.opt.gone,.basket.gone{opacity:.35;pointer-events:none}
+.opt.right{background:var(--good);border-color:var(--good);color:var(--ongood)}
+.hint{border-color:var(--lav)!important;box-shadow:0 0 0 5px var(--lavbg),0 0 0 9px var(--lav);animation:glow 1.8s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 5px var(--lavbg),0 0 0 13px var(--lav)}}
+.mini{width:40px;height:40px;flex:none}
+.big{width:min(240px,60vw);height:auto}
+.item{width:min(170px,44vw);height:auto}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;max-width:860px}
+.shape{width:clamp(42px,10vw,64px);height:auto;aspect-ratio:1}
+.tail{display:flex;gap:10px;align-items:center}
+.seq.long{gap:8px}.seq.long .shape,.seq.long .slot{width:clamp(34px,7.4vw,58px)}
+.slot{width:clamp(42px,10vw,64px);aspect-ratio:1;border-radius:16px;border:3px dashed var(--soft);display:grid;place-items:center;font:600 30px Fredoka,sans-serif;color:var(--soft)}
+.baskets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:min(640px,100%)}
+.basket{padding:12px 6px 14px;border-radius:24px;border:3px solid var(--line);background:var(--card);font-weight:700;font-size:18px;min-height:120px}
+.basket.right{border-color:var(--good);box-shadow:0 0 0 4px var(--good)}
+.basket svg{width:100%;max-width:120px;height:auto;display:block;margin:0 auto 4px}
+.steps{display:grid;gap:10px;width:min(560px,100%)}
+.step{display:grid;grid-template-columns:44px 1fr;align-items:center;gap:12px;min-height:60px;padding:10px 16px;border-radius:18px;border:3px dashed var(--line);text-align:left;font-size:20px}
+.step.done{border-style:solid;border-color:var(--good);background:var(--card)}
+.step span{font:600 24px Fredoka,sans-serif;color:var(--soft)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;width:min(720px,100%)}
+.cards .opt{width:100%}
+.breath{width:min(300px,70vw);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,var(--sky2),var(--sky));border:4px solid var(--lav)}
+.breath div{width:45%;aspect-ratio:1;border-radius:50%;background:var(--lav);opacity:.85;transition:transform 4s ease-in-out}
+.breath.in div{transform:scale(2)}
+.btxt{font:600 clamp(28px,4vw,40px) Fredoka,sans-serif;min-height:1.3em;margin:0}
+.win h2{font-size:clamp(32px,5vw,48px)}
+.win svg{width:min(260px,70vw);height:auto}
+dialog{border:0;border-radius:24px;padding:24px;background:var(--card);color:var(--ink);width:min(480px,92vw)}
+dialog::backdrop{background:rgb(20 32 46/.5)}
+dialog h2{font-size:30px;margin-bottom:14px}
+.set{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:2px solid var(--line);font-size:18px}
+.set select{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.set input{width:28px;height:28px;accent-color:var(--lav)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+body.still *{transition:none!important;animation:none!important}
+</style>
+</head>
+<body>
+<div id="home">
+  <header>
+    <h1>Quiet Garden</h1>
+    <button class="pill" id="openSet">Grown-up settings</button>
+  </header>
+  <svg id="garden" viewBox="0 0 1200 420" role="img" aria-label="Your garden. Each finished activity grows a flower in its patch."></svg>
+  <section class="band check" aria-labelledby="checkH"><div class="wrap">
+    <h2 id="checkH">How do you feel right now?</h2>
+    <div class="feelrow" id="feelrow"></div>
+    <div id="feelout" aria-live="polite"></div>
+  </div></section>
+  <section class="band" aria-label="Activities"><div class="wrap">
+    <div class="acts" id="acts"></div>
+  </div></section>
+  <section class="band notes" aria-labelledby="notesH"><div class="wrap">
+    <h2 id="notesH">For grown-ups</h2>
+    <ul>
+      <li><b>Feelings</b>: reading faces and naming emotions. At level 3 the child works out a feeling from a story alone.</li>
+      <li><b>Sorting</b>: colour, then shape, then switching rules between the two, which builds flexible thinking.</li>
+      <li><b>My routines</b>: putting everyday steps in order. At level 3 one card does not belong and is left out.</li>
+      <li><b>Patterns</b>: spotting what comes next, from simple pairs to longer patterns with lookalike choices.</li>
+      <li><b>Kind words</b>: what to say when sharing, asking for help or needing a break. At level 3 the child also says how the other person might feel.</li>
+      <li><b>Breathing</b>: five slow breaths, growing from three to five seconds each.</li>
+    </ul>
+    <p style="max-width:68ch;color:var(--soft)">There are no timers and no buzzers. After each right answer the game waits for the child to press Next, so nothing moves on by surprise, and sounds start quiet and can be turned up or off. A wrong choice fades so the child can try again, and after two tries the right answer glows. Levels move up when most answers are right the first time and down when a round is hard; you can lock a level in settings. Number keys 1 to 4 pick answers. Progress is kept only on this device. This game supports, and does not replace, the work of therapists and teachers.</p>
+    <h3>Progress</h3>
+    <div class="prog" id="prog"></div>
+    <h3>Recent check-ins</h3>
+    <div id="checks"></div>
+  </div></section>
+</div>
+
+<div id="play">
+  <div class="bar">
+    <button class="pill" id="home-btn">Back to garden</button>
+    <h2 id="ptitle"></h2>
+    <span class="lvl" id="plvl"></span>
+    <span class="count" id="count"></span>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+  </div>
+  <main class="stage" id="stage" tabindex="-1"></main>
+</div>
+
+<dialog id="setDlg" aria-labelledby="setH">
+  <h2 id="setH">Grown-up settings</h2>
+  <label class="set">Read words aloud <input type="checkbox" id="sSpeak"></label>
+  <label class="set">Soft sounds <input type="checkbox" id="sSound"></label>
+  <label class="set">Sound level
+    <select id="sVol"><option value="soft">Quiet</option><option value="normal">Normal</option></select></label>
+  <label class="set">Wait for a Next button <input type="checkbox" id="sWait"></label>
+  <label class="set">Turn off movement <input type="checkbox" id="sStill"></label>
+  <label class="set">Questions per activity
+    <select id="sRounds"><option value="3">3</option><option value="5">5</option><option value="8">8</option></select></label>
+  <label class="set">Level
+    <select id="sLock"><option value="auto">Adjusts to the child</option><option value="1">Always level 1</option><option value="2">Always level 2</option><option value="3">Always level 3</option></select></label>
+  <div class="set"><span>Start again: clear flowers, levels and progress</span><button class="pill" id="sReset">Clear all</button></div>
+  <div class="row" style="justify-content:flex-end;margin-top:12px;max-width:none"><button class="pill main" id="sClose">Done</button></div>
+</dialog>
+<div class="sr" aria-live="polite" id="live"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const KEY='quiet-garden-v1';
+let S={stars:{},speak:false,sound:true,still:false,rounds:5,vol:'soft',wait:true,lock:'auto',level:{},stats:{},checkins:[]};
+function load(d){
+  if(d&&typeof d==='object')Object.assign(S,d);
+  for(const k of['stars','level','stats'])if(!S[k]||typeof S[k]!=='object'||Array.isArray(S[k]))S[k]={};
+  if(!Array.isArray(S.checkins))S.checkins=[];
+  if(!['auto','1','2','3'].includes(String(S.lock)))S.lock='auto';S.lock=String(S.lock);
+  if(![3,5,8].includes(+S.rounds))S.rounds=5;
+  if(!['soft','normal'].includes(S.vol))S.vol='soft';
+  S.wait=S.wait!==false;
+}
+try{load(JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){load()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+window.claude?.hot?.snapshot?.(()=>S);
+
+let cur=null,round=0,miss=0,rmiss=0,first=0,bt;
+const QG=window.QG={fast:!!window.__QG_FAST,target:null,get S(){return S},get cur(){return cur},get round(){return round},get rmiss(){return rmiss}};
+const D=ms=>QG.fast?5:ms;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.random()*a.length|0];
+const cap=x=>x[0].toUpperCase()+x.slice(1);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- sound + speech ---------- */
+let ac;
+function tone(f,at,len,vol,type='sine'){
+  const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.06);g.gain.exponentialRampToValueAtTime(.0008,t+len);
+  o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len+.1);
+}
+function chime(kind){
+  if(!S.sound||QG.fast)return;
+  const k=kind===true?'good':kind===false?'soft':kind,v=S.vol==='normal'?1:.55;
+  try{ac=ac||new AudioContext();ac.resume?.();
+    if(k==='good')[523,659,784].forEach((f,i)=>tone(f,i*.12,.6,.1*v));
+    else if(k==='soft')tone(440,0,.5,.035*v);
+    else{ /* gentle music-box tune for finishing */
+      [[523,0],[659,.2],[784,.4],[1047,.6],[880,.95],[1047,1.15]].forEach(([f,a])=>{tone(f,a,.9,.09*v);tone(f*2,a,.5,.015*v,'triangle')});
+      [523,659,784].forEach(f=>tone(f,1.45,2.2,.035*v));
+    }}catch(e){}
+}
+function say(t){$('live').textContent=t;if(!S.speak)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.85;u.pitch=1.1;speechSynthesis.speak(u)}catch(e){}}
+
+/* ---------- drawings ---------- */
+function pip(mood='happy',size=56){
+  const m={happy:'M36 60 Q50 70 64 60',think:'M40 63 L60 61',proud:'M34 58 Q50 76 66 58'}[mood]||'M36 60 Q50 70 64 60';
+  return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" aria-hidden="true">
+  <ellipse cx="50" cy="94" rx="30" ry="5" fill="#000" opacity=".12"/>
+  <path d="M50 10 C80 10 92 38 90 60 C88 84 70 92 50 92 C30 92 12 84 10 60 C8 38 20 10 50 10Z" fill="#9fd3c7"/>
+  <path d="M20 70 C24 86 40 92 50 92 C70 92 86 84 90 62 C80 80 60 86 40 82 C30 80 24 76 20 70Z" fill="#7cbcae"/>
+  <ellipse cx="38" cy="26" rx="14" ry="7" fill="#fff" opacity=".45"/>
+  <path d="M46 10 C44 2 52 0 54 6" stroke="#5f9e57" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="58" cy="5" rx="7" ry="4" fill="#5f9e57"/>
+  <circle cx="38" cy="46" r="5" fill="#24363d"/><circle cx="62" cy="46" r="5" fill="#24363d"/><circle cx="39.5" cy="44.5" r="1.6" fill="#fff"/><circle cx="63.5" cy="44.5" r="1.6" fill="#fff"/>
+  <ellipse cx="28" cy="57" rx="6" ry="3.5" fill="#f4a3a8" opacity=".7"/><ellipse cx="72" cy="57" rx="6" ry="3.5" fill="#f4a3a8" opacity=".7"/>
+  <path d="${m}" stroke="#24363d" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`;
+}
+const FACES={
+  happy:{eyes:'dot',brow:'M28 30 Q36 26 44 30 M56 30 Q64 26 72 30',mouth:'M32 62 Q50 80 68 62',story:'Sam got a present from a friend.'},
+  sad:{eyes:'dot',brow:'M28 32 Q38 24 44 26 M56 26 Q62 24 72 32',mouth:'M34 72 Q50 60 66 72',story:'Sam dropped their ice cream.',tear:1},
+  angry:{eyes:'dot',brow:'M28 26 L44 34 M56 34 L72 26',mouth:'M36 70 Q50 64 64 70',story:'Someone knocked down Sam’s tower on purpose.'},
+  surprised:{eyes:'big',brow:'M28 24 Q36 18 44 24 M56 24 Q64 18 72 24',mouth:'O',story:'Sam opened a box and a toy jumped out.'},
+  scared:{eyes:'big',brow:'M28 28 Q38 20 44 22 M56 22 Q62 20 72 28',mouth:'M36 70 Q41 66 46 70 Q50 74 54 70 Q59 66 64 70',story:'Sam heard a loud bang in the dark.'},
+  calm:{eyes:'shut',brow:'M28 30 Q36 28 44 30 M56 30 Q64 28 72 30',mouth:'M40 64 Q50 70 60 64',story:'Sam is lying in the grass, listening to birds.'}
+};
+function face(k,cls='big'){
+  const f=FACES[k];
+  const eyes=f.eyes==='shut'?'<path d="M30 44 Q36 49 42 44 M58 44 Q64 49 70 44" stroke="#24363d" stroke-width="3.5" fill="none" stroke-linecap="round"/>'
+   :f.eyes==='big'?'<circle cx="36" cy="44" r="8" fill="#fff" stroke="#24363d" stroke-width="2.5"/><circle cx="64" cy="44" r="8" fill="#fff" stroke="#24363d" stroke-width="2.5"/><circle cx="36" cy="44" r="3.5" fill="#24363d"/><circle cx="64" cy="44" r="3.5" fill="#24363d"/>'
+   :'<circle cx="36" cy="44" r="5" fill="#24363d"/><circle cx="64" cy="44" r="5" fill="#24363d"/>';
+  const mouth=f.mouth==='O'?'<ellipse cx="50" cy="68" rx="7" ry="9" fill="#7a3a42"/>':`<path d="${f.mouth}" stroke="#24363d" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  return `<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true">
+  <circle cx="50" cy="52" r="44" fill="#f6d48a"/><path d="M14 64 A44 44 0 0 0 86 64 A40 36 0 0 1 14 64Z" fill="#e8bf6e"/>
+  <ellipse cx="38" cy="24" rx="16" ry="7" fill="#fff" opacity=".4"/>
+  <path d="${f.brow}" stroke="#7a5a3a" stroke-width="3.5" fill="none" stroke-linecap="round"/>${eyes}
+  <ellipse cx="24" cy="58" rx="6" ry="3.5" fill="#f4a3a8" opacity=".6"/><ellipse cx="76" cy="58" rx="6" ry="3.5" fill="#f4a3a8" opacity=".6"/>
+  ${f.tear?'<path d="M66 52 Q62 60 66 63 Q70 60 66 52Z" fill="#7fbde6"/>':''}${mouth}</svg>`;
+}
+const COLORS={berry:{hex:'#d6677c',name:'Pink'},blue:{hex:'#4f95cf',name:'Blue'},yel:{hex:'#e9b937',name:'Yellow'},leaf:{hex:'#5f9e57',name:'Green'}};
+const SHAPE_NAMES={circle:'circle',square:'square',tri:'triangle',heart:'heart'};
+function shapePath(kind,fill,extra=''){
+  return {circle:`<circle cx="50" cy="50" r="38" fill="${fill}" ${extra}/>`,
+   square:`<rect x="14" y="14" width="72" height="72" rx="12" fill="${fill}" ${extra}/>`,
+   tri:`<path d="M50 12 L88 84 Q90 88 85 88 L15 88 Q10 88 12 84Z" fill="${fill}" ${extra}/>`,
+   heart:`<path d="M50 86 C20 64 10 48 14 34 C18 20 38 16 50 32 C62 16 82 20 86 34 C90 48 80 64 50 86Z" fill="${fill}" ${extra}/>`}[kind];
+}
+function shape(kind,color,cls='shape'){
+  return `<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true">${shapePath(kind,COLORS[color].hex)}<ellipse cx="38" cy="34" rx="12" ry="6" fill="#fff" opacity=".35"/></svg>`;
+}
+const named=u=>`${COLORS[u.c].name.toLowerCase()} ${SHAPE_NAMES[u.k]}`;
+
+/* ---------- activities ---------- */
+const ICON={
+ feel:face('happy','x'),
+ sort:`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M14 48 H86 L78 88 Q77 92 72 92 H28 Q23 92 22 88Z" fill="#c9a37c"/><path d="M14 48 H86 L84 58 H16Z" fill="#a9845f"/><circle cx="36" cy="38" r="14" fill="#d6677c"/><rect x="50" y="20" width="26" height="26" rx="6" fill="#4f95cf"/><path d="M50 34 L62 54 H38Z" fill="#e9b937"/></svg>`,
+ route:`<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="14" y="10" width="72" height="84" rx="12" fill="#fff" stroke="#9db7bd" stroke-width="3"/>${[30,52,74].map((y,i)=>`<circle cx="30" cy="${y}" r="7" fill="${['#5f9e57','#5f9e57','#d7e5e2'][i]}"/><rect x="44" y="${y-4}" width="32" height="8" rx="4" fill="#9db7bd"/>`).join('')}</svg>`,
+ pat:`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="18" cy="50" r="12" fill="#d6677c"/><rect x="36" y="38" width="24" height="24" rx="6" fill="#4f95cf"/><circle cx="78" cy="50" r="12" fill="#d6677c"/><circle cx="78" cy="50" r="16" fill="none" stroke="#7d6cc4" stroke-width="3" stroke-dasharray="5 4"/></svg>`,
+ kind:`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M10 20 Q10 10 20 10 H80 Q90 10 90 20 V58 Q90 68 80 68 H40 L24 84 V68 H20 Q10 68 10 58Z" fill="#ece8fb" stroke="#7d6cc4" stroke-width="3"/><path d="M50 56 C34 46 30 38 33 32 C36 26 45 26 50 33 C55 26 64 26 67 32 C70 38 66 46 50 56Z" fill="#d6677c"/></svg>`,
+ breathe:`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="#cfe6ef"/><circle cx="50" cy="50" r="26" fill="#b3a6ee"/><circle cx="50" cy="50" r="12" fill="#7d6cc4"/></svg>`
+};
+const ACTS=[
+ {id:'feel',name:'Feelings',sub:'How does Sam feel?',color:'#d6677c'},
+ {id:'sort',name:'Sorting',sub:'Put each shape in its basket',color:'#4f95cf'},
+ {id:'route',name:'My routines',sub:'What happens first, next, last?',color:'#e9b937'},
+ {id:'pat',name:'Patterns',sub:'What comes next?',color:'#7d6cc4'},
+ {id:'kind',name:'Kind words',sub:'What could you say?',color:'#e58fa6'},
+ {id:'breathe',name:'Breathing',sub:'Five slow breaths with Pip',color:'#7fbde6'}
+];
+const lv=id=>S.lock!=='auto'?+S.lock:Math.min(3,Math.max(1,S.level[id]||1));
+const stat=id=>{const s=S.stats[id]=S.stats[id]||{};s.plays|=0;s.rounds|=0;s.first|=0;if(!s.miss||typeof s.miss!=='object')s.miss={};return s};
+
+/* ---------- garden + home ---------- */
+function flower(x,y,c,s=1){return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0 C-2 -20 2 -36 0 -52" stroke="#4d8a47" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M0 -22 C12 -30 22 -26 24 -20 C14 -16 6 -18 0 -22Z" fill="#5f9e57"/>${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-64" rx="9" ry="13" fill="${c}" transform="rotate(${a} 0 -52)"/>`).join('')}<circle cx="0" cy="-52" r="8" fill="#f4c75a"/></g>`}
+function sprout(x,y){return `<g transform="translate(${x} ${y})"><path d="M0 0 V-18" stroke="#4d8a47" stroke-width="4" stroke-linecap="round"/><ellipse cx="-7" cy="-20" rx="8" ry="4" fill="#5f9e57" transform="rotate(-25 -7 -20)"/><ellipse cx="7" cy="-22" rx="8" ry="4" fill="#5f9e57" transform="rotate(25 7 -22)"/></g>`}
+function drawGarden(){
+  const plots=ACTS.map((a,i)=>{
+    const x=110+i*196,y=360,n=Math.min(S.stars[a.id]||0,5);
+    let g=`<g class="plot" data-p="${a.id}" data-n="${n}"><ellipse cx="${x}" cy="${y+6}" rx="82" ry="20" fill="var(--soil)"/><ellipse cx="${x}" cy="${y}" rx="78" ry="14" fill="#000" opacity=".08"/>`;
+    if(!n)g+=sprout(x,y);
+    const xs=[0,-40,40,-20,22];
+    for(let k=0;k<n;k++)g+=flower(x+xs[k],y+(k>2?-4:0),a.color,k?0.85:1);
+    g+=`<g transform="translate(${x} ${y+30})"><rect x="-58" y="-14" width="116" height="30" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><text text-anchor="middle" y="7" font-size="17" font-family="Atkinson Hyperlegible,sans-serif" font-weight="700" fill="var(--ink)">${a.name}</text></g></g>`;
+    return g}).join('');
+  $('garden').innerHTML=`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient></defs>
+  <rect width="1200" height="420" fill="url(#sk)"/>
+  <circle cx="1060" cy="80" r="54" fill="var(--sun)"/><circle cx="1060" cy="80" r="72" fill="var(--sun)" opacity=".25"/>
+  <g fill="#fff" opacity=".7"><ellipse cx="220" cy="80" rx="70" ry="22"/><ellipse cx="260" cy="66" rx="44" ry="24"/><ellipse cx="640" cy="110" rx="60" ry="18"/><ellipse cx="670" cy="98" rx="34" ry="18"/></g>
+  <path d="M0 250 C200 190 380 200 560 240 C760 285 960 200 1200 230 V420 H0Z" fill="var(--hill)" opacity=".7"/>
+  <path d="M0 300 C220 260 420 270 640 300 C860 330 1020 280 1200 290 V420 H0Z" fill="var(--hill2)"/>
+  <path d="M0 330 C300 318 900 318 1200 330 V420 H0Z" fill="var(--hill)"/>
+  ${plots}
+  <g transform="translate(1110 250) scale(.9)">${pip('happy',100).replace(/<svg[^>]*>|<\/svg>/g,'')}</g>`;
+}
+function drawActs(){
+  $('acts').innerHTML=ACTS.map(a=>{const n=S.stars[a.id]||0;
+    return `<button class="act" data-a="${a.id}"><span>${ICON[a.id]}</span><span><h3>${a.name}</h3><p>${a.sub}</p><span class="meta"><span>Level ${lv(a.id)}</span><span>${n?`${n} flower${n>1?'s':''} grown`:'Ready to grow'}</span></span></span></button>`}).join('');
+}
+const CHECK=[
+ {f:'happy',label:'Happy',msg:'That’s great! Which game would you like to play?'},
+ {f:'calm',label:'Calm',msg:'Calm is a lovely feeling. Pick any game you like.'},
+ {f:'sad',label:'Sad',msg:'It’s okay to feel sad. Slow breaths can help, and you can tell a grown-up.',calm:1},
+ {f:'angry',label:'Angry',msg:'It’s okay to feel angry. Let’s breathe slowly to help your body calm down.',calm:1},
+ {f:'scared',label:'Worried',msg:'It’s okay to feel worried. Breathing slowly can help you feel safe. You can tell a grown-up too.',calm:1}
+];
+function drawCheck(sel){
+  $('feelrow').innerHTML=CHECK.map(c=>`<button data-f="${c.f}" aria-pressed="${sel===c.f}">${face(c.f,'x')}${c.label}</button>`).join('');
+}
+function checkIn(f){
+  const c=CHECK.find(x=>x.f===f);if(!c)return;
+  S.checkins.unshift({t:Date.now(),f});S.checkins.length=Math.min(S.checkins.length,30);save();
+  drawCheck(f);
+  $('feelout').innerHTML=`${pip(c.calm?'think':'proud')}<span>${c.msg}</span>${c.calm?'<button class="pill main" id="goBreathe">Breathe with Pip</button>':''}`;
+  if($('goBreathe'))$('goBreathe').onclick=()=>start('breathe');
+  say(c.msg);drawProg();
+}
+function when(t){const d=new Date(t),now=new Date(),y=new Date(now);y.setDate(now.getDate()-1);
+  const tm=d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
+  if(d.toDateString()===now.toDateString())return `Today ${tm}`;if(d.toDateString()===y.toDateString())return `Yesterday ${tm}`;
+  return d.toLocaleDateString([], {weekday:'short',day:'numeric',month:'short'})+' '+tm}
+function drawProg(){
+  $('prog').innerHTML=ACTS.map(a=>{const s=stat(a.id),pct=s.rounds?Math.round(s.first/s.rounds*100):0;
+    const tricky=Object.entries(s.miss).sort((x,y)=>y[1]-x[1]).slice(0,2).map(x=>esc(x[0]));
+    const right=a.id==='breathe'?`<small>${s.plays} session${s.plays===1?'':'s'}</small>`
+      :s.rounds?`<small>${pct}% right first time over ${s.rounds} question${s.rounds===1?'':'s'}${tricky.length?`. Tricky: ${tricky.join(', ')}`:''}</small>`:`<small class="empty">Not played yet</small>`;
+    return `<div class="prow" data-prog="${a.id}"><b>${a.name}, level ${lv(a.id)}</b><div class="track" role="img" aria-label="${a.id==='breathe'?`${s.plays} breathing session${s.plays===1?'':'s'}`:pct+'% right first time'}"><i style="width:${a.id==='breathe'?Math.min(100,s.plays*20):pct}%"></i></div>${right}</div>`}).join('');
+  $('checks').innerHTML=S.checkins.length?`<ul>${S.checkins.slice(0,6).map(c=>`<li>${esc(when(c.t))}: ${esc((CHECK.find(x=>x.f===c.f)||{label:c.f}).label)}</li>`).join('')}</ul>`:'<p class="empty">No check-ins yet. They appear here when the child picks a feeling on the home screen.</p>';
+}
+function home(){document.body.classList.remove('playing');cur=null;QG.target=null;try{speechSynthesis.cancel()}catch(e){}clearTimeout(bt);drawGarden();drawActs();drawProg();scrollTo(0,0)}
+
+/* ---------- play engine ---------- */
+function dots(){$('count').textContent=`${round} of ${cur.total} done`;$('dots').innerHTML=Array.from({length:cur.total},(_,i)=>`<i class="${i<round?'on':i===round?'now':''}"></i>`).join('')}
+function helper(text,mood){return `<div class="helper">${pip(mood)}<span id="htxt">${text}</span></div>`}
+function setHelp(t,mood='happy'){const h=document.querySelector('#stage .helper');if(h){h.querySelector('svg').outerHTML=pip(mood);$('htxt').textContent=t}say(t)}
+function start(id){
+  const a=ACTS.find(x=>x.id===id);if(!a)return;
+  cur={...a,level:lv(id),total:id==='breathe'?5:+S.rounds,deck:[]};round=0;first=0;
+  $('ptitle').textContent=a.name;$('plvl').textContent=`Level ${cur.level}`;
+  document.body.classList.add('playing');scrollTo(0,0);next();
+}
+function good(msg){
+  if(!cur)return;
+  chime(true);const s=stat(cur.id);s.rounds++;if(!rmiss){s.first++;first++}save();
+  round++;dots();setHelp(msg||pick(['Yes, well done!','That’s right!','Great job!','You got it!']),'proud');
+  then(()=>round>=cur.total?win():next(),round>=cur.total?'See my flower':'Next');
+}
+// Moves on: with "Wait for a Next button" on, only when the child presses Next; otherwise after a short pause.
+function then(fn,label='Next'){
+  const c=cur,go=()=>{if(cur===c)fn()};
+  if(S.wait){const b=document.createElement('button');b.className='opt main';b.id='goNext';b.textContent=label;
+    b.onclick=()=>{b.disabled=true;go()};$('stage').append(b);b.focus({preventScroll:true})}
+  else bt=setTimeout(go,D(S.still?900:1400));
+}
+function soft(btn,msg){
+  chime(false);btn.classList.add('gone');btn.setAttribute('aria-disabled','true');miss++;rmiss++;
+  const s=stat(cur.id);if(cur.key)s.miss[cur.key]=(s.miss[cur.key]||0)+1;save();
+  let m=msg||'Good try. Let’s pick another one.';
+  if(miss>=2&&QG.target&&QG.target.isConnected){QG.target.classList.add('hint');m+=' Try the one that is glowing.'}
+  setHelp(m,'think');
+}
+function next(){miss=0;rmiss=0;cur.key=null;QG.target=null;dots();R[cur.id]();$('stage').focus({preventScroll:true})}
+function win(){
+  const id=cur.id,s=stat(id);s.plays++;s.last=Date.now();
+  S.stars[id]=(S.stars[id]||0)+1;
+  let up=false;
+  if(S.lock==='auto'){const l=Math.min(3,Math.max(1,S.level[id]||1)),acc=first/cur.total;
+    if(id==='breathe'){if(l<3){S.level[id]=l+1;up=true}}
+    else if(acc>=.8&&l<3){S.level[id]=l+1;up=true}
+    else if(acc<.5&&l>1)S.level[id]=l-1;}
+  save();QG.target=null;
+  $('stage').innerHTML=`<div class="win stage" id="win" style="padding:0"><svg viewBox="-80 -140 160 160" aria-hidden="true"><ellipse cx="0" cy="0" rx="70" ry="14" fill="var(--soil)"/>${flower(0,0,cur.color,1.6)}</svg>
+  <h2>You grew a flower!</h2><p class="q" style="font-size:22px">It is in the ${cur.name} patch of your garden.${up?` Next time, ${cur.name.toLowerCase()} will be a little more of a challenge.`:''}</p>
+  <div class="row"><button class="opt" id="again">Play again</button><button class="opt main" id="toG">See my garden</button></div></div>`;
+  $('dots').innerHTML='';$('count').textContent='';say('You grew a flower!');chime('win');
+  $('again').onclick=()=>start(cur.id);$('toG').onclick=home;$('toG').focus();
+}
+function deal(pool){if(!cur.deck.length)cur.deck=shuffle(pool);return cur.deck.pop()}
+function opts(list,isRight,onRight,wrongMsg){
+  return {html:`<div class="opts">${list.map((o,i)=>`<button class="opt" data-i="${i}"${o.say?` aria-label="${esc(o.say)}"`:''}>${o.label}</button>`).join('')}</div>`,
+    bind(){
+      const bs=[...document.querySelectorAll('#stage .opts .opt')];
+      QG.target=bs[list.findIndex(isRight)]||null;
+      bs.forEach(b=>b.onclick=()=>{const o=list[b.dataset.i];
+        if(S.speak)say(o.say||b.textContent);
+        if(isRight(o)){bs.forEach(x=>x.disabled=true);b.classList.remove('hint');b.classList.add('right');onRight(o)}
+        else soft(b,typeof wrongMsg==='function'?wrongMsg(o):wrongMsg)})}};
+}
+
+const R={
+ feel(){
+  const L=cur.level,pool=L===1?['happy','sad','angry','calm']:Object.keys(FACES);
+  const k=deal(pool);cur.key=k;
+  const others=shuffle(pool.filter(x=>x!==k)).slice(0,L===3?3:2);
+  const o=opts(shuffle([k,...others]).map(x=>({label:L===3?face(x,'mini')+cap(x):cap(x),say:cap(x),v:x})),x=>x.v===k,()=>good(`Yes. Sam feels ${k}.`),
+    L===3?'Think about what happened to Sam. Try another.':'Look at Sam’s eyes and mouth. Try another.');
+  const q=L===3?'How might Sam feel?':'How does Sam feel?';
+  $('stage').innerHTML=(L===3?helper('Listen to what happened.')+`<p class="story">${FACES[k].story}</p>`:helper(FACES[k].story)+face(k))+`<p class="q">${q}</p>`+o.html;
+  o.bind();say(FACES[k].story+' '+q);
+ },
+ sort(){
+  const L=cur.level,cols=['berry','blue','yel'];
+  cur.shp=cur.shp||shuffle(Object.keys(SHAPE_NAMES)).slice(0,3);const sh=cur.shp;
+  let rule,item,baskets,ok;
+  if(L===1){rule='colour';baskets=cols.map(c=>({c}));item={c:pick(cols),k:pick(Object.keys(SHAPE_NAMES))};ok=b=>b.c===item.c}
+  else if(L===2){rule='shape';baskets=sh.map(k=>({k}));item={k:pick(sh),c:pick(Object.keys(COLORS))};ok=b=>b.k===item.k}
+  else{rule=pick(['colour','shape']);baskets=cols.map((c,i)=>({c,k:sh[i]}));const i=Math.random()*3|0,j=(i+1+(Math.random()*2|0))%3;item={c:cols[i],k:sh[j]};
+    ok=b=>rule==='colour'?b.c===item.c:b.k===item.k}
+  cur.key=`sorting by ${rule}`;
+  const bname=b=>b.c&&b.k?`${COLORS[b.c].name} ${SHAPE_NAMES[b.k]}`:b.c?COLORS[b.c].name:cap(SHAPE_NAMES[b.k]);
+  const tgt=baskets.find(ok);
+  const ask=L===1?`Which basket is ${COLORS[item.c].name.toLowerCase()}?`:L===2?`Which basket has the ${SHAPE_NAMES[item.k]}?`
+    :rule==='colour'?`Sort by colour. Which basket is ${COLORS[item.c].name.toLowerCase()}?`:`Sort by shape. Which basket has the ${SHAPE_NAMES[item.k]}?`;
+  $('stage').innerHTML=helper(ask)+(L===3?`<p class="rule" id="rule">Sort by ${rule}</p>`:'')+shape(item.k,item.c,'item')+
+   `<div class="baskets">${baskets.map((b,i)=>{const fill=b.c?COLORS[b.c].hex:'#b68d63';
+     return `<button class="basket" data-b="${i}" aria-label="${bname(b)} basket"><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M30 20 Q60 -10 90 20" stroke="${fill}" stroke-width="6" fill="none"/><path d="M6 20 H114 L102 72 Q100 78 94 78 H26 Q20 78 18 72Z" fill="${fill}"/><path d="M6 20 H114 L111 32 H9Z" fill="#000" opacity=".15"/>${b.k?`<g transform="translate(44 36) scale(.32)">${shapePath(b.k,'#fff','stroke="#24363d" stroke-width="6"')}</g>`:''}</svg>${bname(b)}</button>`}).join('')}</div>`;
+  const bs=[...document.querySelectorAll('#stage .basket')];QG.target=bs[baskets.indexOf(tgt)];
+  say(`${ask} Put the ${named(item)} there.`);
+  bs.forEach(b=>b.onclick=()=>{const bk=baskets[b.dataset.b];
+    if(ok(bk)){bs.forEach(x=>x.disabled=true);b.classList.remove('hint');b.classList.add('right');good(`Yes! The ${named(item)} goes in the ${bname(bk).toLowerCase()} basket.`)}
+    else soft(b,L===3?`We are sorting by ${rule} this time. Look at the ${rule==='colour'?'colour':'shape'} only.`:L===1?`That basket is ${COLORS[bk.c].name.toLowerCase()}. Find the ${COLORS[item.c].name.toLowerCase()} one.`:`That basket has a ${SHAPE_NAMES[bk.k]}. Find the ${SHAPE_NAMES[item.k]}.`)});
+ },
+ route(){
+  const L=cur.level,r=deal(ROUTINES);cur.key=r.name.toLowerCase();let done=0;
+  const cards=shuffle(L===3?[...r.steps,r.odd]:r.steps);
+  const draw=fin=>{
+    const left=cards.filter(s=>s===r.odd||r.steps.indexOf(s)>=done),nx=r.steps[done];
+    let show=left;if(L===1){const other=shuffle(left.filter(s=>s!==nx))[0];show=left.filter(s=>s===nx||s===other)}
+    const intro=done?'Yes! What comes next?':`${r.name}. What do we do first?${L===3?' One card does not belong.':''}`;
+    $('stage').innerHTML=helper(fin?`All done! That’s how we ${r.verb}.`:intro,done?'proud':'happy')+
+    `<ol class="steps" style="list-style:none;padding:0;margin:0">${r.steps.map((s,i)=>`<li class="step ${i<done?'done':''}"><span>${i+1}</span>${i<done?s:'<span class="sr">empty</span>'}</li>`).join('')}</ol>`+
+    `<div class="cards">${show.map(s=>`<button class="opt" data-s="${esc(s)}"${fin?' disabled':''}>${s}</button>`).join('')}</div>`;
+    const bs=[...document.querySelectorAll('#stage .cards .opt')];
+    QG.target=fin?null:bs.find(b=>b.dataset.s===nx)||null;
+    bs.forEach(b=>b.onclick=()=>{const s=b.dataset.s;if(S.speak)say(s);
+      if(s===r.steps[done]){done++;miss=0;
+        if(done===r.steps.length){draw(true);good(`All done! That’s how we ${r.verb}.`)}else{chime(true);draw();say('Yes! What comes next?')}}
+      else if(s===r.odd)soft(b,`“${s}” is not part of ${r.name.toLowerCase()}. We can leave it out.`)
+      else soft(b,'That one comes later. What happens before it?')});
+  };
+  draw();say(`${r.name}. What do we do first?`);
+ },
+ pat(){
+  const L=cur.level,cols=shuffle(Object.keys(COLORS)),ks=shuffle(Object.keys(SHAPE_NAMES));
+  const units={1:[[0,1]],2:[[0,0,1],[0,1,1],[0,1,2]],3:[[0,1,2,3],[0,0,1,1],[0,1,2,1],[0,0,1,2]]}[L];
+  const u=pick(units);cur.key=u.map(i=>'ABCD'[i]).join('')+' patterns';
+  const unit=u.map(i=>({k:ks[i],c:cols[i]}));
+  const len=L===3?unit.length*2+1:Math.max(5,unit.length*2);
+  const seq=Array.from({length:len},(_,i)=>unit[i%unit.length]);const ans=unit[len%unit.length];
+  const same=(a,b)=>a.k===b.k&&a.c===b.c;
+  const cands=[...unit,{k:ks[3],c:cols[3]}];
+  if(L===3)cands.unshift({k:ans.k,c:cols.find(c=>c!==ans.c&&!unit.some(x=>x.k===ans.k&&x.c===c))});
+  const others=[];for(const c of cands)if(!same(c,ans)&&!others.some(o=>same(o,c)))others.push(c);
+  const pool=[ans,...(L===3?others.slice(0,1).concat(shuffle(others.slice(1))):shuffle(others)).slice(0,L===1?1:L===2?2:3)];
+  const o=opts(shuffle(pool).map(x=>({label:shape(x.k,x.c),u:x,say:cap(named(x))})),x=>x.u===ans,()=>good(`Yes! The ${named(ans)} comes next.`),'Look at the pattern again. Say it out loud with me.');
+  $('stage').innerHTML=helper('Look at the pattern. What comes next?')+`<div class="row seq${len>8?' long':''}" role="img" aria-label="Pattern: ${seq.map(named).join(', ')}, then what?">${seq.slice(0,-1).map(x=>shape(x.k,x.c)).join('')}<span class="tail">${shape(seq.at(-1).k,seq.at(-1).c)}<span class="slot">?</span></span></div>`+o.html;
+  o.bind();say('Look at the pattern. What comes next?');
+ },
+ kind(){
+  const L=cur.level,s=deal(SOCIAL);cur.key=s.short;
+  let os=s.opts;if(L===1)os=[os.find(x=>x.ok),pick(os.filter(x=>!x.ok))];
+  const o=opts(shuffle(os).map(x=>({label:x.t,ok:x.ok,why:x.why})),x=>x.ok,
+    x=>{if(L===3){chime(true);setHelp(x.why,'proud');then(()=>follow(s))}else good(x.why)},x=>x.why);
+  $('stage').innerHTML=helper(s.q,'think')+(s.face?face(s.face):'')+`<p class="q">What could you say or do?</p>`+o.html;o.bind();say(s.q+' What could you say or do?');
+ },
+ breathe(){
+  if(round===0&&!cur.go){
+    $('stage').innerHTML=helper('Let’s breathe slowly together. Smell the flower, then blow out the candle.')+`<div class="breath"><div></div></div><p class="btxt">Ready?</p><button class="opt main" id="bgo">Start breathing</button>`;
+    say('Let’s breathe slowly together. Smell the flower, then blow out the candle.');
+    QG.target=$('bgo');$('bgo').onclick=()=>{cur.go=1;breath()};return}
+  breath();
+ }
+};
+function follow(s){
+  miss=0;cur.key=s.short+' (feelings)';
+  const near={happy:'calm',calm:'happy'}[s.after];
+  const fs=[s.after,...shuffle(['sad','angry','scared'].filter(x=>x!==s.after&&x!==near)).slice(0,2)];
+  const o=opts(shuffle(fs).map(x=>({label:face(x,'mini')+cap(x),say:cap(x),v:x})),x=>x.v===s.after,()=>good(`Yes. ${s.who} might feel ${s.after}.`),'Think about what just happened. Try another.');
+  $('stage').innerHTML=helper(s.ask,'think')+`<p class="q">How might ${s.who.toLowerCase()} feel?</p>`+o.html;o.bind();say(s.ask);
+}
+function breath(){
+  const still=S.still||matchMedia('(prefers-reduced-motion: reduce)').matches,secs=2+cur.level;
+  $('stage').innerHTML=helper(`Breath ${round+1} of ${cur.total}. In for ${secs}, out for ${secs}.`)+`<div class="breath" id="bb"><div style="transition-duration:${secs}s"></div></div><p class="btxt" id="bx"></p>`;
+  QG.target=null;const bb=$('bb'),bx=$('bx'),c=cur;let n=secs;
+  const tick=phase=>{if(cur!==c||!bx.isConnected)return;
+    bx.textContent=(phase==='in'?'Smell the flower… ':'Blow out the candle… ')+(still?n:'');
+    if(--n>0){bt=setTimeout(()=>tick(phase),D(1000));return}
+    n=secs;if(phase==='in'){bb.classList.remove('in');say('Breathe out');bt=setTimeout(()=>tick('out'),D(1000))}
+    else{round++;dots();chime(true);bt=setTimeout(()=>{if(cur===c)round>=cur.total?win():breath()},D(800))}};
+  requestAnimationFrame(()=>bb.classList.add('in'));say('Breathe in');tick('in');
+}
+const ROUTINES=[
+ {name:'Washing hands',verb:'wash our hands',odd:'Eat a sandwich',steps:['Turn on the water','Add soap','Rub hands together','Rinse the soap off','Dry with a towel']},
+ {name:'Brushing teeth',verb:'brush our teeth',odd:'Put on your shoes',steps:['Put paste on the brush','Brush top and bottom teeth','Spit and rinse','Put the brush away']},
+ {name:'Getting dressed',verb:'get dressed',odd:'Turn off the lights',steps:['Put on underwear','Put on trousers','Put on a T-shirt','Put on socks','Put on shoes']},
+ {name:'Bedtime',verb:'get ready for bed',odd:'Go to the park',steps:['Put on pyjamas','Brush teeth','Read a story','Lights off and sleep']},
+ {name:'Going to the park',verb:'go to the park',odd:'Put on pyjamas',steps:['Put on coat and shoes','Walk to the park','Play on the swings','Walk home']}
+];
+const SOCIAL=[
+ {short:'sharing',q:'A friend shares their crayons with you.',face:'happy',who:'Your friend',after:'happy',ask:'You said thank you. How might your friend feel?',opts:[{t:'“Thank you!”',ok:1,why:'Yes! Saying thank you makes your friend feel happy.'},{t:'Take all the crayons',why:'Then your friend has none. Let’s pick another.'},{t:'Throw them on the floor',why:'That could make your friend sad. Let’s pick another.'}]},
+ {short:'taking turns',q:'You want a turn on the swing, but someone is on it.',who:'The other child',after:'happy',ask:'You asked nicely and waited. How might the other child feel?',opts:[{t:'“Can I have a turn next?”',ok:1,why:'Yes! Asking and waiting is a great way to take turns.'},{t:'Pull them off',why:'That could hurt them. Let’s pick another.'},{t:'Shout at them',why:'Shouting can scare people. Let’s pick another.'}]},
+ {short:'greetings',q:'Someone says “Hello!” to you.',who:'They',after:'happy',ask:'You waved back. How might they feel?',opts:[{t:'Wave or say “Hi”',ok:1,why:'Yes! A wave or a “hi” are both great.'},{t:'Push them away',why:'That could hurt. Let’s pick another.'},{t:'Grab their bag',why:'That is their bag. Let’s pick another.'}]},
+ {short:'caring',q:'Your friend fell down and looks sad.',face:'sad',who:'Your friend',after:'happy',ask:'You asked if they were okay and helped them up. How might your friend feel now?',opts:[{t:'“Are you okay?”',ok:1,why:'Yes! Asking shows you care about your friend.'},{t:'Laugh at them',why:'That could make them feel worse. Let’s pick another.'},{t:'Take their toy',why:'That would make them sadder. Let’s pick another.'}]},
+ {short:'asking for help',q:'You can’t open your lunch box.',who:'You',after:'happy',ask:'A grown-up helped you open it. How might you feel?',opts:[{t:'“Can you help me, please?”',ok:1,why:'Yes! It’s always okay to ask for help.'},{t:'Throw the lunch box',why:'It might break. Let’s pick another.'},{t:'Take someone else’s lunch',why:'That is their lunch. Let’s pick another.'}]},
+ {short:'asking for a break',q:'The room is too loud and you feel upset.',face:'scared',who:'You',after:'calm',ask:'You had a quiet break. How might you feel now?',opts:[{t:'“I need a quiet break, please.”',ok:1,why:'Yes! Asking for a break is a really good choice.'},{t:'Hit something',why:'You or someone else could get hurt. Let’s pick another.'},{t:'Run outside without telling',why:'Grown-ups need to know you are safe. Let’s pick another.'}]},
+ {short:'saying sorry',q:'You bumped into someone by accident.',face:'surprised',who:'The other child',after:'calm',ask:'You said sorry. How might the other child feel now?',opts:[{t:'“Sorry, are you okay?”',ok:1,why:'Yes! Saying sorry helps fix an accident.'},{t:'Bump them again',why:'That could hurt them. Let’s pick another.'},{t:'Say “It was your fault!”',why:'It was an accident. Let’s pick another.'}]},
+ {short:'joining in',q:'A new child wants to play with you.',who:'The new child',after:'happy',ask:'You asked them to play. How might the new child feel?',opts:[{t:'“Do you want to play blocks?”',ok:1,why:'Yes! Inviting someone to play is very kind.'},{t:'Hide all the toys',why:'Then nobody can play. Let’s pick another.'},{t:'Tell them to go away',why:'That could make them sad. Let’s pick another.'}]}
+];
+
+/* ---------- settings + events ---------- */
+const dlg=$('setDlg');
+function applyStill(){document.body.classList.toggle('still',!!S.still)}
+function resetBtn(){const b=$('sReset');b.textContent='Clear all';delete b.dataset.sure}
+$('openSet').onclick=()=>{$('sSpeak').checked=S.speak;$('sSound').checked=S.sound;$('sStill').checked=S.still;$('sRounds').value=String(S.rounds);$('sLock').value=S.lock;$('sVol').value=S.vol;$('sWait').checked=S.wait;resetBtn();try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}};
+$('sSpeak').onchange=e=>{S.speak=e.target.checked;save();if(S.speak)say('I will read the words out loud.')};
+$('sSound').onchange=e=>{S.sound=e.target.checked;save();chime(true)};
+$('sStill').onchange=e=>{S.still=e.target.checked;save();applyStill()};
+$('sRounds').onchange=e=>{S.rounds=+e.target.value;save()};
+$('sVol').onchange=e=>{S.vol=e.target.value;save();chime('win')};
+$('sWait').onchange=e=>{S.wait=e.target.checked;save()};
+$('sLock').onchange=e=>{S.lock=e.target.value;save()};
+$('sReset').onclick=()=>{const b=$('sReset');if(b.dataset.sure){S.stars={};S.level={};S.stats={};S.checkins=[];save();b.textContent='Cleared';delete b.dataset.sure;$('feelout').innerHTML='';drawCheck()}else{b.dataset.sure=1;b.textContent='Tap again to clear'}};
+$('sClose').onclick=()=>{dlg.close?dlg.close():dlg.removeAttribute('open');resetBtn();home()};
+dlg.addEventListener('close',()=>{resetBtn();drawGarden();drawActs();drawProg()});
+$('acts').onclick=e=>{const b=e.target.closest('.act');if(b)start(b.dataset.a)};
+$('feelrow').onclick=e=>{const b=e.target.closest('button');if(b)checkIn(b.dataset.f)};
+$('home-btn').onclick=home;
+addEventListener('keydown',e=>{
+  if(!document.body.classList.contains('playing')||e.ctrlKey||e.metaKey||e.altKey||dlg.open)return;
+  const n=+e.key;if(!(n>=1&&n<=9))return;
+  const bs=[...$('stage').querySelectorAll('.opts .opt:not(.gone):not([disabled]),.cards .opt:not(.gone):not([disabled]),.basket:not(.gone):not([disabled])')];
+  if(bs[n-1]){e.preventDefault();bs[n-1].focus();bs[n-1].click()}
+});
+
+const boot=d=>{if(d&&d.stars)load(d);applyStill();drawCheck();home()};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
