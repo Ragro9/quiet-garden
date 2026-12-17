@@ -89,6 +89,9 @@ body.playing #home{display:none}body.playing #play{display:flex}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:min(480px,100%)}
 .tile{position:relative;min-width:0;padding:10px}.tile .shape{width:clamp(48px,14vw,72px);height:auto}
 .tile .badge:not(:empty){position:absolute;top:6px;left:8px;width:28px;height:28px;border-radius:50%;background:var(--card);color:var(--ink);font-size:17px;display:grid;place-items:center}
+.hbtns{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+#sReset{white-space:nowrap}
+.setnote{margin:-6px 0 8px;color:var(--soft);font-size:15px}
 .baskets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:min(640px,100%)}
 .basket{padding:12px 6px 14px;border-radius:24px;border:3px solid var(--line);background:var(--card);font-weight:700;font-size:18px;min-height:120px}
 .basket.right{border-color:var(--good);box-shadow:0 0 0 4px var(--good)}
@@ -197,40 +200,43 @@ body.still *{transition:none!important;animation:none!important}
 <body>
 <div id="home">
   <header>
-    <h1>Quiet Garden</h1>
-    <button class="pill" id="openSet">Grown-up settings</button>
+    <h1 data-t="Quiet Garden">Quiet Garden</h1>
+    <div class="hbtns"><button class="pill" id="langBtn" lang="sq">Shqip</button><button class="pill" id="openSet" data-t="Grown-up settings">Grown-up settings</button></div>
   </header>
-  <svg id="garden" viewBox="0 0 1200 420" role="img" aria-label="Your garden. Each finished activity grows a flower in its patch."></svg>
+  <svg id="garden" viewBox="0 0 1200 420" role="img" data-ta="Your garden. Each finished activity grows a flower in its patch." aria-label="Your garden. Each finished activity grows a flower in its patch."></svg>
   <section class="band check" aria-labelledby="checkH"><div class="wrap">
-    <h2 id="checkH">How do you feel right now?</h2>
+    <h2 id="checkH" data-t="How do you feel right now?">How do you feel right now?</h2>
     <div class="feelrow" id="feelrow"></div>
     <div id="feelout" aria-live="polite"></div>
   </div></section>
-  <section class="band" aria-label="Activities"><div class="wrap">
+  <section class="band" data-ta="Activities" aria-label="Activities"><div class="wrap">
     <div class="acts" id="acts"></div>
   </div></section>
   <section class="band notes" aria-labelledby="notesH"><div class="wrap">
-    <h2 id="notesH">For grown-ups</h2>
+    <h2 id="notesH" data-t="For grown-ups">For grown-ups</h2>
     <ul>
-      <li><b>Feelings</b>: reading faces and naming emotions. At level 3 the child works out a feeling from a story alone.</li>
-      <li><b>Sorting</b>: colour, then shape, then switching rules between the two, which builds flexible thinking.</li>
-      <li><b>My routines</b>: putting everyday steps in order. At level 3 one card does not belong and is left out.</li>
-      <li><b>Patterns</b>: spotting what comes next, from simple pairs to longer patterns with lookalike choices.</li>
-      <li><b>Kind words</b>: what to say when sharing, asking for help or needing a break. At level 3 the child also says how the other person might feel.</li>
-      <li><b>Breathing</b>: five slow breaths, growing from three to five seconds each.</li>
-      <li><b>Story time</b>: five short animated social stories about plans changing, the doctor, loud noises, taking turns and making a friend. They only play when the child presses Play.</li>
+      <li data-th="<b>Feelings</b>: reading faces and naming emotions. At level 3 the child works out a feeling from a story alone."><b>Feelings</b>: reading faces and naming emotions. At level 3 the child works out a feeling from a story alone.</li>
+      <li data-th="<b>Sorting</b>: colour, then shape, then switching rules between the two, which builds flexible thinking."><b>Sorting</b>: colour, then shape, then switching rules between the two, which builds flexible thinking.</li>
+      <li data-th="<b>My routines</b>: putting everyday steps in order. At level 3 one card does not belong and is left out."><b>My routines</b>: putting everyday steps in order. At level 3 one card does not belong and is left out.</li>
+      <li data-th="<b>Patterns</b>: spotting what comes next, from simple pairs to longer patterns with lookalike choices."><b>Patterns</b>: spotting what comes next, from simple pairs to longer patterns with lookalike choices.</li>
+      <li data-th="<b>Kind words</b>: what to say when sharing, asking for help or needing a break. At level 3 the child also says how the other person might feel."><b>Kind words</b>: what to say when sharing, asking for help or needing a break. At level 3 the child also says how the other person might feel.</li>
+      <li data-th="<b>Look and find</b>: following where someone looks (joint attention). Level 1 adds a pointing hand; at level 3 the child works out what a friend wants from their eyes alone."><b>Look and find</b>: following where someone looks (joint attention). Level 1 adds a pointing hand; at level 3 the child works out what a friend wants from their eyes alone.</li>
+      <li data-th="<b>My body</b>: noticing body signals such as hunger, thirst, tiredness, cold, heat, needing the toilet or a racing heart, and choosing what helps."><b>My body</b>: noticing body signals such as hunger, thirst, tiredness, cold, heat, needing the toilet or a racing heart, and choosing what helps.</li>
+      <li data-th="<b>Listen and do</b>: following spoken instructions, from one step to two steps in order, then instructions with “before”."><b>Listen and do</b>: following spoken instructions, from one step to two steps in order, then instructions with “before”.</li>
+      <li data-th="<b>Breathing</b>: five slow breaths, growing from three to five seconds each."><b>Breathing</b>: five slow breaths, growing from three to five seconds each.</li>
+      <li data-th="<b>Story time</b>: nine short animated social stories, from plans changing and visiting the doctor to haircuts, losing a game, new food and asking for help. They only play when the child presses Play."><b>Story time</b>: nine short animated social stories, from plans changing and visiting the doctor to haircuts, losing a game, new food and asking for help. They only play when the child presses Play.</li>
     </ul>
-    <p style="max-width:68ch;color:var(--soft)">There are no timers and no buzzers. After each right answer the game waits for the child to press Next, so nothing moves on by surprise, and sounds start quiet and can be turned up or off. A wrong choice fades so the child can try again, and after two tries the right answer glows. Levels move up when most answers are right the first time and down when a round is hard; you can lock a level in settings. Number keys 1 to 4 pick answers, and the arrow keys move through stories. All movement is slow and soft, and Turn off movement stops it completely. Progress is kept only on this device. This game supports, and does not replace, the work of therapists and teachers.</p>
-    <h3>Progress</h3>
+    <p style="max-width:68ch;color:var(--soft)" data-t="There are no timers and no buzzers. After each right answer the game waits for the child to press Next, so nothing moves on by surprise, and sounds start quiet and can be turned up or off. A wrong choice fades so the child can try again, and after two tries the right answer glows. Levels move up when most answers are right the first time and down when a round is hard; you can lock a level in settings. Number keys 1 to 4 pick answers, and the arrow keys move through stories. All movement is slow and soft, and Turn off movement stops it completely. Progress is kept only on this device. This game supports, and does not replace, the work of therapists and teachers.">There are no timers and no buzzers. After each right answer the game waits for the child to press Next, so nothing moves on by surprise, and sounds start quiet and can be turned up or off. A wrong choice fades so the child can try again, and after two tries the right answer glows. Levels move up when most answers are right the first time and down when a round is hard; you can lock a level in settings. Number keys 1 to 4 pick answers, and the arrow keys move through stories. All movement is slow and soft, and Turn off movement stops it completely. Progress is kept only on this device. This game supports, and does not replace, the work of therapists and teachers.</p>
+    <h3 data-t="Progress">Progress</h3>
     <div class="prog" id="prog"></div>
-    <h3>Recent check-ins</h3>
+    <h3 data-t="Recent check-ins">Recent check-ins</h3>
     <div id="checks"></div>
   </div></section>
 </div>
 
 <div id="play">
   <div class="bar">
-    <button class="pill" id="home-btn">Back to garden</button>
+    <button class="pill" id="home-btn" data-t="Back to garden">Back to garden</button>
     <h2 id="ptitle"></h2>
     <span class="lvl" id="plvl"></span>
     <span class="count" id="count"></span>
@@ -240,19 +246,22 @@ body.still *{transition:none!important;animation:none!important}
 </div>
 
 <dialog id="setDlg" aria-labelledby="setH">
-  <h2 id="setH">Grown-up settings</h2>
-  <label class="set">Read words aloud <input type="checkbox" id="sSpeak"></label>
-  <label class="set">Soft sounds <input type="checkbox" id="sSound"></label>
-  <label class="set">Sound level
-    <select id="sVol"><option value="soft">Quiet</option><option value="normal">Normal</option></select></label>
-  <label class="set">Wait for a Next button <input type="checkbox" id="sWait"></label>
-  <label class="set">Turn off movement <input type="checkbox" id="sStill"></label>
-  <label class="set">Questions per activity
+  <h2 id="setH" data-t="Grown-up settings">Grown-up settings</h2>
+  <label class="set"><span data-t="Language">Language</span>
+    <select id="sLang"><option value="en" lang="en">English</option><option value="sq" lang="sq">Shqip</option></select></label>
+  <label class="set"><span data-t="Read words aloud">Read words aloud</span> <input type="checkbox" id="sSpeak"></label>
+  <p class="setnote" id="sVoice" hidden data-t="Read-aloud uses the device’s own voice for the language, if it has one.">Read-aloud uses the device’s own voice for the language, if it has one.</p>
+  <label class="set"><span data-t="Soft sounds">Soft sounds</span> <input type="checkbox" id="sSound"></label>
+  <label class="set"><span data-t="Sound level">Sound level</span>
+    <select id="sVol"><option value="soft" data-t="Quiet">Quiet</option><option value="normal" data-t="Normal">Normal</option></select></label>
+  <label class="set"><span data-t="Wait for a Next button">Wait for a Next button</span> <input type="checkbox" id="sWait"></label>
+  <label class="set"><span data-t="Turn off movement">Turn off movement</span> <input type="checkbox" id="sStill"></label>
+  <label class="set"><span data-t="Questions per activity">Questions per activity</span>
     <select id="sRounds"><option value="3">3</option><option value="5">5</option><option value="8">8</option></select></label>
-  <label class="set">Level
-    <select id="sLock"><option value="auto">Adjusts to the child</option><option value="1">Always level 1</option><option value="2">Always level 2</option><option value="3">Always level 3</option></select></label>
-  <div class="set"><span>Start again: clear flowers, levels and progress</span><button class="pill" id="sReset">Clear all</button></div>
-  <div class="row" style="justify-content:flex-end;margin-top:12px;max-width:none"><button class="pill main" id="sClose">Done</button></div>
+  <label class="set"><span data-t="Level">Level</span>
+    <select id="sLock"><option value="auto" data-t="Adjusts to the child">Adjusts to the child</option><option value="1" data-t="Always level 1">Always level 1</option><option value="2" data-t="Always level 2">Always level 2</option><option value="3" data-t="Always level 3">Always level 3</option></select></label>
+  <div class="set"><span data-t="Start again: clear flowers, levels and progress">Start again: clear flowers, levels and progress</span><button class="pill" id="sReset">Clear all</button></div>
+  <div class="row" style="justify-content:flex-end;margin-top:12px;max-width:none"><button class="pill main" id="sClose" data-t="Done">Done</button></div>
 </dialog>
 <div class="sr" aria-live="polite" id="live"></div>
 
@@ -260,7 +269,7 @@ body.still *{transition:none!important;animation:none!important}
 {
 const $=id=>document.getElementById(id);
 const KEY='quiet-garden-v1';
-let S={stars:{},speak:false,sound:true,still:false,rounds:5,vol:'soft',wait:true,lock:'auto',level:{},stats:{},checkins:[]};
+let S={stars:{},speak:false,sound:true,still:false,rounds:5,vol:'soft',wait:true,lock:'auto',lang:'en',level:{},stats:{},checkins:[]};
 function load(d){
   if(d&&typeof d==='object')Object.assign(S,d);
   for(const k of['stars','level','stats'])if(!S[k]||typeof S[k]!=='object'||Array.isArray(S[k]))S[k]={};
@@ -269,18 +278,216 @@ function load(d){
   if(![3,5,8].includes(+S.rounds))S.rounds=5;
   if(!['soft','normal'].includes(S.vol))S.vol='soft';
   S.wait=S.wait!==false;
+  if(!['en','sq'].includes(S.lang))S.lang='en';
 }
 try{load(JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){load()}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 window.claude?.hot?.snapshot?.(()=>S);
 
 let cur=null,round=0,miss=0,rmiss=0,first=0,bt;
-const QG=window.QG={fast:!!window.__QG_FAST,target:null,get S(){return S},get cur(){return cur},get round(){return round},get rmiss(){return rmiss}};
+const QG=window.QG={fast:!!window.__QG_FAST,target:null,get missing(){return [...missing]},get S(){return S},get cur(){return cur},get round(){return round},get rmiss(){return rmiss}};
 const D=ms=>QG.fast?5:ms;
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const pick=a=>a[Math.random()*a.length|0];
 const cap=x=>x[0].toUpperCase()+x.slice(1);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- languages: English and Albanian (Shqip) ---------- */
+// Every string the child or a grown-up sees goes through tr(), keyed by its English text.
+// {0}, {1} are filled in after translating. A string with no Albanian entry shows in English and is logged in QG.missing.
+const SQ={
+ // home + settings
+ 'Quiet Garden':'Kopshti i Qetë','Grown-up settings':'Për të rriturit','How do you feel right now?':'Si ndihesh tani?','For grown-ups':'Për të rriturit',
+ 'Activities':'Aktivitetet','Your garden. Each finished activity grows a flower in its patch.':'Kopshti yt. Çdo aktivitet i mbaruar rrit një lule në vendin e vet.',
+ 'Progress':'Përparimi','Recent check-ins':'Ndjenjat e fundit','Back to garden':'Kthehu te kopshti',
+ 'Read words aloud':'Lexo fjalët me zë','Soft sounds':'Tinguj të butë','Sound level':'Niveli i zërit','Quiet':'I ulët','Normal':'Normal',
+ 'Wait for a Next button':'Prit butonin Tjetra','Turn off movement':'Fik lëvizjet','Questions per activity':'Pyetje për aktivitet','Level':'Niveli',
+ 'Adjusts to the child':'Përshtatet me fëmijën','Always level 1':'Gjithmonë niveli 1','Always level 2':'Gjithmonë niveli 2','Always level 3':'Gjithmonë niveli 3',
+ 'Start again: clear flowers, levels and progress':'Fillo nga e para: fshi lulet, nivelet dhe përparimin','Clear all':'Fshi të gjitha','Cleared':'U fshi',
+ 'Tap again to clear':'Shtyp përsëri për ta fshirë','Done':'Gati','Language':'Gjuha',
+ 'Read-aloud uses the device’s own voice for the language, if it has one.':'Leximi me zë përdor zërin shqip të pajisjes, nëse e ka.',
+ 'I will read the words out loud.':'Do t’i lexoj fjalët me zë.',
+ '<b>Feelings</b>: reading faces and naming emotions. At level 3 the child works out a feeling from a story alone.':'<b>Ndjenjat</b>: të lexosh fytyrat dhe t’u vësh emër emocioneve. Në nivelin 3 fëmija e kupton ndjenjën vetëm nga një tregim.',
+ '<b>Sorting</b>: colour, then shape, then switching rules between the two, which builds flexible thinking.':'<b>Renditja</b>: sipas ngjyrës, pastaj sipas formës, pastaj duke ndërruar rregullin mes tyre, gjë që ndërton mendim fleksibël.',
+ '<b>My routines</b>: putting everyday steps in order. At level 3 one card does not belong and is left out.':'<b>Rutinat e mia</b>: të vësh me radhë hapat e përditshëm. Në nivelin 3 një kartë nuk i përket rutinës dhe lihet jashtë.',
+ '<b>Patterns</b>: spotting what comes next, from simple pairs to longer patterns with lookalike choices.':'<b>Modelet</b>: të gjesh çfarë vjen më pas, nga çiftet e thjeshta te modelet më të gjata me zgjedhje që ngjajnë.',
+ '<b>Kind words</b>: what to say when sharing, asking for help or needing a break. At level 3 the child also says how the other person might feel.':'<b>Fjalë të mira</b>: çfarë të thuash kur ndan diçka, kërkon ndihmë ose ke nevojë për pushim. Në nivelin 3 fëmija thotë edhe si mund të ndihet personi tjetër.',
+ '<b>Look and find</b>: following where someone looks (joint attention). Level 1 adds a pointing hand; at level 3 the child works out what a friend wants from their eyes alone.':'<b>Shiko dhe gjej</b>: të ndjekësh se ku shikon dikush (vëmendja e përbashkët). Në nivelin 1 shoku tregon edhe me dorë; në nivelin 3 fëmija kupton çfarë do shoku vetëm nga sytë.',
+ '<b>My body</b>: noticing body signals such as hunger, thirst, tiredness, cold, heat, needing the toilet or a racing heart, and choosing what helps.':'<b>Trupi im</b>: të vësh re sinjalet e trupit si uria, etja, lodhja, të ftohtit, vapa, nevoja për tualet ose zemra që rreh shpejt, dhe të zgjedhësh çfarë ndihmon.',
+ '<b>Listen and do</b>: following spoken instructions, from one step to two steps in order, then instructions with “before”.':'<b>Dëgjo dhe bëj</b>: të ndjekësh udhëzime me zë, nga një hap te dy hapa me radhë, pastaj udhëzime me “para se”.',
+ '<b>Breathing</b>: five slow breaths, growing from three to five seconds each.':'<b>Frymëmarrja</b>: pesë frymëmarrje të ngadalta, nga tre deri në pesë sekonda secila.',
+ '<b>Story time</b>: nine short animated social stories, from plans changing and visiting the doctor to haircuts, losing a game, new food and asking for help. They only play when the child presses Play.':'<b>Koha e historive</b>: nëntë histori të shkurtra sociale me animacion, nga ndryshimi i planeve dhe vizita te mjeku deri te qethja, humbja në lojë, ushqimi i ri dhe kërkimi i ndihmës. Luhen vetëm kur fëmija shtyp Luaj.',
+ 'There are no timers and no buzzers. After each right answer the game waits for the child to press Next, so nothing moves on by surprise, and sounds start quiet and can be turned up or off. A wrong choice fades so the child can try again, and after two tries the right answer glows. Levels move up when most answers are right the first time and down when a round is hard; you can lock a level in settings. Number keys 1 to 4 pick answers, and the arrow keys move through stories. All movement is slow and soft, and Turn off movement stops it completely. Progress is kept only on this device. This game supports, and does not replace, the work of therapists and teachers.':
+  'Nuk ka kohëmatës dhe as zile. Pas çdo përgjigjeje të saktë loja pret që fëmija të shtypë Tjetra, që asgjë të mos ndryshojë papritur, dhe tingujt fillojnë të ulët e mund të rriten ose të fiken. Një zgjedhje e gabuar zbehet që fëmija të provojë përsëri, dhe pas dy provash përgjigjja e saktë shkëlqen. Niveli ngrihet kur shumica e përgjigjeve janë të sakta herën e parë dhe ulet kur një raund është i vështirë; mund ta bllokoni nivelin te cilësimet. Tastet 1 deri në 4 zgjedhin përgjigjet dhe shigjetat lëvizin nëpër histori. Çdo lëvizje është e ngadaltë dhe e butë, dhe Fik lëvizjet i ndalon plotësisht. Përparimi ruhet vetëm në këtë pajisje. Kjo lojë mbështet, dhe nuk zëvendëson, punën e terapistëve dhe mësuesve.',
+ // activities
+ 'Feelings':'Ndjenjat','How does Sam feel?':'Si ndihet Sami?','Sorting':'Renditja','Put each shape in its basket':'Vendos çdo formë në shportën e saj',
+ 'My routines':'Rutinat e mia','What happens first, next, last?':'Çfarë vjen së pari, pastaj, në fund?','Patterns':'Modelet','What comes next?':'Çfarë vjen më pas?',
+ 'Kind words':'Fjalë të mira','What could you say?':'Çfarë mund të thuash?','Look and find':'Shiko dhe gjej','Looking':'Shikimi','What is my friend looking at?':'Çfarë po shikon shoku im?',
+ 'My body':'Trupi im','What does my body need?':'Çfarë i duhet trupit tim?','Listen and do':'Dëgjo dhe bëj','Listening':'Dëgjimi','Tap what you hear':'Prek atë që dëgjon',
+ 'Breathing':'Frymëmarrja','Five slow breaths with Pip':'Pesë frymëmarrje të ngadalta me Pipin','Story time':'Koha e historive','Stories':'Historitë','Short stories to watch':'Histori të shkurtra për të parë',
+ 'Level {0}':'Niveli {0}','{0} of {1} watched':'{0} nga {1} të para','Ready to grow':'Gati për t’u rritur','{0} flower grown':'{0} lule u rrit','{0} flowers grown':'{0} lule u rritën',
+ // check-in
+ 'Happy':'Gëzim','Calm':'Qetësi','Sad':'Trishtim','Angry':'Zemërim','Worried':'Shqetësim','Breathe with Pip':'Merr frymë me Pipin',
+ 'That’s great! Which game would you like to play?':'Shumë mirë! Cilën lojë do të luash?','Calm is a lovely feeling. Pick any game you like.':'Qetësia është ndjenjë e bukur. Zgjidh cilëndo lojë që do.',
+ 'It’s okay to feel sad. Slow breaths can help, and you can tell a grown-up.':'Trishtimi është në rregull. Frymëmarrjet e ngadalta ndihmojnë, dhe mund t’i tregosh një të rrituri.',
+ 'It’s okay to feel angry. Let’s breathe slowly to help your body calm down.':'Zemërimi është në rregull. Le të marrim frymë ngadalë që trupi të qetësohet.',
+ 'It’s okay to feel worried. Breathing slowly can help you feel safe. You can tell a grown-up too.':'Shqetësimi është në rregull. Frymëmarrja e ngadaltë të ndihmon të ndihesh më mirë. Mund t’i tregosh edhe një të rrituri.',
+ 'Today {0}':'Sot {0}','Yesterday {0}':'Dje {0}',
+ // progress
+ '{0}, level {1}':'{0}, niveli {1}','{0}% right first time':'{0}% të sakta herën e parë','{0}% right first time over {1} question':'{0}% të sakta herën e parë në {1} pyetje','{0}% right first time over {1} questions':'{0}% të sakta herën e parë në {1} pyetje',
+ '. Tricky: {0}':'. Të vështira: {0}','Not played yet':'Ende pa u luajtur','{0} session':'{0} seancë','{0} sessions':'{0} seanca','{0} breathing session':'{0} seancë frymëmarrjeje','{0} breathing sessions':'{0} seanca frymëmarrjeje',
+ '{0} of {1} stories watched':'{0} nga {1} histori të para','Watched {0} of {1}: {2}':'Të para {0} nga {1}: {2}','No stories watched yet':'Ende asnjë histori e parë',
+ 'No check-ins yet. They appear here when the child picks a feeling on the home screen.':'Ende asnjë ndjenjë e zgjedhur. Shfaqen këtu kur fëmija zgjedh një ndjenjë në faqen kryesore.',
+ // engine
+ 'Yes, well done!':'Po, të lumtë!','That’s right!':'Ashtu është!','Great job!':'Punë e shkëlqyer!','You got it!':'E gjete!','Next':'Tjetra','See my flower':'Shiko lulen time',
+ 'Good try. Let’s pick another one.':'Provë e mirë. Le të zgjedhim një tjetër.',' Try the one that is glowing.':' Provo atë që shkëlqen.','{0} of {1} done':'{0} nga {1} gati',
+ 'You grew a flower!':'Rrite një lule!','You watched “{0}”. ':'Pe “{0}”. ','It is in the {0} patch of your garden.':'Është te pjesa “{0}” e kopshtit tënd.',
+ ' Next time, {0} will be a little more of a challenge.':' Herën tjetër, “{0}” do të jetë pak më sfiduese.','Watch another':'Shiko një tjetër','Play again':'Luaj përsëri','See my garden':'Shiko kopshtin tim',
+ // feelings
+ 'Listen to what happened.':'Dëgjo çfarë ndodhi.','How might Sam feel?':'Si mund të ndihet Sami?','Yes. Sam feels {0}.':'Po. Sami ndihet {0}.',
+ 'Think about what happened to Sam. Try another.':'Mendo çfarë i ndodhi Samit. Provo një tjetër.','Look at Sam’s eyes and mouth. Try another.':'Shiko sytë dhe gojën e Samit. Provo një tjetër.',
+ 'Sam got a present from a friend.':'Sami mori një dhuratë nga një shok.','Sam dropped their ice cream.':'Samit i ra akullorja.','Someone knocked down Sam’s tower on purpose.':'Dikush ia rrëzoi Samit kullën me qëllim.',
+ 'Sam opened a box and a toy jumped out.':'Sami hapi një kuti dhe një lodër kërceu jashtë.','Sam heard a loud bang in the dark.':'Sami dëgjoi një krismë të fortë në errësirë.','Sam is lying in the grass, listening to birds.':'Sami është shtrirë në bar dhe dëgjon zogjtë.',
+ // sorting
+ 'Sort by colour':'Rendit sipas ngjyrës','Sort by shape':'Rendit sipas formës','Which basket is {0}?':'Cila shportë është {0}?','Which basket has the {0}?':'Cila shportë ka {0}?',
+ 'Sort by colour. Which basket is {0}?':'Rendit sipas ngjyrës. Cila shportë është {0}?','Sort by shape. Which basket has the {0}?':'Rendit sipas formës. Cila shportë ka {0}?',
+ '{0} Put {1} there.':'{0} Vendos {1} atje.','{0} basket':'Shporta: {0}','Yes! {0} goes in {1}.':'Po! {0} shkon në {1}.',
+ 'We are sorting by colour this time. Look at the colour only.':'Këtë herë po rendisim sipas ngjyrës. Shiko vetëm ngjyrën.','We are sorting by shape this time. Look at the shape only.':'Këtë herë po rendisim sipas formës. Shiko vetëm formën.',
+ 'That basket is {0}. Find the {1} one.':'Ajo shportë është {0}. Gjej shportën {1}.','That basket has a {0}. Find the {1}.':'Ajo shportë ka {0}. Gjej shportën me {1}.',
+ // routines
+ 'Washing hands':'Larja e duarve','Brushing teeth':'Larja e dhëmbëve','Getting dressed':'Veshja','Bedtime':'Koha e gjumit','Going to the park':'Shkojmë në park',
+ 'What do we do first?':'Çfarë bëjmë së pari?',' One card does not belong.':' Një kartë nuk i përket.','Yes! What comes next?':'Po! Çfarë vjen më pas?','empty':'bosh',
+ 'All done! That’s how we wash our hands.':'Mbaruam! Kështu i lajmë duart.','All done! That’s how we brush our teeth.':'Mbaruam! Kështu i lajmë dhëmbët.','All done! That’s how we get dressed.':'Mbaruam! Kështu vishemi.',
+ 'All done! That’s how we get ready for bed.':'Mbaruam! Kështu përgatitemi për gjumë.','All done! That’s how we go to the park.':'Mbaruam! Kështu shkojmë në park.',
+ '“{0}” is not part of {1}. We can leave it out.':'“{0}” nuk është pjesë e kësaj rutine. Mund ta lëmë jashtë.','That one comes later. What happens before it?':'Ajo vjen më vonë. Çfarë ndodh para saj?',
+ 'Turn on the water':'Hap ujin','Add soap':'Vër sapun','Rub hands together':'Fërko duart','Rinse the soap off':'Shpëla sapunin','Dry with a towel':'Thaji me peshqir','Eat a sandwich':'Ha një sanduiç',
+ 'Put paste on the brush':'Vër pastë në furçë','Brush top and bottom teeth':'Laj dhëmbët lart e poshtë','Spit and rinse':'Pështy dhe shpëla gojën','Put the brush away':'Vendose furçën në vend','Put on your shoes':'Vish këpucët',
+ 'Put on underwear':'Vish të brendshmet','Put on trousers':'Vish pantallonat','Put on a T-shirt':'Vish bluzën','Put on socks':'Vish çorapet','Put on shoes':'Mbath këpucët','Turn off the lights':'Fik dritat',
+ 'Put on pyjamas':'Vish pizhamet','Brush teeth':'Laj dhëmbët','Read a story':'Lexo një përrallë','Lights off and sleep':'Fik dritën dhe fli','Go to the park':'Shko në park',
+ 'Put on coat and shoes':'Vish xhaketën dhe këpucët','Walk to the park':'Ec deri në park','Play on the swings':'Luaj në lëkundëse','Walk home':'Kthehu në shtëpi',
+ // patterns
+ 'Look at the pattern. What comes next?':'Shiko modelin. Çfarë vjen më pas?','Pattern: {0}, then what?':'Modeli: {0}, pastaj çfarë?','Yes! {0} comes next.':'Po! {0} vjen më pas.',
+ 'Look at the pattern again. Say it out loud with me.':'Shiko modelin përsëri. Thuaje me zë bashkë me mua.',
+ // kind words
+ 'What could you say or do?':'Çfarë mund të thuash ose të bësh?','Think about what just happened. Try another.':'Mendo çfarë sapo ndodhi. Provo një tjetër.',
+ 'How might your friend feel?':'Si mund të ndihet shoku yt?','How might the other child feel?':'Si mund të ndihet fëmija tjetër?','How might they feel?':'Si mund të ndihen?','How might you feel?':'Si mund të ndihesh?','How might the new child feel?':'Si mund të ndihet fëmija i ri?',
+ 'Yes. Your friend might feel happy.':'Po. Shoku yt mund të ndihet i lumtur.','Yes. The other child might feel happy.':'Po. Fëmija tjetër mund të ndihet i lumtur.','Yes. They might feel happy.':'Po. Mund të ndihen të lumtur.',
+ 'Yes. You might feel happy.':'Po. Mund të ndihesh mirë.','Yes. You might feel calm.':'Po. Mund të ndihesh i qetë.','Yes. The other child might feel calm.':'Po. Fëmija tjetër mund të ndihet i qetë.','Yes. The new child might feel happy.':'Po. Fëmija i ri mund të ndihet i lumtur.',
+ 'A friend shares their crayons with you.':'Një shok ndan me ty lapsat me ngjyra.','You said thank you. How might your friend feel?':'I the faleminderit. Si mund të ndihet shoku yt?',
+ '“Thank you!”':'“Faleminderit!”','Yes! Saying thank you makes your friend feel happy.':'Po! Kur thua faleminderit, shoku yt gëzohet.','Take all the crayons':'Merr të gjithë lapsat','Then your friend has none. Let’s pick another.':'Atëherë shoku yt nuk ka asnjë. Le të zgjedhim një tjetër.',
+ 'Throw them on the floor':'Hidhi në dysheme','That could make your friend sad. Let’s pick another.':'Kjo mund ta mërzitë shokun tënd. Le të zgjedhim një tjetër.',
+ 'You want a turn on the swing, but someone is on it.':'Do të lëkundesh, por dikush është në lëkundëse.','You asked nicely and waited. How might the other child feel?':'E kërkove me mirësjellje dhe prite. Si mund të ndihet fëmija tjetër?',
+ '“Can I have a turn next?”':'“A mund të vij unë pas teje?”','Yes! Asking and waiting is a great way to take turns.':'Po! Të pyesësh dhe të presësh është mënyrë e shkëlqyer për të pritur radhën.','Pull them off':'Tërhiqe poshtë','That could hurt them. Let’s pick another.':'Kjo mund ta lëndojë. Le të zgjedhim një tjetër.',
+ 'Shout at them':'Bërtit','Shouting can scare people. Let’s pick another.':'Të bërtiturat i trembin njerëzit. Le të zgjedhim një tjetër.',
+ 'Someone says “Hello!” to you.':'Dikush të thotë “Përshëndetje!”.','You waved back. How might they feel?':'I bëre me dorë. Si mund të ndihen?','Wave or say “Hi”':'Bëj me dorë ose thuaj “Tung”',
+ 'Yes! A wave or a “hi” are both great.':'Po! Edhe me dorë, edhe “tung”, janë shumë mirë.','Push them away':'Shtyje','That could hurt. Let’s pick another.':'Kjo mund të lëndojë. Le të zgjedhim një tjetër.','Grab their bag':'Rrëmbeja çantën','That is their bag. Let’s pick another.':'Ajo është çanta e tyre. Le të zgjedhim një tjetër.',
+ 'Your friend fell down and looks sad.':'Shoku yt ra dhe duket i mërzitur.','You asked if they were okay and helped them up. How might your friend feel now?':'E pyete nëse ishte mirë dhe e ndihmove të ngrihej. Si mund të ndihet shoku yt tani?',
+ '“Are you okay?”':'“A je mirë?”','Yes! Asking shows you care about your friend.':'Po! Kur pyet, tregon se kujdesesh për shokun.','Laugh at them':'Qesh me të','That could make them feel worse. Let’s pick another.':'Kjo mund ta bëjë të ndihet më keq. Le të zgjedhim një tjetër.',
+ 'Take their toy':'Merri lodrën','That would make them sadder. Let’s pick another.':'Kjo do ta mërzitte edhe më. Le të zgjedhim një tjetër.',
+ 'You can’t open your lunch box.':'Nuk mund ta hapësh kutinë e drekës.','A grown-up helped you open it. How might you feel?':'Një i rritur të ndihmoi ta hapësh. Si mund të ndihesh?','“Can you help me, please?”':'“Më ndihmon, të lutem?”',
+ 'Yes! It’s always okay to ask for help.':'Po! Gjithmonë është në rregull të kërkosh ndihmë.','Throw the lunch box':'Hidhe kutinë e drekës','It might break. Let’s pick another.':'Mund të thyhet. Le të zgjedhim një tjetër.','Take someone else’s lunch':'Merr drekën e dikujt tjetër','That is their lunch. Let’s pick another.':'Ajo është dreka e tyre. Le të zgjedhim një tjetër.',
+ 'The room is too loud and you feel upset.':'Në dhomë ka shumë zhurmë dhe ndihesh keq.','You had a quiet break. How might you feel now?':'Bëre një pushim të qetë. Si mund të ndihesh tani?','“I need a quiet break, please.”':'“Kam nevojë për një pushim të qetë, të lutem.”',
+ 'Yes! Asking for a break is a really good choice.':'Po! Të kërkosh pushim është zgjedhje shumë e mirë.','Hit something':'Godit diçka','You or someone else could get hurt. Let’s pick another.':'Ti ose dikush tjetër mund të lëndoheni. Le të zgjedhim një tjetër.',
+ 'Run outside without telling':'Vrapo jashtë pa i thënë kujt','Grown-ups need to know you are safe. Let’s pick another.':'Të rriturit duhet ta dinë që je i sigurt. Le të zgjedhim një tjetër.',
+ 'You bumped into someone by accident.':'U përplase me dikë pa dashje.','You said sorry. How might the other child feel now?':'Kërkove falje. Si mund të ndihet fëmija tjetër tani?','“Sorry, are you okay?”':'“Më fal, a je mirë?”',
+ 'Yes! Saying sorry helps fix an accident.':'Po! Kur kërkon falje, e rregullon gabimin.','Bump them again':'Përplasu përsëri','Say “It was your fault!”':'Thuaj “Ishte faji yt!”','It was an accident. Let’s pick another.':'Ishte pa dashje. Le të zgjedhim një tjetër.',
+ 'A new child wants to play with you.':'Një fëmijë i ri do të luajë me ty.','You asked them to play. How might the new child feel?':'E ftove të luante. Si mund të ndihet fëmija i ri?','“Do you want to play blocks?”':'“Do të luajmë me kuba?”',
+ 'Yes! Inviting someone to play is very kind.':'Po! Të ftosh dikë të luajë është shumë e bukur.','Hide all the toys':'Fshih të gjitha lodrat','Then nobody can play. Let’s pick another.':'Atëherë askush nuk mund të luajë. Le të zgjedhim një tjetër.',
+ 'Tell them to go away':'Thuaji të ikë','That could make them sad. Let’s pick another.':'Kjo mund ta mërzitë. Le të zgjedhim një tjetër.',
+ // look and find
+ '{0} is pointing and looking.':'{0} po tregon me dorë dhe po shikon.','Look at {0}’s eyes.':'Shiko sytë e {0}.','People often look at what they want.':'Njerëzit shpesh shikojnë atë që duan.',
+ 'What is {0} looking at?':'Çfarë po shikon {0}?','{0} would like to play with something. What does {1} want?':'{0} do të luajë me diçka. Çfarë do?',
+ 'Yes! {0} is looking at {1}.':'Po! {0} po shikon {1}.','Yes! {0} is looking at {1}, so {2} wants {1}.':'Po! {0} po shikon {1}, pra do {1}.',
+ 'Follow {0}’s hand and eyes. Try another.':'Ndiq dorën dhe sytë e {0}. Provo një tjetër.','Look at {0}’s eyes. Which way are they looking?':'Shiko sytë e {0}. Nga po shikojnë?','{0} is looking at one of the toys':'{0} po shikon një nga lodrat',
+ // my body
+ 'Sam says: “{0}”':'Sami thotë: “{0}”','What could Sam do?':'Çfarë mund të bëjë Sami?','Yes! When {0}, I can {1}.':'Po! Kur {0}, mund të {1}.','That helps when {0}. Try another.':'Kjo ndihmon kur {0}. Provo një tjetër.',
+ // listen and do
+ 'Tap {0}.':'Prek {0}.','Tap {0}, then tap {1}.':'Prek {0}, pastaj prek {1}.','Before you tap {1}, tap {0}.':'Para se të prekësh {1}, prek {0}.','Hear it again':'Dëgjoje përsëri',
+ 'Yes! You tapped {0}.':'Po! Preke {0}.','Yes! You did both, in the right order.':'Po! I bëre të dyja, me radhën e duhur.','Yes! Now tap {0}.':'Po! Tani prek {0}.',
+ 'That one comes second. ':'Ajo vjen e dyta. ','“Before” means do the other one first.':'“Para se” do të thotë: bëje tjetrën më parë.','Which one comes first?':'Cila vjen e para?','You tapped {0}. Listen again: {1}':'Preke {0}. Dëgjo përsëri: {1}',
+ // breathing
+ 'Let’s breathe slowly together. Smell the flower, then blow out the candle.':'Le të marrim frymë ngadalë bashkë. Merr erë lulen, pastaj fryj qiriun.','Ready?':'Gati?','Start breathing':'Fillo frymëmarrjen',
+ 'Breath {0} of {1}. In for {2}, out for {2}.':'Frymëmarrja {0} nga {1}. Brenda për {2}, jashtë për {2}.','Smell the flower… ':'Merr erë lulen… ','Blow out the candle… ':'Fryj qiriun… ','Breathe in':'Merr frymë','Breathe out':'Nxirre frymën',
+ // story player
+ 'Pick a story to watch. Press Play when you are ready.':'Zgjidh një histori për të parë. Shtyp Luaj kur të jesh gati.','{0} parts':'{0} pjesë',', watched':', e parë','Back':'Prapa','Play':'Luaj','Pause':'Ndalo','The end':'Fund','Part {0} of {1}':'Pjesa {0} nga {1}',
+ 'Doctor':'Mjeku','Haircuts':'Berberi',
+ 'When plans change':'Kur ndryshojnë planet','Going to the doctor':'Te mjeku','Loud noises':'Zhurmat e forta','Taking turns':'Të presim radhën','Making a friend':'Një shok i ri',
+ 'Getting a haircut':'Te berberi','When I lose a game':'Kur humbas në lojë','Trying a new food':'Provoj një ushqim të ri','Asking for help':'Kërkoj ndihmë',
+ 'Today I want to go to the park.':'Sot dua të shkoj në park.','Oh! It is raining. We can’t go to the park today.':'Oh! Po bie shi. Sot nuk mund të shkojmë në park.',
+ 'Plans can change. I might feel sad or cross. That is okay.':'Planet mund të ndryshojnë. Mund të ndihem i trishtuar ose i inatosur. Kjo është në rregull.','I take three slow breaths. In, and out.':'Marr tri frymë ngadalë. Brenda, dhe jashtë.',
+ 'A grown-up helps me choose a new plan.':'Një i rritur më ndihmon të zgjedh një plan të ri.','We build a tall tower. The park can wait for another day.':'Ndërtojmë një kullë të lartë. Parku mund të presë për një ditë tjetër.',
+ 'Today I am going to the doctor.':'Sot po shkoj te mjeku.','First we wait. I can play with a toy while I wait.':'Së pari presim. Mund të luaj me një lodër ndërsa pres.',
+ 'The doctor says hello. Doctors help people stay well.':'Mjeku më përshëndet. Mjekët i ndihmojnë njerëzit të jenë mirë.','The doctor listens to my heart. It feels cold, but it does not hurt.':'Mjeku më dëgjon zemrën. Është pak e ftohtë, por nuk dhemb.',
+ 'All done! I get a sticker.':'Mbaruam! Marr një ngjitëse.','Then we go home. I did it!':'Pastaj shkojmë në shtëpi. Ia dola!',
+ 'Sometimes there is a loud noise, like a bell.':'Ndonjëherë ka një zhurmë të fortë, si një zile.','Loud noises can feel too big. I can cover my ears.':'Zhurmat e forta mund të duken shumë të mëdha. Mund të mbuloj veshët.',
+ 'I can wear my ear defenders to make it quieter.':'Mund të vendos kufjet mbrojtëse që të ketë më pak zhurmë.','I can tell a grown-up: “It is too loud.”':'Mund t’i them një të rrituri: “Ka shumë zhurmë.”',
+ 'I can go to a quiet place and breathe slowly.':'Mund të shkoj në një vend të qetë dhe të marr frymë ngadalë.','The noise stops. I feel calm again.':'Zhurma ndalon. Ndihem përsëri i qetë.',
+ 'There is one swing. My friend is on it.':'Ka vetëm një lëkundëse. Shoqja ime është në të.','I ask: “Can I have a turn next?”':'Pyes: “A mund të vij unë pas teje?”',
+ 'I wait and count to ten. Waiting can be hard. I can do it.':'Pres dhe numëroj deri në dhjetë. Pritja mund të jetë e vështirë. Unë mundem.','Now it is my turn! My friend waits for me.':'Tani është radha ime! Shoqja ime më pret.',
+ 'Taking turns means we both get to play.':'Kur presim radhën, luajmë të dy.','A new child is at the park.':'Në park ka një fëmijë të ri.','I can wave and say “Hi!”':'Mund t’i bëj me dorë dhe t’i them “Tung!”',
+ 'I can ask: “Do you want to play?”':'Mund ta pyes: “Do të luajmë?”','We play ball together. Playing together is fun.':'Luajmë me top bashkë. Të luash bashkë është argëtuese.','Time to go home. We wave goodbye. See you next time!':'Është koha të shkojmë në shtëpi. Përshëndetemi me dorë. Shihemi herën tjetër!',
+ 'Today Gran is taking me to get a haircut.':'Sot gjyshja më çon te berberi.','I sit in the big chair. A cape keeps the hair off my clothes.':'Ulem në karrigen e madhe. Një mantel i mbron rrobat nga flokët.',
+ 'The clippers buzz. Buzzing can feel tickly or loud.':'Makina e qethjes zukat. Zukatja mund të gudulisë ose të duket e fortë.','I hold my teddy and count. I can say “Stop, please” if I need a break.':'Mbaj arushin dhe numëroj. Mund të them “Ndalo, të lutem” nëse kam nevojë për pushim.',
+ 'Snip, snip. Bits of hair fall down. Cutting hair does not hurt.':'Krrap, krrap. Copa flokësh bien poshtë. Qethja nuk dhemb.','All done! I look in the mirror. I did it!':'Mbaruam! Shikohem në pasqyrë. Ia dola!',
+ 'Zoe and I play a board game.':'Unë dhe Zoja luajmë një lojë me tabelë.','Zoe gets to the end first. Zoe wins this time.':'Zoja arrin e para në fund. Këtë herë fiton Zoja.',
+ 'I wanted to win. I feel cross. My hands feel tight.':'Doja të fitoja. Ndihem i inatosur. Duart më shtrëngohen.','I squeeze my hands, then let them go. I take a slow breath.':'I shtrëngoj duart, pastaj i lëshoj. Marr frymë ngadalë.',
+ 'I say: “Good game!” Zoe smiles.':'Them: “Lojë e bukur!” Zoja buzëqesh.','We play again. Sometimes I win and sometimes my friend wins.':'Luajmë përsëri. Ndonjëherë fitoj unë dhe ndonjëherë fiton shoqja ime.',
+ 'There is a new food on my plate. It is green and bumpy.':'Në pjatë kam një ushqim të ri. Është i gjelbër dhe me gunga.','New food can feel strange. I might not want it yet. That is okay.':'Ushqimi i ri mund të duket i çuditshëm. Mund të mos e dua ende. Kjo është në rregull.',
+ 'First I look at it. Then I smell it.':'Së pari e shikoj. Pastaj i marr erë.','I can touch it, then take a tiny bite.':'Mund ta prek, pastaj të kafshoj një copëz të vogël.',
+ 'If I don’t like it, I can say “No, thank you.”':'Nëse nuk më pëlqen, mund të them “Jo, faleminderit.”','Trying something new is brave! Biscuit thinks so too.':'Të provosh diçka të re është guxim! Edhe Biskota mendon kështu.',
+ 'Gran and I go to the shop.':'Unë dhe gjyshja shkojmë në dyqan.','Oh! I can’t see Gran. I feel worried.':'Oh! Nuk e shoh gjyshen. Ndihem i shqetësuar.','I stay where I am and take a slow breath.':'Qëndroj aty ku jam dhe marr frymë ngadalë.',
+ 'I look for a helper with a name badge.':'Kërkoj një punonjës me kartë emri.','I say: “I need help. I can’t find my Gran.”':'Them: “Kam nevojë për ndihmë. Nuk e gjej gjyshen.”',
+ 'The helper calls Gran, and Gran comes. Asking for help was the right thing to do!':'Punonjësi e thërret gjyshen dhe gjyshja vjen. Kërkimi i ndihmës ishte gjëja e duhur!',
+ 'Let’s build a tower inside!':'Le të ndërtojmë një kullë brenda!','Hello, Sam!':'Përshëndetje, Sam!','It is too loud.':'Ka shumë zhurmë.','Can I have a turn next?':'A mund të vij unë pas teje?','Hi!':'Tung!',
+ 'Do you want to play ball?':'Do të luajmë me top?','Hi Sam, I’m Kai.':'Tung Sam, unë jam Kai.','Stop, please.':'Ndalo, të lutem.','Good game!':'Lojë e bukur!','No, thank you.':'Jo, faleminderit.','I need help. I can’t find my Gran.':'Më duhet ndihmë. Nuk e gjej gjyshen.',
+ // tricky-item names shown in Progress
+ 'happy':'i lumtur','sad':'i trishtuar','angry':'i zemëruar','surprised':'i habitur','scared':'i frikësuar','calm':'i qetë',
+ 'sorting by colour':'renditja sipas ngjyrës','sorting by shape':'renditja sipas formës','washing hands':'larja e duarve','brushing teeth':'larja e dhëmbëve','getting dressed':'veshja','bedtime':'koha e gjumit','going to the park':'shkojmë në park',
+ '{0} patterns':'modelet {0}','{0} (feelings)':'{0} (ndjenjat)','sharing':'të ndash','taking turns':'të presësh radhën','greetings':'përshëndetjet','caring':'kujdesi','asking for help':'të kërkosh ndihmë','asking for a break':'të kërkosh pushim','saying sorry':'të kërkosh falje','joining in':'të bashkohesh',
+ 'following a point':'të ndjekësh dorën','following eyes and head':'të ndjekësh sytë dhe kokën','reading what someone wants':'të kuptosh çfarë do dikush',
+ 'feeling {0}':'kur {0}','one-step instructions':'udhëzime me një hap','two-step instructions':'udhëzime me dy hapa','“before” instructions':'udhëzime me “para se”'
+};
+// Albanian grammar for the generated sentences: shapes, colours, names and body feelings.
+const SQ_SHAPE={circle:{n:'rrethi',a:'rrethin',i:'rreth',g:'m'},square:{n:'katrori',a:'katrorin',i:'katror',g:'m'},tri:{n:'trekëndëshi',a:'trekëndëshin',i:'trekëndësh',g:'m'},heart:{n:'zemra',a:'zemrën',i:'zemër',g:'f'}};
+const SQ_COL={berry:['','rozë'],blue:['','blu'],yel:['art','verdhë'],leaf:['art','gjelbër']};
+const SQ_FEEL={happy:'i lumtur',sad:'i trishtuar',angry:'i zemëruar',surprised:'i habitur',scared:'i frikësuar',calm:'i qetë'};
+const SQ_NAME={Sam:{n:'Sami',g:'Samit'},Mia:{n:'Mia',g:'Mias'},Leo:{n:'Leo',g:'Leos'},Zoe:{n:'Zoja',g:'Zojës'}};
+const SQ_THING={ball:['Topi','topin'],apple:['Molla','mollën'],teddy:['Arushi','arushin'],book:['Libri','librin'],kite:['Balona e letrës','balonën e letrës'],drum:['Daullja','daullen'],cup:['Filxhani','filxhanin'],car:['Makina','makinën']};
+const SQ_BODY={
+ hungry:{clue:'Më gurgullon barku.',me:'kam uri',you:'ke uri',need:'Ha diçka',needI:'ha diçka'},
+ thirsty:{clue:'Goja më është tharë.',me:'kam etje',you:'ke etje',need:'Pi ujë',needI:'pi ujë'},
+ tired:{clue:'Sytë më rëndohen dhe më vjen gogësimë.',me:'jam i lodhur',you:'je i lodhur',need:'Pusho ose fli',needI:'pushoj ose fle'},
+ cold:{clue:'Po dridhem dhe duart i kam të ftohta.',me:'kam ftohtë',you:'ke ftohtë',need:'Vish një xhaketë',needI:'vesh një xhaketë'},
+ hot:{clue:'Fytyra më digjet dhe jam djersitur.',me:'kam vapë',you:'ke vapë',need:'Hiq pulovrën',needI:'heq pulovrën'},
+ toilet:{clue:'Nuk rri dot rehat dhe barku më duket plot poshtë.',me:'më duhet tualeti',you:'të duhet tualeti',need:'Shko në tualet',needI:'shkoj në tualet'},
+ upset:{clue:'Zemra më rreh shpejt dhe duart i kam të shtrënguara.',me:'jam i mërzitur',you:'je i mërzitur',need:'Merr frymë ngadalë',needI:'marr frymë ngadalë'},
+ noisy:{clue:'Zhurma më lëndon veshët.',me:'ka shumë zhurmë',you:'ka shumë zhurmë',need:'Vendos kufjet mbrojtëse',needI:'vendos kufjet mbrojtëse'},
+ hurt:{clue:'Rashë dhe më dhemb gjuri.',me:'më dhemb diçka',you:'të dhemb diçka',need:'Tregoji një të rrituri',needI:'i tregoj një të rrituri'}
+};
+const missing=new Set();
+const sq=()=>S.lang==='sq';
+function tr(en,...a){let t=en;if(sq()){if(Object.prototype.hasOwnProperty.call(SQ,en))t=SQ[en];else missing.add(en)}return t.replace(/\{(\d)\}/g,(m,i)=>a[i])}
+const plural=(n,one,many)=>tr(n===1?one:many,n);
+// colour word: 'f' = after a feminine noun or on its own for a basket, 'm' = after a masculine noun, 'a' = after a definite accusative
+function colSq(c,agree){const [art,w]=SQ_COL[c];return art?(agree==='m'?'i ':'e ')+w:w}
+// a shape with its colour. form: 'nom' (the pink circle), 'acc' (tap the pink circle), 'ind' (a pink circle, in lists)
+function nm(u,form='nom'){
+  if(!sq())return form==='ind'?`${COLORS[u.c].name.toLowerCase()} ${SHAPE_NAMES[u.k]}`:`the ${COLORS[u.c].name.toLowerCase()} ${SHAPE_NAMES[u.k]}`;
+  const sh=SQ_SHAPE[u.k];return form==='acc'?`${sh.a} ${colSq(u.c,'a')}`:form==='ind'?`${sh.i} ${colSq(u.c,sh.g)}`:`${sh.n} ${colSq(u.c,sh.g)}`;
+}
+const colName=c=>sq()?colSq(c,'f'):COLORS[c].name.toLowerCase();
+const shapeOne=k=>sq()?'një '+SQ_SHAPE[k].i:SHAPE_NAMES[k];
+const feelWord=k=>sq()?SQ_FEEL[k]:k;
+const nameN=n=>sq()?(SQ_NAME[n]||{n}).n:n,nameG=n=>sq()?(SQ_NAME[n]||{g:n}).g:n;
+const thingLabel=k=>sq()?SQ_THING[k][0]:cap(THINGS[k].n),thingAcc=k=>sq()?SQ_THING[k][1]:`the ${THINGS[k].n}`;
+const bodyT=c=>sq()?{...c,...SQ_BODY[c.k]}:{...c,me:BODY_EN[c.k][0],you:BODY_EN[c.k][1],needI:c.need.toLowerCase()};
+// names of tricky items in Progress, stored in English
+function keyName(k){if(!sq())return k;let m;
+  if((m=k.match(/^(\w+) patterns$/)))return tr('{0} patterns',m[1]);
+  if((m=k.match(/^(.+) \(feelings\)$/)))return tr('{0} (feelings)',tr(m[1]));
+  if((m=k.match(/^feeling (\w+)$/)))return tr('feeling {0}',(SQ_BODY[m[1]]||{me:m[1]}).me);
+  return tr(k)}
+
 
 /* ---------- sound + speech ---------- */
 let ac;
@@ -300,7 +507,8 @@ function chime(kind){
       [523,659,784].forEach(f=>tone(f,1.45,2.2,.035*v));
     }}catch(e){}
 }
-function say(t){$('live').textContent=t;if(!S.speak)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.85;u.pitch=1.1;speechSynthesis.speak(u)}catch(e){}}
+function voiceFor(u){u.lang=sq()?'sq-AL':'en';if(sq()){const v=speechSynthesis.getVoices().find(v=>/^sq/i.test(v.lang));if(v)u.voice=v}}
+function say(t){$('live').textContent=t;if(!S.speak)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.85;u.pitch=1.1;voiceFor(u);speechSynthesis.speak(u)}catch(e){}}
 
 /* ---------- drawings ---------- */
 function pip(mood='happy',size=56){
@@ -389,7 +597,7 @@ function drawGarden(){
     if(!n)g+=sprout(x,y);
     const xs=[0,-30,30,-15,16];
     for(let k=0;k<n;k++){const f=flower(x+xs[k],y+(k>2?-4:0),a.color,k?0.68:.8);g+=grew===a.id&&k===n-1?`<g class="grow">${f}</g>`:f}
-    g+=`<g transform="translate(${x} ${y+30})"><rect x="-56" y="-14" width="112" height="30" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><text text-anchor="middle" y="7" font-size="16" font-family="Atkinson Hyperlegible,sans-serif" font-weight="700" fill="var(--ink)">${a.g||a.name}</text></g></g>`;
+    g+=`<g transform="translate(${x} ${y+30})"><rect x="-56" y="-14" width="112" height="30" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><text text-anchor="middle" y="7" font-size="16" font-family="Atkinson Hyperlegible,sans-serif" font-weight="700" fill="var(--ink)">${tr(a.g||a.name)}</text></g></g>`;
     return g}).join('');
   $('garden').innerHTML=`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient></defs>
   <rect width="1200" height="420" fill="url(#sk)"/>
@@ -405,7 +613,7 @@ function drawGarden(){
 }
 function drawActs(){
   $('acts').innerHTML=ACTS.map(a=>{const n=S.stars[a.id]||0;
-    return `<button class="act" data-a="${a.id}"><span>${ICON[a.id]}</span><span><h3>${a.name}</h3><p>${a.sub}</p><span class="meta"><span>${a.id==='story'?`${Object.keys(stat('story').seen||{}).length} of ${STORIES.length} watched`:`Level ${lv(a.id)}`}</span><span>${n?`${n} flower${n>1?'s':''} grown`:'Ready to grow'}</span></span></span></button>`}).join('');
+    return `<button class="act" data-a="${a.id}"><span>${ICON[a.id]}</span><span><h3>${tr(a.name)}</h3><p>${tr(a.sub)}</p><span class="meta"><span>${a.id==='story'?tr('{0} of {1} watched',Object.keys(stat('story').seen||{}).length,STORIES.length):tr('Level {0}',lv(a.id))}</span><span>${n?plural(n,'{0} flower grown','{0} flowers grown'):tr('Ready to grow')}</span></span></span></button>`}).join('');
 }
 const CHECK=[
  {f:'happy',label:'Happy',msg:'That’s great! Which game would you like to play?'},
@@ -415,60 +623,60 @@ const CHECK=[
  {f:'scared',label:'Worried',msg:'It’s okay to feel worried. Breathing slowly can help you feel safe. You can tell a grown-up too.',calm:1}
 ];
 function drawCheck(sel){
-  $('feelrow').innerHTML=CHECK.map(c=>`<button data-f="${c.f}" aria-pressed="${sel===c.f}">${face(c.f,'x')}${c.label}</button>`).join('');
+  $('feelrow').innerHTML=CHECK.map(c=>`<button data-f="${c.f}" aria-pressed="${sel===c.f}">${face(c.f,'x')}${tr(c.label)}</button>`).join('');
 }
 function checkIn(f){
   const c=CHECK.find(x=>x.f===f);if(!c)return;
   S.checkins.unshift({t:Date.now(),f});S.checkins.length=Math.min(S.checkins.length,30);save();
   drawCheck(f);
-  $('feelout').innerHTML=`${pip(c.calm?'think':'proud')}<span>${c.msg}</span>${c.calm?'<button class="pill main" id="goBreathe">Breathe with Pip</button>':''}`;
+  $('feelout').innerHTML=`${pip(c.calm?'think':'proud')}<span>${tr(c.msg)}</span>${c.calm?`<button class="pill main" id="goBreathe">${tr('Breathe with Pip')}</button>`:''}`;
   if($('goBreathe'))$('goBreathe').onclick=()=>start('breathe');
-  say(c.msg);drawProg();
+  say(tr(c.msg));drawProg();
 }
 function when(t){const d=new Date(t),now=new Date(),y=new Date(now);y.setDate(now.getDate()-1);
-  const tm=d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
-  if(d.toDateString()===now.toDateString())return `Today ${tm}`;if(d.toDateString()===y.toDateString())return `Yesterday ${tm}`;
-  return d.toLocaleDateString([], {weekday:'short',day:'numeric',month:'short'})+' '+tm}
+  const loc=sq()?'sq':[],tm=d.toLocaleTimeString(loc,{hour:'numeric',minute:'2-digit'});
+  if(d.toDateString()===now.toDateString())return tr('Today {0}',tm);if(d.toDateString()===y.toDateString())return tr('Yesterday {0}',tm);
+  return d.toLocaleDateString(loc,{weekday:'short',day:'numeric',month:'short'})+' '+tm}
 function drawProg(){
   $('prog').innerHTML=ACTS.map(a=>{const s=stat(a.id),pct=s.rounds?Math.round(s.first/s.rounds*100):0;
-    const tricky=Object.entries(s.miss).sort((x,y)=>y[1]-x[1]).slice(0,2).map(x=>esc(x[0]));
+    const tricky=Object.entries(s.miss).sort((x,y)=>y[1]-x[1]).slice(0,2).map(x=>esc(keyName(x[0])));
     if(a.id==='story'){const k=Object.keys(s.seen||{}).length;
-      return `<div class="prow" data-prog="story"><b>Story time</b><div class="track" role="img" aria-label="${k} of ${STORIES.length} stories watched"><i style="width:${k/STORIES.length*100}%"></i></div><small>${k?`Watched ${k} of ${STORIES.length}: ${STORIES.filter(x=>s.seen[x.id]).map(x=>x.title).join(', ')}`:'No stories watched yet'}</small></div>`}
-    const right=a.id==='breathe'?`<small>${s.plays} session${s.plays===1?'':'s'}</small>`
-      :s.rounds?`<small>${pct}% right first time over ${s.rounds} question${s.rounds===1?'':'s'}${tricky.length?`. Tricky: ${tricky.join(', ')}`:''}</small>`:`<small class="empty">Not played yet</small>`;
-    return `<div class="prow" data-prog="${a.id}"><b>${a.name}, level ${lv(a.id)}</b><div class="track" role="img" aria-label="${a.id==='breathe'?`${s.plays} breathing session${s.plays===1?'':'s'}`:pct+'% right first time'}"><i style="width:${a.id==='breathe'?Math.min(100,s.plays*20):pct}%"></i></div>${right}</div>`}).join('');
-  $('checks').innerHTML=S.checkins.length?`<ul>${S.checkins.slice(0,6).map(c=>`<li>${esc(when(c.t))}: ${esc((CHECK.find(x=>x.f===c.f)||{label:c.f}).label)}</li>`).join('')}</ul>`:'<p class="empty">No check-ins yet. They appear here when the child picks a feeling on the home screen.</p>';
+      return `<div class="prow" data-prog="story"><b>${tr('Story time')}</b><div class="track" role="img" aria-label="${tr('{0} of {1} stories watched',k,STORIES.length)}"><i style="width:${k/STORIES.length*100}%"></i></div><small>${k?tr('Watched {0} of {1}: {2}',k,STORIES.length,STORIES.filter(x=>s.seen[x.id]).map(x=>tr(x.title)).join(', ')):tr('No stories watched yet')}</small></div>`}
+    const right=a.id==='breathe'?`<small>${plural(s.plays,'{0} session','{0} sessions')}</small>`
+      :s.rounds?`<small>${tr(s.rounds===1?'{0}% right first time over {1} question':'{0}% right first time over {1} questions',pct,s.rounds)}${tricky.length?tr('. Tricky: {0}',tricky.join(', ')):''}</small>`:`<small class="empty">${tr('Not played yet')}</small>`;
+    return `<div class="prow" data-prog="${a.id}"><b>${tr('{0}, level {1}',tr(a.name),lv(a.id))}</b><div class="track" role="img" aria-label="${a.id==='breathe'?plural(s.plays,'{0} breathing session','{0} breathing sessions'):tr('{0}% right first time',pct)}"><i style="width:${a.id==='breathe'?Math.min(100,s.plays*20):pct}%"></i></div>${right}</div>`}).join('');
+  $('checks').innerHTML=S.checkins.length?`<ul>${S.checkins.slice(0,6).map(c=>`<li>${esc(when(c.t))}: ${esc(tr((CHECK.find(x=>x.f===c.f)||{label:c.f}).label))}</li>`).join('')}</ul>`:`<p class="empty">${tr('No check-ins yet. They appear here when the child picks a feeling on the home screen.')}</p>`;
 }
 function home(){document.body.classList.remove('playing');clearTimeout(vt);cur=null;QG.target=null;try{speechSynthesis.cancel()}catch(e){}clearTimeout(bt);drawGarden();drawActs();drawProg();scrollTo(0,0)}
 
 /* ---------- play engine ---------- */
-function dots(){$('count').textContent=`${round} of ${cur.total} done`;$('dots').innerHTML=Array.from({length:cur.total},(_,i)=>`<i class="${i<round?'on':i===round?'now':''}"></i>`).join('')}
+function dots(){$('count').textContent=tr('{0} of {1} done',round,cur.total);$('dots').innerHTML=Array.from({length:cur.total},(_,i)=>`<i class="${i<round?'on':i===round?'now':''}"></i>`).join('')}
 function helper(text,mood){return `<div class="helper">${pip(mood)}<span id="htxt">${text}</span></div>`}
 function setHelp(t,mood='happy'){const h=document.querySelector('#stage .helper');if(h){h.querySelector('svg').outerHTML=pip(mood);if(mood==='proud')h.querySelector('svg').classList.add('hop');$('htxt').textContent=t}say(t)}
 function start(id){
   const a=ACTS.find(x=>x.id===id);if(!a)return;
   cur={...a,level:lv(id),total:id==='breathe'?5:+S.rounds,deck:[]};round=0;first=0;
-  $('ptitle').textContent=a.name;$('plvl').textContent=id==='story'?'':`Level ${cur.level}`;
+  $('ptitle').textContent=tr(a.name);$('plvl').textContent=id==='story'?'':tr('Level {0}',cur.level);
   document.body.classList.add('playing');scrollTo(0,0);next();
 }
 function good(msg){
   if(!cur)return;
   chime(true);const s=stat(cur.id);s.rounds++;if(!rmiss){s.first++;first++}save();
-  round++;dots();setHelp(msg||pick(['Yes, well done!','That’s right!','Great job!','You got it!']),'proud');
+  round++;dots();setHelp(msg||tr(pick(['Yes, well done!','That’s right!','Great job!','You got it!'])),'proud');
   then(()=>round>=cur.total?win():next(),round>=cur.total?'See my flower':'Next');
 }
 // Moves on: with "Wait for a Next button" on, only when the child presses Next; otherwise after a short pause.
 function then(fn,label='Next'){
   const c=cur,go=()=>{if(cur===c)fn()};
-  if(S.wait){const b=document.createElement('button');b.className='opt main';b.id='goNext';b.textContent=label;
+  if(S.wait){const b=document.createElement('button');b.className='opt main';b.id='goNext';b.textContent=tr(label);
     b.onclick=()=>{b.disabled=true;go()};$('stage').append(b);b.focus({preventScroll:true})}
   else bt=setTimeout(go,D(S.still?900:1400));
 }
 function soft(btn,msg,keep){
   chime(false);if(!keep){btn.classList.add('gone');btn.setAttribute('aria-disabled','true')}miss++;rmiss++;
   const s=stat(cur.id);if(cur.key)s.miss[cur.key]=(s.miss[cur.key]||0)+1;save();
-  let m=msg||'Good try. Let’s pick another one.';
-  if(miss>=2&&QG.target&&QG.target.isConnected){QG.target.classList.add('hint');m+=' Try the one that is glowing.'}
+  let m=msg||tr('Good try. Let’s pick another one.');
+  if(miss>=2&&QG.target&&QG.target.isConnected){QG.target.classList.add('hint');m+=tr(' Try the one that is glowing.')}
   setHelp(m,'think');
 }
 function next(){miss=0;rmiss=0;cur.key=null;QG.target=null;dots();R[cur.id]();$('stage').focus({preventScroll:true})}
@@ -484,9 +692,9 @@ function win(){
   save();QG.target=null;grew=id;
   const sparks=[[-50,-60,0],[46,-80,.6],[-30,-110,1.2],[58,-30,1.8],[0,-128,.9]].map(([x,y,d])=>`<g transform="translate(${x} ${y})"><path class="spark" style="animation-delay:${d}s" d="M0 -7 L2 -2 L7 0 L2 2 L0 7 L-2 2 L-7 0 L-2 -2Z" fill="#e9b937"/></g>`).join('');
   $('stage').innerHTML=`<div class="win stage" id="win" style="padding:0"><svg viewBox="-80 -150 160 170" aria-hidden="true"><ellipse cx="0" cy="0" rx="70" ry="14" fill="var(--soil)"/><g class="grow">${flower(0,0,cur.color,1.6)}</g>${sparks}</svg>
-  <h2>You grew a flower!</h2><p class="q" style="font-size:22px">${id==='story'?`You watched “${cur.st.title}”. `:''}It is in the ${cur.name} patch of your garden.${up?` Next time, ${cur.name.toLowerCase()} will be a little more of a challenge.`:''}</p>
-  <div class="row"><button class="opt" id="again">${id==='story'?'Watch another':'Play again'}</button><button class="opt main" id="toG">See my garden</button></div></div>`;
-  $('dots').innerHTML='';$('count').textContent='';say('You grew a flower!');chime('win');
+  <h2>${tr('You grew a flower!')}</h2><p class="q" style="font-size:22px">${id==='story'?tr('You watched “{0}”. ',tr(cur.st.title)):''}${tr('It is in the {0} patch of your garden.',tr(cur.name))}${up?tr(' Next time, {0} will be a little more of a challenge.',sq()?tr(cur.name):cur.name.toLowerCase()):''}</p>
+  <div class="row"><button class="opt" id="again">${tr(id==='story'?'Watch another':'Play again')}</button><button class="opt main" id="toG">${tr('See my garden')}</button></div></div>`;
+  $('dots').innerHTML='';$('count').textContent='';say(tr('You grew a flower!'));chime('win');
   $('again').onclick=()=>start(cur.id);$('toG').onclick=home;$('toG').focus();
 }
 function deal(pool){if(!cur.deck.length)cur.deck=shuffle(pool);return cur.deck.pop()}
@@ -506,11 +714,12 @@ const R={
   const L=cur.level,pool=L===1?['happy','sad','angry','calm']:Object.keys(FACES);
   const k=deal(pool);cur.key=k;
   const others=shuffle(pool.filter(x=>x!==k)).slice(0,L===3?3:2);
-  const o=opts(shuffle([k,...others]).map(x=>({label:L===3?face(x,'mini')+cap(x):cap(x),say:cap(x),v:x})),x=>x.v===k,()=>good(`Yes. Sam feels ${k}.`),
-    L===3?'Think about what happened to Sam. Try another.':'Look at Sam’s eyes and mouth. Try another.');
-  const q=L===3?'How might Sam feel?':'How does Sam feel?';
-  $('stage').innerHTML=(L===3?helper('Listen to what happened.')+`<p class="story">${FACES[k].story}</p>`:helper(FACES[k].story)+face(k))+`<p class="q">${q}</p>`+o.html;
-  o.bind();say(FACES[k].story+' '+q);
+  const fw=x=>cap(feelWord(x)),st=tr(FACES[k].story);
+  const o=opts(shuffle([k,...others]).map(x=>({label:L===3?face(x,'mini')+fw(x):fw(x),say:fw(x),v:x})),x=>x.v===k,()=>good(tr('Yes. Sam feels {0}.',feelWord(k))),
+    tr(L===3?'Think about what happened to Sam. Try another.':'Look at Sam’s eyes and mouth. Try another.'));
+  const q=tr(L===3?'How might Sam feel?':'How does Sam feel?');
+  $('stage').innerHTML=(L===3?helper(tr('Listen to what happened.'))+`<p class="story">${st}</p>`:helper(st)+face(k))+`<p class="q">${q}</p>`+o.html;
+  o.bind();say(st+' '+q);
  },
  sort(){
   const L=cur.level,cols=['berry','blue','yel'];
@@ -521,18 +730,21 @@ const R={
   else{rule=pick(['colour','shape']);baskets=cols.map((c,i)=>({c,k:sh[i]}));const i=Math.random()*3|0,j=(i+1+(Math.random()*2|0))%3;item={c:cols[i],k:sh[j]};
     ok=b=>rule==='colour'?b.c===item.c:b.k===item.k}
   cur.key=`sorting by ${rule}`;
-  const bname=b=>b.c&&b.k?`${COLORS[b.c].name} ${SHAPE_NAMES[b.k]}`:b.c?COLORS[b.c].name:cap(SHAPE_NAMES[b.k]);
-  const tgt=baskets.find(ok);
-  const ask=L===1?`Which basket is ${COLORS[item.c].name.toLowerCase()}?`:L===2?`Which basket has the ${SHAPE_NAMES[item.k]}?`
-    :rule==='colour'?`Sort by colour. Which basket is ${COLORS[item.c].name.toLowerCase()}?`:`Sort by shape. Which basket has the ${SHAPE_NAMES[item.k]}?`;
-  $('stage').innerHTML=helper(ask)+(L===3?`<p class="rule" id="rule">Sort by ${rule}</p>`:'')+shape(item.k,item.c,'item')+
+  const bname=b=>sq()?(b.c&&b.k?`${cap(SQ_SHAPE[b.k].i)} ${colSq(b.c,SQ_SHAPE[b.k].g)}`:b.c?cap(colSq(b.c,'f')):cap(SQ_SHAPE[b.k].i))
+    :b.c&&b.k?`${COLORS[b.c].name} ${SHAPE_NAMES[b.k]}`:b.c?COLORS[b.c].name:cap(SHAPE_NAMES[b.k]);
+  const bAcc=b=>sq()?'shportën'+(b.c?' '+colSq(b.c,'a'):'')+(b.k?' me '+SQ_SHAPE[b.k].i:''):`the ${bname(b).toLowerCase()} basket`;
+  const tgt=baskets.find(ok),shp=sq()?shapeOne(item.k):SHAPE_NAMES[item.k];
+  const ask=L===1?tr('Which basket is {0}?',colName(item.c)):L===2?tr('Which basket has the {0}?',shp)
+    :rule==='colour'?tr('Sort by colour. Which basket is {0}?',colName(item.c)):tr('Sort by shape. Which basket has the {0}?',shp);
+  $('stage').innerHTML=helper(ask)+(L===3?`<p class="rule" id="rule">${tr('Sort by '+rule)}</p>`:'')+shape(item.k,item.c,'item')+
    `<div class="baskets">${baskets.map((b,i)=>{const fill=b.c?COLORS[b.c].hex:'#b68d63';
-     return `<button class="basket" data-b="${i}" aria-label="${bname(b)} basket"><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M30 20 Q60 -10 90 20" stroke="${fill}" stroke-width="6" fill="none"/><path d="M6 20 H114 L102 72 Q100 78 94 78 H26 Q20 78 18 72Z" fill="${fill}"/><path d="M6 20 H114 L111 32 H9Z" fill="#000" opacity=".15"/>${b.k?`<g transform="translate(44 36) scale(.32)">${shapePath(b.k,'#fff','stroke="#24363d" stroke-width="6"')}</g>`:''}</svg>${bname(b)}</button>`}).join('')}</div>`;
+     return `<button class="basket" data-b="${i}" aria-label="${tr('{0} basket',bname(b))}"><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M30 20 Q60 -10 90 20" stroke="${fill}" stroke-width="6" fill="none"/><path d="M6 20 H114 L102 72 Q100 78 94 78 H26 Q20 78 18 72Z" fill="${fill}"/><path d="M6 20 H114 L111 32 H9Z" fill="#000" opacity=".15"/>${b.k?`<g transform="translate(44 36) scale(.32)">${shapePath(b.k,'#fff','stroke="#24363d" stroke-width="6"')}</g>`:''}</svg>${bname(b)}</button>`}).join('')}</div>`;
   const bs=[...document.querySelectorAll('#stage .basket')];QG.target=bs[baskets.indexOf(tgt)];
-  say(`${ask} Put the ${named(item)} there.`);
+  say(tr('{0} Put {1} there.',ask,nm(item,'acc')));
   bs.forEach(b=>b.onclick=()=>{const bk=baskets[b.dataset.b];
-    if(ok(bk)){bs.forEach(x=>x.disabled=true);b.classList.remove('hint');b.classList.add('right');good(`Yes! The ${named(item)} goes in the ${bname(bk).toLowerCase()} basket.`)}
-    else soft(b,L===3?`We are sorting by ${rule} this time. Look at the ${rule==='colour'?'colour':'shape'} only.`:L===1?`That basket is ${COLORS[bk.c].name.toLowerCase()}. Find the ${COLORS[item.c].name.toLowerCase()} one.`:`That basket has a ${SHAPE_NAMES[bk.k]}. Find the ${SHAPE_NAMES[item.k]}.`)});
+    if(ok(bk)){bs.forEach(x=>x.disabled=true);b.classList.remove('hint');b.classList.add('right');good(tr('Yes! {0} goes in {1}.',cap(nm(item)),bAcc(bk)))}
+    else soft(b,L===3?tr(`We are sorting by ${rule} this time. Look at the ${rule} only.`):L===1?tr('That basket is {0}. Find the {1} one.',colName(bk.c),colName(item.c))
+      :tr('That basket has a {0}. Find the {1}.',sq()?shapeOne(bk.k):SHAPE_NAMES[bk.k],sq()?SQ_SHAPE[item.k].i:SHAPE_NAMES[item.k]))});
  },
  route(){
   const L=cur.level,r=deal(ROUTINES);cur.key=r.name.toLowerCase();let done=0;
@@ -540,19 +752,19 @@ const R={
   const draw=fin=>{
     const left=cards.filter(s=>s===r.odd||r.steps.indexOf(s)>=done),nx=r.steps[done];
     let show=left;if(L===1){const other=shuffle(left.filter(s=>s!==nx))[0];show=left.filter(s=>s===nx||s===other)}
-    const intro=done?'Yes! What comes next?':`${r.name}. What do we do first?${L===3?' One card does not belong.':''}`;
-    $('stage').innerHTML=helper(fin?`All done! That’s how we ${r.verb}.`:intro,done?'proud':'happy')+
-    `<ol class="steps" style="list-style:none;padding:0;margin:0">${r.steps.map((s,i)=>`<li class="step ${i<done?'done':''}"><span>${i+1}</span>${i<done?s:'<span class="sr">empty</span>'}</li>`).join('')}</ol>`+
-    `<div class="cards">${show.map(s=>`<button class="opt" data-s="${esc(s)}"${fin?' disabled':''}>${s}</button>`).join('')}</div>`;
+    const intro=done?tr('Yes! What comes next?'):`${tr(r.name)}. ${tr('What do we do first?')}${L===3?tr(' One card does not belong.'):''}`;
+    $('stage').innerHTML=helper(fin?tr(`All done! That’s how we ${r.verb}.`):intro,done?'proud':'happy')+
+    `<ol class="steps" style="list-style:none;padding:0;margin:0">${r.steps.map((s,i)=>`<li class="step ${i<done?'done':''}"><span>${i+1}</span>${i<done?tr(s):`<span class="sr">${tr('empty')}</span>`}</li>`).join('')}</ol>`+
+    `<div class="cards">${show.map(s=>`<button class="opt" data-s="${esc(s)}"${fin?' disabled':''}>${tr(s)}</button>`).join('')}</div>`;
     const bs=[...document.querySelectorAll('#stage .cards .opt')];
     QG.target=fin?null:bs.find(b=>b.dataset.s===nx)||null;
-    bs.forEach(b=>b.onclick=()=>{const s=b.dataset.s;if(S.speak)say(s);
+    bs.forEach(b=>b.onclick=()=>{const s=b.dataset.s;if(S.speak)say(tr(s));
       if(s===r.steps[done]){done++;miss=0;
-        if(done===r.steps.length){draw(true);good(`All done! That’s how we ${r.verb}.`)}else{chime(true);draw();say('Yes! What comes next?')}}
-      else if(s===r.odd)soft(b,`“${s}” is not part of ${r.name.toLowerCase()}. We can leave it out.`)
-      else soft(b,'That one comes later. What happens before it?')});
+        if(done===r.steps.length){draw(true);good(tr(`All done! That’s how we ${r.verb}.`))}else{chime(true);draw();say(tr('Yes! What comes next?'))}}
+      else if(s===r.odd)soft(b,tr('“{0}” is not part of {1}. We can leave it out.',tr(s),r.name.toLowerCase()))
+      else soft(b,tr('That one comes later. What happens before it?'))});
   };
-  draw();say(`${r.name}. What do we do first?`);
+  draw();say(`${tr(r.name)}. ${tr('What do we do first?')}`);
  },
  pat(){
   const L=cur.level,cols=shuffle(Object.keys(COLORS)),ks=shuffle(Object.keys(SHAPE_NAMES));
@@ -566,37 +778,39 @@ const R={
   if(L===3)cands.unshift({k:ans.k,c:cols.find(c=>c!==ans.c&&!unit.some(x=>x.k===ans.k&&x.c===c))});
   const others=[];for(const c of cands)if(!same(c,ans)&&!others.some(o=>same(o,c)))others.push(c);
   const pool=[ans,...(L===3?others.slice(0,1).concat(shuffle(others.slice(1))):shuffle(others)).slice(0,L===1?1:L===2?2:3)];
-  const o=opts(shuffle(pool).map(x=>({label:shape(x.k,x.c),u:x,say:cap(named(x))})),x=>x.u===ans,()=>good(`Yes! The ${named(ans)} comes next.`),'Look at the pattern again. Say it out loud with me.');
-  $('stage').innerHTML=helper('Look at the pattern. What comes next?')+`<div class="row seq${len>8?' long':''}" role="img" aria-label="Pattern: ${seq.map(named).join(', ')}, then what?">${seq.slice(0,-1).map(x=>shape(x.k,x.c)).join('')}<span class="tail">${shape(seq.at(-1).k,seq.at(-1).c)}<span class="slot">?</span></span></div>`+o.html;
-  o.bind();say('Look at the pattern. What comes next?');
+  const o=opts(shuffle(pool).map(x=>({label:shape(x.k,x.c),u:x,say:cap(nm(x,'ind'))})),x=>x.u===ans,()=>good(tr('Yes! {0} comes next.',cap(nm(ans)))),tr('Look at the pattern again. Say it out loud with me.'));
+  $('stage').innerHTML=helper(tr('Look at the pattern. What comes next?'))+`<div class="row seq${len>8?' long':''}" role="img" aria-label="${tr('Pattern: {0}, then what?',seq.map(x=>nm(x,'ind')).join(', '))}">${seq.slice(0,-1).map(x=>shape(x.k,x.c)).join('')}<span class="tail">${shape(seq.at(-1).k,seq.at(-1).c)}<span class="slot">?</span></span></div>`+o.html;
+  o.bind();say(tr('Look at the pattern. What comes next?'));
  },
  kind(){
   const L=cur.level,s=deal(SOCIAL);cur.key=s.short;
   let os=s.opts;if(L===1)os=[os.find(x=>x.ok),pick(os.filter(x=>!x.ok))];
-  const o=opts(shuffle(os).map(x=>({label:x.t,ok:x.ok,why:x.why})),x=>x.ok,
+  const o=opts(shuffle(os).map(x=>({label:tr(x.t),ok:x.ok,why:tr(x.why)})),x=>x.ok,
     x=>{if(L===3){chime(true);setHelp(x.why,'proud');then(()=>follow(s))}else good(x.why)},x=>x.why);
-  $('stage').innerHTML=helper(s.q,'think')+(s.face?face(s.face):'')+`<p class="q">What could you say or do?</p>`+o.html;o.bind();say(s.q+' What could you say or do?');
+  const wq=tr('What could you say or do?');
+  $('stage').innerHTML=helper(tr(s.q),'think')+(s.face?face(s.face):'')+`<p class="q">${wq}</p>`+o.html;o.bind();say(tr(s.q)+' '+wq);
  },
 
  look(){
   const L=cur.level,f=pick(FRIENDS),n=L===1?2:L===2?3:4;
   const spots=L===1?['left','right']:shuffle(Object.keys(SPOTS)).slice(0,n);
   const items=shuffle(Object.keys(THINGS)).slice(0,n),ans=pick(items);cur.key=L===1?'following a point':L===2?'following eyes and head':'reading what someone wants';
-  const q=L===3?`${f[0]} would like to play with something. What does ${f[2]} want?`:`What is ${f[0]} looking at?`;
-  const o=opts(shuffle(items).map(k=>({label:thingIcon(k)+cap(THINGS[k].n),say:`The ${THINGS[k].n}`,k})),x=>x.k===ans,
-    ()=>good(L===3?`Yes! ${f[0]} is looking at the ${THINGS[ans].n}, so ${f[2]} wants the ${THINGS[ans].n}.`:`Yes! ${f[0]} is looking at the ${THINGS[ans].n}.`),
-    L===1?`Follow ${f[0]}’s hand and eyes. Try another.`:`Look at ${f[0]}’s eyes. Which way are they looking?`);
-  $('stage').innerHTML=helper(L===1?`${f[0]} is pointing and looking.`:L===2?`Look at ${f[0]}’s eyes.`:'People often look at what they want.','think')+lookScene(f,spots,items,ans,L)+`<p class="q">${q}</p>`+o.html;
+  const fn=nameN(f[0]),fg=nameG(f[0]);
+  const q=L===3?tr('{0} would like to play with something. What does {1} want?',fn,f[2]):tr('What is {0} looking at?',fn);
+  const o=opts(shuffle(items).map(k=>({label:thingIcon(k)+thingLabel(k),say:sq()?thingLabel(k):`The ${THINGS[k].n}`,k})),x=>x.k===ans,
+    ()=>good(L===3?tr('Yes! {0} is looking at {1}, so {2} wants {1}.',fn,thingAcc(ans),f[2]):tr('Yes! {0} is looking at {1}.',fn,thingAcc(ans))),
+    L===1?tr('Follow {0}’s hand and eyes. Try another.',fg):tr('Look at {0}’s eyes. Which way are they looking?',fg));
+  $('stage').innerHTML=helper(L===1?tr('{0} is pointing and looking.',fn):L===2?tr('Look at {0}’s eyes.',fg):tr('People often look at what they want.'),'think')+lookScene(f,spots,items,ans,L)+`<p class="q">${q}</p>`+o.html;
   o.bind();say(q);
  },
  body(){
-  const L=cur.level,c=deal(BODY);cur.key=`feeling ${c.k}`;
-  const others=shuffle(BODY.filter(x=>x!==c)).slice(0,L);
-  const o=opts(shuffle([c,...others]).map(x=>({label:needIcon(x.ic)+x.need,say:x.need,v:x})),x=>x.v===c,
-    ()=>good(`Yes! When I feel ${c.k}, I can ${c.need.toLowerCase()}.`),x=>`That helps when you feel ${x.v.k}. ${L===1?`Sam feels ${c.k}.`:'Listen to what Sam’s body says.'} Try another.`);
-  const t=L===1?`${c.clue} I feel ${c.k}.`:c.clue;
-  $('stage').innerHTML=helper(`Sam says: “${t}”`,'think')+bodyScene(c)+`<p class="q">What could Sam do?</p>`+o.html;
-  o.bind();say(`${t} What could Sam do?`);
+  const L=cur.level,c0=deal(BODY),c=bodyT(c0);cur.key=`feeling ${c.k}`;
+  const others=shuffle(BODY.filter(x=>x!==c0)).slice(0,L).map(bodyT);
+  const o=opts(shuffle([c,...others]).map(x=>({label:needIcon(x.ic)+x.need,say:x.need,v:x})),x=>x.v.k===c.k,
+    ()=>good(tr('Yes! When {0}, I can {1}.',c.me,c.needI)),x=>tr('That helps when {0}. Try another.',x.v.you));
+  const t=L===1?`${c.clue} ${cap(c.me)}.`:c.clue,wq=tr('What could Sam do?');
+  $('stage').innerHTML=helper(tr('Sam says: “{0}”',t),'think')+bodyScene(c)+`<p class="q">${wq}</p>`+o.html;
+  o.bind();say(`${t} ${wq}`);
  },
  listen(){
   const L=cur.level,cols=Object.keys(COLORS),ks=Object.keys(SHAPE_NAMES);
@@ -606,26 +820,27 @@ const R={
   if(L===3){const a=all[0];tiles=[a,...all.filter(x=>x!==a&&(x.k===a.k||x.c===a.c)).slice(0,2)];tiles.push(...all.filter(x=>!tiles.includes(x)).slice(0,n-tiles.length));tiles=shuffle(tiles)}
   else{tiles=[];for(const x of all)if(tiles.length<n&&!tiles.some(t=>t.k===x.k&&L===1)&&!tiles.some(t=>t.c===x.c&&t.k===x.k))tiles.push(x);
     if(tiles.length<n)tiles.push(...all.filter(x=>!tiles.includes(x)).slice(0,n-tiles.length))}
-  const seq=shuffle(tiles).slice(0,steps),nm=x=>`the ${named(x)}`;
+  const seq=shuffle(tiles).slice(0,steps),na=x=>nm(x,'acc');
   const flip=L===3&&Math.random()<.5;
-  const text=steps===1?`Tap ${nm(seq[0])}.`:flip?`Before you tap ${nm(seq[1])}, tap ${nm(seq[0])}.`:`Tap ${nm(seq[0])}, then tap ${nm(seq[1])}.`;
+  const text=steps===1?tr('Tap {0}.',na(seq[0])):flip?tr('Before you tap {1}, tap {0}.',na(seq[0]),na(seq[1])):tr('Tap {0}, then tap {1}.',na(seq[0]),na(seq[1]));
   cur.key=steps===1?'one-step instructions':flip?'“before” instructions':'two-step instructions';
   let done=0;
-  $('stage').innerHTML=helper(text)+`<button class="pill" id="hear">Hear it again</button><div class="tiles">${tiles.map((x,i)=>`<button class="opt tile" data-i="${i}" aria-label="${cap(named(x))}">${shape(x.k,x.c)}<span class="badge"></span></button>`).join('')}</div>`;
+  $('stage').innerHTML=helper(text)+`<button class="pill" id="hear">${tr('Hear it again')}</button><div class="tiles">${tiles.map((x,i)=>`<button class="opt tile" data-i="${i}" aria-label="${cap(nm(x,'ind'))}">${shape(x.k,x.c)}<span class="badge"></span></button>`).join('')}</div>`;
   const bs=[...document.querySelectorAll('#stage .tile')],tb=x=>bs[tiles.indexOf(x)];
   QG.target=tb(seq[0]);sayNow(text);$('hear').onclick=()=>sayNow(text);
   bs.forEach(b=>b.onclick=()=>{const x=tiles[b.dataset.i];
     if(x===seq[done]){b.classList.remove('hint');b.classList.add('right');b.disabled=true;b.querySelector('.badge').textContent=done+1;done++;
-      if(done===seq.length){bs.forEach(y=>y.disabled=true);good(steps===1?`Yes! You tapped ${nm(x)}.`:'Yes! You did both, in the right order.')}
-      else{chime(true);miss=0;QG.target=tb(seq[done]);setHelp(`Yes! Now tap ${nm(seq[done])}.`,'proud')}}
-    else if(seq.indexOf(x)>done)soft(b,`That one comes second. ${flip?'“Before” means do the other one first.':'Which one comes first?'}`,true)
-    else soft(b,`That is ${nm(x)}. Listen again: ${text}`)});
+      if(done===seq.length){bs.forEach(y=>y.disabled=true);good(steps===1?tr('Yes! You tapped {0}.',na(x)):tr('Yes! You did both, in the right order.'))}
+      else{chime(true);miss=0;QG.target=tb(seq[done]);setHelp(tr('Yes! Now tap {0}.',na(seq[done])),'proud')}}
+    else if(seq.indexOf(x)>done)soft(b,tr('That one comes second. ')+tr(flip?'“Before” means do the other one first.':'Which one comes first?'),true)
+    else soft(b,tr('You tapped {0}. Listen again: {1}',na(x),text))});
  },
  story(){storyPicker()},
  breathe(){
   if(round===0&&!cur.go){
-    $('stage').innerHTML=helper('Let’s breathe slowly together. Smell the flower, then blow out the candle.')+`<div class="breath"><div></div></div><p class="btxt">Ready?</p><button class="opt main" id="bgo">Start breathing</button>`;
-    say('Let’s breathe slowly together. Smell the flower, then blow out the candle.');
+    const t=tr('Let’s breathe slowly together. Smell the flower, then blow out the candle.');
+    $('stage').innerHTML=helper(t)+`<div class="breath"><div></div></div><p class="btxt">${tr('Ready?')}</p><button class="opt main" id="bgo">${tr('Start breathing')}</button>`;
+    say(t);
     QG.target=$('bgo');$('bgo').onclick=()=>{cur.go=1;breath()};return}
   breath();
  }
@@ -635,19 +850,19 @@ function follow(s){
   miss=0;cur.key=s.short+' (feelings)';
   const near={happy:'calm',calm:'happy'}[s.after];
   const fs=[s.after,...shuffle(['sad','angry','scared'].filter(x=>x!==s.after&&x!==near)).slice(0,2)];
-  const o=opts(shuffle(fs).map(x=>({label:face(x,'mini')+cap(x),say:cap(x),v:x})),x=>x.v===s.after,()=>good(`Yes. ${s.who} might feel ${s.after}.`),'Think about what just happened. Try another.');
-  $('stage').innerHTML=helper(s.ask,'think')+`<p class="q">How might ${s.who.toLowerCase()} feel?</p>`+o.html;o.bind();say(s.ask);
+  const o=opts(shuffle(fs).map(x=>({label:face(x,'mini')+cap(feelWord(x)),say:cap(feelWord(x)),v:x})),x=>x.v===s.after,()=>good(tr(`Yes. ${s.who} might feel ${s.after}.`)),tr('Think about what just happened. Try another.'));
+  $('stage').innerHTML=helper(tr(s.ask),'think')+`<p class="q">${tr(`How might ${s.who.toLowerCase()} feel?`)}</p>`+o.html;o.bind();say(tr(s.ask));
 }
 function breath(){
   const still=S.still||matchMedia('(prefers-reduced-motion: reduce)').matches,secs=2+cur.level;
-  $('stage').innerHTML=helper(`Breath ${round+1} of ${cur.total}. In for ${secs}, out for ${secs}.`)+`<div class="breath" id="bb"><div style="transition-duration:${secs}s"></div></div><p class="btxt" id="bx"></p>`;
+  $('stage').innerHTML=helper(tr('Breath {0} of {1}. In for {2}, out for {2}.',round+1,cur.total,secs))+`<div class="breath" id="bb"><div style="transition-duration:${secs}s"></div></div><p class="btxt" id="bx"></p>`;
   QG.target=null;const bb=$('bb'),bx=$('bx'),c=cur;let n=secs;
   const tick=phase=>{if(cur!==c||!bx.isConnected)return;
-    bx.textContent=(phase==='in'?'Smell the flower… ':'Blow out the candle… ')+(still?n:'');
+    bx.textContent=tr(phase==='in'?'Smell the flower… ':'Blow out the candle… ')+(still?n:'');
     if(--n>0){bt=setTimeout(()=>tick(phase),D(1000));return}
-    n=secs;if(phase==='in'){bb.classList.remove('in');say('Breathe out');bt=setTimeout(()=>tick('out'),D(1000))}
+    n=secs;if(phase==='in'){bb.classList.remove('in');say(tr('Breathe out'));bt=setTimeout(()=>tick('out'),D(1000))}
     else{round++;dots();chime(true);bt=setTimeout(()=>{if(cur===c)round>=cur.total?win():breath()},D(800))}};
-  requestAnimationFrame(()=>bb.classList.add('in'));say('Breathe in');tick('in');
+  requestAnimationFrame(()=>bb.classList.add('in'));say(tr('Breathe in'));tick('in');
 }
 const ROUTINES=[
  {name:'Washing hands',verb:'wash our hands',odd:'Eat a sandwich',steps:['Turn on the water','Add soap','Rub hands together','Rinse the soap off','Dry with a towel']},
@@ -764,7 +979,7 @@ function windowS(x,y,rain){
     :`<circle cx="70" cy="26" r="11" fill="#f4c75a"/>`;
   return `<g transform="translate(${x} ${y})"><defs><clipPath id="wc"><rect x="6" y="6" width="88" height="68"/></clipPath></defs><rect width="100" height="80" rx="6" fill="#fff"/><rect x="6" y="6" width="88" height="68" rx="3" fill="${rain?'#8fa6b8':'#cfe6ef'}"/>${rain?'<ellipse cx="40" cy="18" rx="30" ry="10" fill="#c9d3dc"/>':''}${drops}<rect x="48" y="6" width="4" height="68" fill="#fff"/><rect x="6" y="38" width="88" height="4" fill="#fff"/></g>`;
 }
-function bubble(x,y,text){const w=Math.round(text.length*7.4+26);x=Math.min(x,394-w);
+function bubble(x,y,text){text=tr(text);const w=Math.round(text.length*7.4+26);x=Math.min(x,394-w);
   return `<g transform="translate(${x} ${y})"><g class="st-pop"><rect width="${w}" height="30" rx="12" fill="#fff" stroke="${INK}" stroke-width="2"/><path d="M16 29 L10 42 L28 29" fill="#fff" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><rect x="13" y="26" width="16" height="4" fill="#fff"/><text x="${w/2}" y="20" text-anchor="middle" font-size="13" ${FONT} fill="${INK}">${text}</text></g></g>`}
 function think(x,y,inner){return `<g class="st-pop"><circle cx="${x-46}" cy="${y+46}" r="5" fill="#fff" stroke="${INK}" stroke-width="2"/><circle cx="${x-36}" cy="${y+33}" r="8" fill="#fff" stroke="${INK}" stroke-width="2"/><ellipse cx="${x}" cy="${y}" rx="46" ry="32" fill="#fff" stroke="${INK}" stroke-width="2"/>${inner}</g>`}
 function swingIcon(x,y){return `<path d="M${x-18} ${y+18} L${x-12} ${y-16} H${x+12} L${x+18} ${y+18}" stroke="#8a6142" stroke-width="3" fill="none"/><path d="M${x-6} ${y-16} V${y+6} M${x+6} ${y-16} V${y+6}" stroke="#5b6f75" stroke-width="2"/><rect x="${x-9}" y="${y+5}" width="18" height="5" rx="2" fill="#d6677c"/>`}
@@ -776,7 +991,7 @@ function bell(x,y){return `<g transform="translate(${x} ${y})"><g class="st-ring
 function heart(x,y,s=1,cls='st-pulse'){return `<g transform="translate(${x} ${y}) scale(${s})"><path class="${cls}" d="M0 14 C-18 2 -20 -8 -16 -14 C-12 -20 -4 -20 0 -12 C4 -20 12 -20 16 -14 C20 -8 18 2 0 14Z" fill="#d6677c"/></g>`}
 function star(x,y,r){const p=Array.from({length:10},(_,i)=>{const a=Math.PI/5*i-Math.PI/2,rr=i%2?r*.45:r;return `${(Math.cos(a)*rr).toFixed(1)},${(Math.sin(a)*rr).toFixed(1)}`}).join(' ');
   return `<g transform="translate(${x} ${y})"><g class="st-spin"><polygon points="${p}" fill="#e9b937" stroke="#c99a1f" stroke-width="3" stroke-linejoin="round"/><circle r="${r*.25}" fill="#fff" opacity=".5"/></g></g>`}
-function building(x,label='Doctor',cross=1){return `<g transform="translate(${x} 205)"><rect x="-62" y="-120" width="124" height="120" fill="#fff" stroke="#c9d6da" stroke-width="3"/><path d="M-72 -118 L0 -160 L72 -118Z" fill="#7fbde6"/><rect x="-16" y="-52" width="32" height="52" rx="3" fill="#4f95cf"/><rect x="-44" y="-104" width="88" height="28" rx="7" fill="#ece8fb"/><text y="-84" text-anchor="middle" font-size="15" ${FONT} fill="${INK}">${label}</text>${cross?'<path d="M-4 -146 h8 v-8 h8 v8 h8 v8 h-8 v8 h-8 v-8 h-8z" fill="#d6677c" transform="translate(-8 4)"/>':''}</g>`}
+function building(x,label='Doctor',cross=1){return `<g transform="translate(${x} 205)"><rect x="-62" y="-120" width="124" height="120" fill="#fff" stroke="#c9d6da" stroke-width="3"/><path d="M-72 -118 L0 -160 L72 -118Z" fill="#7fbde6"/><rect x="-16" y="-52" width="32" height="52" rx="3" fill="#4f95cf"/><rect x="-44" y="-104" width="88" height="28" rx="7" fill="#ece8fb"/><text y="-84" text-anchor="middle" font-size="15" ${FONT} fill="${INK}">${tr(label)}</text>${cross?'<path d="M-4 -146 h8 v-8 h8 v8 h8 v8 h-8 v8 h-8 v-8 h-8z" fill="#d6677c" transform="translate(-8 4)"/>':''}</g>`}
 function house(x){return `<g transform="translate(${x} 205)"><rect x="-40" y="-70" width="80" height="70" fill="#f4ecdc" stroke="#c4ab86" stroke-width="3"/><path d="M-50 -68 L0 -108 L50 -68Z" fill="#d6677c"/><rect x="-10" y="-40" width="20" height="40" fill="#a9845f"/></g>`}
 function chairs(x){return [0,56].map(d=>`<g transform="translate(${x+d} 205)"><rect x="-20" y="-30" width="40" height="8" rx="3" fill="#7fbde6"/><rect x="-20" y="-62" width="8" height="40" rx="3" fill="#7fbde6"/><rect x="-18" y="-24" width="5" height="24" fill="#5b6f75"/><rect x="13" y="-24" width="5" height="24" fill="#5b6f75"/></g>`).join('')}
 function swing(x,rider){return `<path d="M${x-58} 205 L${x-36} 62 H${x+36} L${x+58} 205" stroke="#8a6142" stroke-width="7" fill="none" stroke-linejoin="round"/>
@@ -884,7 +1099,7 @@ const FRIENDS=[['Mia',MIA,'she'],['Leo',LEO,'he'],['Zoe',ZOE,'she'],['Sam',SAM,'
 function lookScene(f,spots,items,ans,L){
   const sp=SPOTS[spots[items.indexOf(ans)]];
   const arms=L===1?(sp.x<200?'pointL':'pointR'):'down';
-  return `<svg class="gscene" viewBox="0 0 400 240" role="img" aria-label="${f[0]} is looking at one of the toys">${BG.room('#eef4f6')}
+  return `<svg class="gscene" viewBox="0 0 400 240" role="img" aria-label="${tr('{0} is looking at one of the toys',nameN(f[0]))}">${BG.room('#eef4f6')}
   ${items.map((k,i)=>`<g data-k="${k}"><circle cx="${SPOTS[spots[i]].x}" cy="${SPOTS[spots[i]].y}" r="34" fill="#fff" opacity=".7"/>`+thing(k,SPOTS[spots[i]].x,SPOTS[spots[i]].y,1.15)+'</g>').join('')}
   ${person(200,322,{...f[1],mood:L===3?'calm':'happy',look:sp.look,turn:L<3,arms,s:1.3,scarf:0})}</svg>`;
 }
@@ -900,6 +1115,8 @@ const BODY=[
  {k:'noisy',clue:'The noise hurts my ears.',need:'Wear ear defenders',ic:'ears',fx:'noise',mood:'scared'},
  {k:'hurt',clue:'I fell over and my knee hurts.',need:'Tell a grown-up',ic:'grownup',fx:'knee',mood:'sad'}
 ];
+const BODY_EN={hungry:['I feel hungry','you feel hungry'],thirsty:['I feel thirsty','you feel thirsty'],tired:['I feel tired','you feel tired'],cold:['I feel cold','you feel cold'],hot:['I feel hot','you feel hot'],
+ toilet:['I need the toilet','you need the toilet'],upset:['I feel upset','you feel upset'],noisy:['it is too loud','it is too loud'],hurt:['I am hurt','you are hurt']};
 const NEED_IC={
  apple:THINGS.apple.d,
  water:`<path d="M-12 -18 H12 L9 20 H-9Z" fill="#cfe6ef" stroke="#4f95cf" stroke-width="2.5"/><path d="M-10 -4 H10 L8 18 H-8Z" fill="#7fbde6"/>`,
@@ -927,13 +1144,13 @@ function bodyScene(c){const X=200,G=215,sc=.92,Y=v=>G+v*sc;
   return `<svg class="gscene" viewBox="0 0 400 240" role="img" aria-label="${esc(c.clue)}">${BG.room('#f4f0f8')}${person(X,G,{...SAM,mood:c.mood||'calm',s:sc,cls:c.fx==='cold'?'st-shiver':'',arms:c.fx==='noise'?'ears':'down'})}${fx}</svg>`;
 }
 /* ---------- Listen and do: following spoken instructions ---------- */
-function sayNow(t){$('live').textContent=t;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.8;u.pitch=1.1;speechSynthesis.speak(u)}catch(e){}}
-const scene=(st,i,cls='')=>`<svg class="${cls}" viewBox="0 0 400 240" ${cls==='thumb'?'aria-hidden="true"':`role="img" aria-label="${esc(st.scenes[i][0])}"`}>${st.scenes[i][1]()}</svg>`;
+function sayNow(t){$('live').textContent=t;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.8;u.pitch=1.1;voiceFor(u);speechSynthesis.speak(u)}catch(e){}}
+const scene=(st,i,cls='')=>`<svg class="${cls}" viewBox="0 0 400 240" ${cls==='thumb'?'aria-hidden="true"':`role="img" aria-label="${esc(tr(st.scenes[i][0]))}"`}>${st.scenes[i][1]()}</svg>`;
 const sceneMs=t=>Math.max(4500,t.split(' ').length*560);
 let vt=null;
 function storyPicker(){
   const seen=stat('story').seen||{};
-  $('stage').innerHTML=helper('Pick a story to watch. Press Play when you are ready.')+`<div class="stories">${STORIES.map(st=>`<button class="story" data-s="${st.id}">${scene(st,0,'thumb')}<span><b>${st.title}</b><small>${st.scenes.length} parts${seen[st.id]?', watched':''}</small></span></button>`).join('')}</div>`;
+  $('stage').innerHTML=helper(tr('Pick a story to watch. Press Play when you are ready.'))+`<div class="stories">${STORIES.map(st=>`<button class="story" data-s="${st.id}">${scene(st,0,'thumb')}<span><b>${tr(st.title)}</b><small>${tr('{0} parts',st.scenes.length)}${seen[st.id]?tr(', watched'):''}</small></span></button>`).join('')}</div>`;
   const bs=[...document.querySelectorAll('#stage .story')];QG.target=bs[0];
   bs.forEach(b=>b.onclick=()=>openStory(b.dataset.s));
   $('dots').innerHTML='';$('count').textContent='';
@@ -941,42 +1158,56 @@ function storyPicker(){
 function openStory(id){
   const st=STORIES.find(s=>s.id===id);if(!st)return;
   cur.sid=id;cur.st=st;cur.total=st.scenes.length;cur.playing=false;cur.color=st.color;
-  $('ptitle').textContent=st.title;
+  $('ptitle').textContent=tr(st.title);
   $('stage').innerHTML=`<div class="tv" id="tv"></div><div class="segs" id="segs" aria-hidden="true"></div><p class="cap" id="vCap"></p>
-  <div class="ctrl"><button class="pill" id="vPrev">Back</button><button class="pill main" id="vPlay" aria-pressed="false">Play</button><button class="pill" id="vNext">Next</button></div>`;
+  <div class="ctrl"><button class="pill" id="vPrev">${tr('Back')}</button><button class="pill main" id="vPlay" aria-pressed="false">${tr('Play')}</button><button class="pill" id="vNext">${tr('Next')}</button></div>`;
   $('vPrev').onclick=()=>{if(cur.si>0)showScene(cur.si-1)};
   $('vNext').onclick=()=>{if(cur.si<cur.total-1)showScene(cur.si+1);else{clearTimeout(vt);win()}};
   $('vPlay').onclick=()=>setPlaying(!cur.playing);
   showScene(0);
 }
 function showScene(i){
-  clearTimeout(vt);cur.si=i;round=i;const st=cur.st,[text]=st.scenes[i],last=i===cur.total-1;
+  clearTimeout(vt);cur.si=i;round=i;const st=cur.st,text=tr(st.scenes[i][0]),last=i===cur.total-1;
   $('tv').innerHTML=scene(st,i,'scene-in');$('vCap').textContent=text;
-  $('vPrev').disabled=i===0;$('vNext').textContent=last?'The end':'Next';
-  $('count').textContent=`Part ${i+1} of ${cur.total}`;
+  $('vPrev').disabled=i===0;$('vNext').textContent=tr(last?'The end':'Next');
+  $('count').textContent=tr('Part {0} of {1}',i+1,cur.total);
   $('dots').innerHTML=Array.from({length:cur.total},(_,k)=>`<i class="${k<i?'on':k===i?'now':''}"></i>`).join('');
   QG.target=$('vNext');say(text);segs();
   if(cur.playing){if(last)vt=setTimeout(()=>setPlaying(false),D(sceneMs(text)));else vt=setTimeout(()=>{if(cur&&cur.sid===st.id)showScene(i+1)},D(sceneMs(text)))}
 }
-function segs(){const ms=sceneMs(cur.st.scenes[cur.si][0]);
+function segs(){const ms=sceneMs(tr(cur.st.scenes[cur.si][0]));
   $('segs').innerHTML=cur.st.scenes.map((_,k)=>`<i class="${k<cur.si?'done':k===cur.si?'now':''}">${k===cur.si?`<b style="animation-duration:${QG.fast?0:ms}ms"></b>`:''}</i>`).join('');
   $('segs').classList.toggle('run',!!cur.playing)}
-function setPlaying(p){if(!cur||!cur.st)return;cur.playing=p;const b=$('vPlay');b.textContent=p?'Pause':'Play';b.setAttribute('aria-pressed',String(p));
+function setPlaying(p){if(!cur||!cur.st)return;cur.playing=p;const b=$('vPlay');b.textContent=tr(p?'Pause':'Play');b.setAttribute('aria-pressed',String(p));
   if(p){if(cur.si===cur.total-1&&cur.ended)showScene(0);else showScene(cur.si)}else{clearTimeout(vt);segs();cur.ended=cur.si===cur.total-1}}
 
 /* ---------- settings + events ---------- */
 const dlg=$('setDlg');
 function applyStill(){document.body.classList.toggle('still',!!S.still)}
-function resetBtn(){const b=$('sReset');b.textContent='Clear all';delete b.dataset.sure}
-$('openSet').onclick=()=>{$('sSpeak').checked=S.speak;$('sSound').checked=S.sound;$('sStill').checked=S.still;$('sRounds').value=String(S.rounds);$('sLock').value=S.lock;$('sVol').value=S.vol;$('sWait').checked=S.wait;resetBtn();try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}};
-$('sSpeak').onchange=e=>{S.speak=e.target.checked;save();if(S.speak)say('I will read the words out loud.')};
+function resetBtn(){const b=$('sReset');b.textContent=tr('Clear all');delete b.dataset.sure}
+$('openSet').onclick=()=>{$('sSpeak').checked=S.speak;$('sSound').checked=S.sound;$('sStill').checked=S.still;$('sRounds').value=String(S.rounds);$('sLock').value=S.lock;$('sVol').value=S.vol;$('sWait').checked=S.wait;$('sLang').value=S.lang;resetBtn();try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}};
+$('sSpeak').onchange=e=>{S.speak=e.target.checked;save();if(S.speak)say(tr('I will read the words out loud.'))};
 $('sSound').onchange=e=>{S.sound=e.target.checked;save();chime(true)};
 $('sStill').onchange=e=>{S.still=e.target.checked;save();applyStill()};
 $('sRounds').onchange=e=>{S.rounds=+e.target.value;save()};
 $('sVol').onchange=e=>{S.vol=e.target.value;save();chime('win')};
 $('sWait').onchange=e=>{S.wait=e.target.checked;save()};
 $('sLock').onchange=e=>{S.lock=e.target.value;save()};
-$('sReset').onclick=()=>{const b=$('sReset');if(b.dataset.sure){S.stars={};S.level={};S.stats={};S.checkins=[];save();b.textContent='Cleared';delete b.dataset.sure;$('feelout').innerHTML='';drawCheck()}else{b.dataset.sure=1;b.textContent='Tap again to clear'}};
+$('sLang').onchange=e=>setLang(e.target.value);
+$('langBtn').onclick=()=>{setLang(S.lang==='sq'?'en':'sq');$('langBtn').focus()};
+// static page text: data-t holds the English text, data-th English HTML, data-ta an English aria-label
+function applyLang(){
+  document.documentElement.lang=S.lang;document.title=tr('Quiet Garden');
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=tr(e.dataset.t));
+  document.querySelectorAll('[data-th]').forEach(e=>e.innerHTML=tr(e.dataset.th));
+  document.querySelectorAll('[data-ta]').forEach(e=>e.setAttribute('aria-label',tr(e.dataset.ta)));
+  $('langBtn').textContent=S.lang==='sq'?'English':'Shqip';$('langBtn').lang=S.lang==='sq'?'en':'sq';
+  $('langBtn').setAttribute('aria-label',S.lang==='sq'?'Switch to English':'Kalo në shqip');
+  $('sVoice').hidden=S.lang!=='sq';
+}
+function setLang(l){S.lang=l==='sq'?'sq':'en';save();try{speechSynthesis.cancel()}catch(e){}applyLang();resetBtn();drawCheck();$('feelout').innerHTML='';
+  if(cur&&document.body.classList.contains('playing'))home();else{drawGarden();drawActs();drawProg()}}
+$('sReset').onclick=()=>{const b=$('sReset');if(b.dataset.sure){S.stars={};S.level={};S.stats={};S.checkins=[];save();b.textContent=tr('Cleared');delete b.dataset.sure;$('feelout').innerHTML='';drawCheck()}else{b.dataset.sure=1;b.textContent=tr('Tap again to clear')}};
 $('sClose').onclick=()=>{dlg.close?dlg.close():dlg.removeAttribute('open');resetBtn();home()};
 dlg.addEventListener('close',()=>{resetBtn();drawGarden();drawActs();drawProg()});
 $('acts').onclick=e=>{const b=e.target.closest('.act');if(b)start(b.dataset.a)};
@@ -990,7 +1221,7 @@ addEventListener('keydown',e=>{
   if(bs[n-1]){e.preventDefault();bs[n-1].focus();bs[n-1].click()}
 });
 
-const boot=d=>{if(d&&d.stars)load(d);applyStill();drawCheck();home()};
+const boot=d=>{if(d&&d.stars)load(d);applyStill();applyLang();drawCheck();home()};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>

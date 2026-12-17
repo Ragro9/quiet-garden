@@ -17,6 +17,10 @@ Play it at https://quiet-garden-two.vercel.app
   small reaction marks for feelings.
 - Gentle animation (swaying flowers, drifting clouds, butterflies, a growing flower when one is won).
   Turn off movement, or the device's reduce-motion setting, stops all of it.
+- Two languages, English and Albanian (Shqip): the button on the home screen or the Language
+  setting switches every word, including the stories. Read-aloud uses an Albanian voice when the
+  device has one. The Albanian text was written for this game and is worth a check by a native
+  speaker before use with children.
 - Everything is saved only in the browser on the device; nothing is sent to a server.
 
 The whole game is one file, `index.html`, with no build step. Open it in a browser to play.

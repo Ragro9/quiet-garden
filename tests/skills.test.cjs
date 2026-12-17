@@ -49,10 +49,10 @@ test('my body: answer count grows with the level and wrong answers explain what 
   for (const [level, n] of [[1, 2], [2, 3], [3, 4]]) {
     const { page, ctx } = await begin('body', level);
     assert.equal(await page.locator('#stage .opts .opt').count(), n);
-    if (level === 1) assert.match(await page.textContent('#htxt'), /I feel \w+\./, 'level 1 names the feeling');
+    if (level === 1) assert.match(await page.textContent('#htxt'), /\. (I feel|I need|It is|I am) [a-z ]+\.”$/, 'level 1 names the feeling');
     else assert.doesNotMatch(await page.textContent('#htxt'), /I feel (hungry|thirsty|tired|cold|hot)\./);
     assert.ok(await clickWrong(page));
-    assert.match(await page.textContent('#htxt'), /That helps when you feel \w+/);
+    assert.match(await page.textContent('#htxt'), /That helps when \w+/);
     await ctx.close();
   }
 });
