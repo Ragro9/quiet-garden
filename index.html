@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quiet Garden</title>
-<meta name="claude:search" content="Quiet Garden is a calm learning game for young children with six gentle activities: naming feelings, sorting by colour and shape, ordering daily routines, finishing patterns, choosing kind words and a breathing exercise. Levels adjust to the child, a Next button waits after each answer, hints glow after two tries, and each finished activity grows a flower in an illustrated garden. It has a feelings check-in, a progress view and settings for grown-ups, read-aloud and no timers.">
+<meta name="claude:search" content="Quiet Garden is a calm learning game for young children with six gentle activities: naming feelings, sorting by colour and shape, ordering daily routines, finishing patterns, choosing kind words, a breathing exercise and five short animated social stories with captions. Levels adjust to the child, a Next button waits after each answer, hints glow after two tries, and each finished activity grows a flower in an illustrated garden. It has a feelings check-in, a progress view and settings for grown-ups, read-aloud and no timers.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
 <style>
@@ -108,6 +108,76 @@ dialog h2{font-size:30px;margin-bottom:14px}
 .set select{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
 .set input{width:28px;height:28px;accent-color:var(--lav)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* gentle motion; all of it stops with "Turn off movement" or the device's reduce-motion setting */
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.sway,.st-sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 4.5s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(-18px)}to{transform:translateX(26px)}}
+.drift,.st-drift{animation:drift 22s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-6px)}}
+.bob{animation:bob 2.8s ease-in-out infinite alternate}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.eyes{transform-box:fill-box;transform-origin:50% 50%;animation:blink 5.5s infinite}
+@keyframes flap{from{transform:scaleX(1)}to{transform:scaleX(.35)}}
+.wings{transform-box:fill-box;transform-origin:50% 50%;animation:flap .8s ease-in-out infinite alternate}
+@keyframes fly{0%,100%{transform:translate(0,0)}25%{transform:translate(140px,-50px)}50%{transform:translate(300px,10px)}75%{transform:translate(140px,40px)}}
+.fly{animation:fly 30s ease-in-out infinite}
+@keyframes grow{from{transform:scale(.2,0)}to{transform:none}}
+.grow{transform-box:fill-box;transform-origin:50% 100%;animation:grow 1.6s cubic-bezier(.2,.8,.3,1.15) both}
+@keyframes glowp{from{transform:scale(1)}to{transform:scale(1.18)}}
+.st-pulse{transform-box:fill-box;transform-origin:50% 50%;animation:glowp 2.6s ease-in-out infinite alternate}
+@keyframes pop{0%,100%{transform:scale(1)}40%{transform:scale(1.07)}}
+.opt.right,.basket.right{animation:pop .45s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#stage>*{animation:rise .45s ease-out both}
+@keyframes spark{0%{opacity:0;transform:translateY(0) scale(.5)}25%{opacity:1}100%{opacity:0;transform:translateY(-80px) scale(1)}}
+.spark{animation:spark 2.6s ease-out infinite}
+@keyframes hop{0%,100%{transform:none}40%{transform:translateY(-8px)}}
+.helper svg.hop{animation:hop .6s ease-out}
+@keyframes wave{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+.st-wave{transform-box:fill-box;transform-origin:50% 100%;animation:wave 1.3s ease-in-out infinite alternate}
+@keyframes rain{from{transform:translateY(-14px)}to{transform:translateY(16px)}}
+.st-rain{animation:rain 1s linear infinite}
+@keyframes swing{from{transform:rotate(-13deg)}to{transform:rotate(13deg)}}
+.st-swing{transform-box:fill-box;transform-origin:50% 0;animation:swing 2.6s ease-in-out infinite alternate}
+@keyframes walk{from{transform:translateX(-90px)}to{transform:none}}
+.st-walk{animation:walk 2.4s ease-out both}
+@keyframes scarf{from{transform:rotate(-8deg)}to{transform:rotate(14deg)}}
+.st-scarf{transform-box:fill-box;transform-origin:100% 0;animation:scarf 1.8s ease-in-out infinite alternate}
+@keyframes twinkle{0%,100%{transform:scale(.4);opacity:.3}50%{transform:scale(1);opacity:1}}
+.st-twinkle{transform-box:fill-box;transform-origin:50% 50%;animation:twinkle 1.8s ease-in-out infinite}
+@keyframes emote{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+.st-emote{animation:emote 1s ease-in-out infinite alternate}
+@keyframes drop{from{transform:translateY(-150px);opacity:0}60%{opacity:1}to{transform:none;opacity:1}}
+.st-drop{animation:drop .9s cubic-bezier(.3,1.25,.5,1) both}
+@keyframes breathe{from{transform:scale(1)}to{transform:scale(1.75)}}
+.st-breathe{transform-box:fill-box;transform-origin:50% 50%;animation:breathe 4s ease-in-out infinite alternate}
+@keyframes popin{from{transform:scale(0);opacity:0}to{transform:none;opacity:1}}
+.st-pop{transform-box:fill-box;transform-origin:50% 50%;animation:popin .55s ease-out both}
+@keyframes spin{from{transform:rotate(-200deg) scale(0)}to{transform:none}}
+.st-spin{transform-box:fill-box;transform-origin:50% 50%;animation:spin 1.3s ease-out both}
+@keyframes ring{0%,100%{transform:rotate(0)}20%{transform:rotate(14deg)}40%{transform:rotate(-12deg)}60%{transform:rotate(8deg)}}
+.st-ring{transform-box:fill-box;transform-origin:50% 0;animation:ring 1.6s ease-in-out infinite}
+@keyframes ball{0%,100%{transform:translate(0,0)}25%{transform:translate(55px,-52px)}50%{transform:translate(110px,0)}75%{transform:translate(55px,-52px)}}
+.st-ball{animation:ball 2.6s ease-in-out infinite}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.scene-in{animation:fadein .6s ease-out}
+.thumb *{animation:none!important}
+@keyframes fill{from{width:0}to{width:100%}}
+/* story player */
+.stories{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;width:min(960px,100%)}
+.story{text-align:left;border:3px solid var(--line);border-radius:20px;background:var(--card);overflow:hidden;padding:0}
+.story:hover{border-color:var(--lav)}
+.story svg{display:block;width:100%;height:auto}
+.story span{display:block;padding:10px 14px 12px}.story b{display:block;font:600 21px Fredoka,sans-serif}.story small{color:var(--soft);font-size:15px}
+.tv{width:min(760px,100%);border-radius:26px;border:8px solid var(--ink);background:var(--ink);overflow:hidden;box-shadow:0 10px 0 var(--line)}
+.tv svg{display:block;width:100%;height:auto}
+.segs{display:flex;gap:6px;width:min(760px,100%)}
+.segs i{flex:1;height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.segs i.done{background:var(--lav)}.segs b{display:block;height:100%;width:0;background:var(--lav)}
+.segs.run b{animation:fill linear forwards}
+.cap{font:500 clamp(22px,3.2vw,30px)/1.3 Fredoka,sans-serif;max-width:760px;margin:0;min-height:2.6em}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.ctrl .pill{min-width:100px;font-size:19px}
+.ctrl .pill:disabled{opacity:.4}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 body.still *{transition:none!important;animation:none!important}
 </style>
@@ -136,8 +206,9 @@ body.still *{transition:none!important;animation:none!important}
       <li><b>Patterns</b>: spotting what comes next, from simple pairs to longer patterns with lookalike choices.</li>
       <li><b>Kind words</b>: what to say when sharing, asking for help or needing a break. At level 3 the child also says how the other person might feel.</li>
       <li><b>Breathing</b>: five slow breaths, growing from three to five seconds each.</li>
+      <li><b>Story time</b>: five short animated social stories about plans changing, the doctor, loud noises, taking turns and making a friend. They only play when the child presses Play.</li>
     </ul>
-    <p style="max-width:68ch;color:var(--soft)">There are no timers and no buzzers. After each right answer the game waits for the child to press Next, so nothing moves on by surprise, and sounds start quiet and can be turned up or off. A wrong choice fades so the child can try again, and after two tries the right answer glows. Levels move up when most answers are right the first time and down when a round is hard; you can lock a level in settings. Number keys 1 to 4 pick answers. Progress is kept only on this device. This game supports, and does not replace, the work of therapists and teachers.</p>
+    <p style="max-width:68ch;color:var(--soft)">There are no timers and no buzzers. After each right answer the game waits for the child to press Next, so nothing moves on by surprise, and sounds start quiet and can be turned up or off. A wrong choice fades so the child can try again, and after two tries the right answer glows. Levels move up when most answers are right the first time and down when a round is hard; you can lock a level in settings. Number keys 1 to 4 pick answers, and the arrow keys move through stories. All movement is slow and soft, and Turn off movement stops it completely. Progress is kept only on this device. This game supports, and does not replace, the work of therapists and teachers.</p>
     <h3>Progress</h3>
     <div class="prog" id="prog"></div>
     <h3>Recent check-ins</h3>
@@ -228,7 +299,7 @@ function pip(mood='happy',size=56){
   <path d="M20 70 C24 86 40 92 50 92 C70 92 86 84 90 62 C80 80 60 86 40 82 C30 80 24 76 20 70Z" fill="#7cbcae"/>
   <ellipse cx="38" cy="26" rx="14" ry="7" fill="#fff" opacity=".45"/>
   <path d="M46 10 C44 2 52 0 54 6" stroke="#5f9e57" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="58" cy="5" rx="7" ry="4" fill="#5f9e57"/>
-  <circle cx="38" cy="46" r="5" fill="#24363d"/><circle cx="62" cy="46" r="5" fill="#24363d"/><circle cx="39.5" cy="44.5" r="1.6" fill="#fff"/><circle cx="63.5" cy="44.5" r="1.6" fill="#fff"/>
+  <g class="eyes"><circle cx="38" cy="46" r="5" fill="#24363d"/><circle cx="62" cy="46" r="5" fill="#24363d"/><circle cx="39.5" cy="44.5" r="1.6" fill="#fff"/><circle cx="63.5" cy="44.5" r="1.6" fill="#fff"/></g>
   <ellipse cx="28" cy="57" rx="6" ry="3.5" fill="#f4a3a8" opacity=".7"/><ellipse cx="72" cy="57" rx="6" ry="3.5" fill="#f4a3a8" opacity=".7"/>
   <path d="${m}" stroke="#24363d" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`;
 }
@@ -273,6 +344,7 @@ const ICON={
  route:`<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="14" y="10" width="72" height="84" rx="12" fill="#fff" stroke="#9db7bd" stroke-width="3"/>${[30,52,74].map((y,i)=>`<circle cx="30" cy="${y}" r="7" fill="${['#5f9e57','#5f9e57','#d7e5e2'][i]}"/><rect x="44" y="${y-4}" width="32" height="8" rx="4" fill="#9db7bd"/>`).join('')}</svg>`,
  pat:`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="18" cy="50" r="12" fill="#d6677c"/><rect x="36" y="38" width="24" height="24" rx="6" fill="#4f95cf"/><circle cx="78" cy="50" r="12" fill="#d6677c"/><circle cx="78" cy="50" r="16" fill="none" stroke="#7d6cc4" stroke-width="3" stroke-dasharray="5 4"/></svg>`,
  kind:`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M10 20 Q10 10 20 10 H80 Q90 10 90 20 V58 Q90 68 80 68 H40 L24 84 V68 H20 Q10 68 10 58Z" fill="#ece8fb" stroke="#7d6cc4" stroke-width="3"/><path d="M50 56 C34 46 30 38 33 32 C36 26 45 26 50 33 C55 26 64 26 67 32 C70 38 66 46 50 56Z" fill="#d6677c"/></svg>`,
+ story:`<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="6" y="16" width="88" height="62" rx="12" fill="#24363d"/><rect x="13" y="23" width="74" height="48" rx="6" fill="#cfe6ef"/><path d="M13 58 Q40 44 87 56 V65 Q87 71 81 71 H19 Q13 71 13 65Z" fill="#9ccb86"/><circle cx="72" cy="35" r="7" fill="#f4c75a"/><path d="M44 36 L60 46 L44 56Z" fill="#fff"/><rect x="38" y="80" width="24" height="7" rx="3" fill="#24363d"/></svg>`,
  breathe:`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="#cfe6ef"/><circle cx="50" cy="50" r="26" fill="#b3a6ee"/><circle cx="50" cy="50" r="12" fill="#7d6cc4"/></svg>`
 };
 const ACTS=[
@@ -281,36 +353,41 @@ const ACTS=[
  {id:'route',name:'My routines',sub:'What happens first, next, last?',color:'#e9b937'},
  {id:'pat',name:'Patterns',sub:'What comes next?',color:'#7d6cc4'},
  {id:'kind',name:'Kind words',sub:'What could you say?',color:'#e58fa6'},
- {id:'breathe',name:'Breathing',sub:'Five slow breaths with Pip',color:'#7fbde6'}
+ {id:'breathe',name:'Breathing',sub:'Five slow breaths with Pip',color:'#7fbde6'},
+ {id:'story',name:'Story time',sub:'Short stories to watch',color:'#f08a5d'}
 ];
 const lv=id=>S.lock!=='auto'?+S.lock:Math.min(3,Math.max(1,S.level[id]||1));
 const stat=id=>{const s=S.stats[id]=S.stats[id]||{};s.plays|=0;s.rounds|=0;s.first|=0;if(!s.miss||typeof s.miss!=='object')s.miss={};return s};
 
 /* ---------- garden + home ---------- */
-function flower(x,y,c,s=1){return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0 C-2 -20 2 -36 0 -52" stroke="#4d8a47" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M0 -22 C12 -30 22 -26 24 -20 C14 -16 6 -18 0 -22Z" fill="#5f9e57"/>${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-64" rx="9" ry="13" fill="${c}" transform="rotate(${a} 0 -52)"/>`).join('')}<circle cx="0" cy="-52" r="8" fill="#f4c75a"/></g>`}
+function flower(x,y,c,s=1,cls='sway'){return `<g transform="translate(${x} ${y}) scale(${s})"><g class="${cls}" style="animation-delay:-${(Math.abs(x*7+y)%45)/10}s"><path d="M0 0 C-2 -20 2 -36 0 -52" stroke="#4d8a47" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M0 -22 C12 -30 22 -26 24 -20 C14 -16 6 -18 0 -22Z" fill="#5f9e57"/>${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-64" rx="9" ry="13" fill="${c}" transform="rotate(${a} 0 -52)"/>`).join('')}<circle cx="0" cy="-52" r="8" fill="#f4c75a"/></g></g>`}
 function sprout(x,y){return `<g transform="translate(${x} ${y})"><path d="M0 0 V-18" stroke="#4d8a47" stroke-width="4" stroke-linecap="round"/><ellipse cx="-7" cy="-20" rx="8" ry="4" fill="#5f9e57" transform="rotate(-25 -7 -20)"/><ellipse cx="7" cy="-22" rx="8" ry="4" fill="#5f9e57" transform="rotate(25 7 -22)"/></g>`}
+let grew=null;
+const bfly=(x,y,c,d)=>`<g transform="translate(${x} ${y})"><g class="fly" style="animation-delay:${d}s"><g class="wings"><ellipse cx="-7" cy="-2" rx="8" ry="10" fill="${c}"/><ellipse cx="7" cy="-2" rx="8" ry="10" fill="${c}"/><ellipse cx="-5" cy="8" rx="5" ry="6" fill="${c}"/><ellipse cx="5" cy="8" rx="5" ry="6" fill="${c}"/></g><rect x="-1.5" y="-8" width="3" height="18" rx="1.5" fill="#24363d"/></g></g>`;
 function drawGarden(){
   const plots=ACTS.map((a,i)=>{
-    const x=110+i*196,y=360,n=Math.min(S.stars[a.id]||0,5);
+    const x=100+i*167,y=360,n=Math.min(S.stars[a.id]||0,5);
     let g=`<g class="plot" data-p="${a.id}" data-n="${n}"><ellipse cx="${x}" cy="${y+6}" rx="82" ry="20" fill="var(--soil)"/><ellipse cx="${x}" cy="${y}" rx="78" ry="14" fill="#000" opacity=".08"/>`;
     if(!n)g+=sprout(x,y);
     const xs=[0,-40,40,-20,22];
-    for(let k=0;k<n;k++)g+=flower(x+xs[k],y+(k>2?-4:0),a.color,k?0.85:1);
+    for(let k=0;k<n;k++){const f=flower(x+xs[k],y+(k>2?-4:0),a.color,k?0.85:1);g+=grew===a.id&&k===n-1?`<g class="grow">${f}</g>`:f}
     g+=`<g transform="translate(${x} ${y+30})"><rect x="-58" y="-14" width="116" height="30" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><text text-anchor="middle" y="7" font-size="17" font-family="Atkinson Hyperlegible,sans-serif" font-weight="700" fill="var(--ink)">${a.name}</text></g></g>`;
     return g}).join('');
   $('garden').innerHTML=`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient></defs>
   <rect width="1200" height="420" fill="url(#sk)"/>
   <circle cx="1060" cy="80" r="54" fill="var(--sun)"/><circle cx="1060" cy="80" r="72" fill="var(--sun)" opacity=".25"/>
-  <g fill="#fff" opacity=".7"><ellipse cx="220" cy="80" rx="70" ry="22"/><ellipse cx="260" cy="66" rx="44" ry="24"/><ellipse cx="640" cy="110" rx="60" ry="18"/><ellipse cx="670" cy="98" rx="34" ry="18"/></g>
+  <g fill="#fff" opacity=".7"><g class="drift"><ellipse cx="220" cy="80" rx="70" ry="22"/><ellipse cx="260" cy="66" rx="44" ry="24"/></g><g class="drift" style="animation-delay:-9s"><ellipse cx="640" cy="110" rx="60" ry="18"/><ellipse cx="670" cy="98" rx="34" ry="18"/></g></g>
   <path d="M0 250 C200 190 380 200 560 240 C760 285 960 200 1200 230 V420 H0Z" fill="var(--hill)" opacity=".7"/>
   <path d="M0 300 C220 260 420 270 640 300 C860 330 1020 280 1200 290 V420 H0Z" fill="var(--hill2)"/>
   <path d="M0 330 C300 318 900 318 1200 330 V420 H0Z" fill="var(--hill)"/>
   ${plots}
-  <g transform="translate(1110 250) scale(.9)">${pip('happy',100).replace(/<svg[^>]*>|<\/svg>/g,'')}</g>`;
+  <g transform="translate(600 175) scale(.7)"><g class="bob">${pip('happy',100).replace(/<svg[^>]*>|<\/svg>/g,'')}</g></g>
+  ${bfly(180,200,'#f08a5d',0)}${bfly(760,150,'#b3a6ee',-12)}`;
+  grew=null;
 }
 function drawActs(){
   $('acts').innerHTML=ACTS.map(a=>{const n=S.stars[a.id]||0;
-    return `<button class="act" data-a="${a.id}"><span>${ICON[a.id]}</span><span><h3>${a.name}</h3><p>${a.sub}</p><span class="meta"><span>Level ${lv(a.id)}</span><span>${n?`${n} flower${n>1?'s':''} grown`:'Ready to grow'}</span></span></span></button>`}).join('');
+    return `<button class="act" data-a="${a.id}"><span>${ICON[a.id]}</span><span><h3>${a.name}</h3><p>${a.sub}</p><span class="meta"><span>${a.id==='story'?`${Object.keys(stat('story').seen||{}).length} of ${STORIES.length} watched`:`Level ${lv(a.id)}`}</span><span>${n?`${n} flower${n>1?'s':''} grown`:'Ready to grow'}</span></span></span></button>`}).join('');
 }
 const CHECK=[
  {f:'happy',label:'Happy',msg:'That’s great! Which game would you like to play?'},
@@ -337,21 +414,23 @@ function when(t){const d=new Date(t),now=new Date(),y=new Date(now);y.setDate(no
 function drawProg(){
   $('prog').innerHTML=ACTS.map(a=>{const s=stat(a.id),pct=s.rounds?Math.round(s.first/s.rounds*100):0;
     const tricky=Object.entries(s.miss).sort((x,y)=>y[1]-x[1]).slice(0,2).map(x=>esc(x[0]));
+    if(a.id==='story'){const k=Object.keys(s.seen||{}).length;
+      return `<div class="prow" data-prog="story"><b>Story time</b><div class="track" role="img" aria-label="${k} of ${STORIES.length} stories watched"><i style="width:${k/STORIES.length*100}%"></i></div><small>${k?`Watched ${k} of ${STORIES.length}: ${STORIES.filter(x=>s.seen[x.id]).map(x=>x.title).join(', ')}`:'No stories watched yet'}</small></div>`}
     const right=a.id==='breathe'?`<small>${s.plays} session${s.plays===1?'':'s'}</small>`
       :s.rounds?`<small>${pct}% right first time over ${s.rounds} question${s.rounds===1?'':'s'}${tricky.length?`. Tricky: ${tricky.join(', ')}`:''}</small>`:`<small class="empty">Not played yet</small>`;
     return `<div class="prow" data-prog="${a.id}"><b>${a.name}, level ${lv(a.id)}</b><div class="track" role="img" aria-label="${a.id==='breathe'?`${s.plays} breathing session${s.plays===1?'':'s'}`:pct+'% right first time'}"><i style="width:${a.id==='breathe'?Math.min(100,s.plays*20):pct}%"></i></div>${right}</div>`}).join('');
   $('checks').innerHTML=S.checkins.length?`<ul>${S.checkins.slice(0,6).map(c=>`<li>${esc(when(c.t))}: ${esc((CHECK.find(x=>x.f===c.f)||{label:c.f}).label)}</li>`).join('')}</ul>`:'<p class="empty">No check-ins yet. They appear here when the child picks a feeling on the home screen.</p>';
 }
-function home(){document.body.classList.remove('playing');cur=null;QG.target=null;try{speechSynthesis.cancel()}catch(e){}clearTimeout(bt);drawGarden();drawActs();drawProg();scrollTo(0,0)}
+function home(){document.body.classList.remove('playing');clearTimeout(vt);cur=null;QG.target=null;try{speechSynthesis.cancel()}catch(e){}clearTimeout(bt);drawGarden();drawActs();drawProg();scrollTo(0,0)}
 
 /* ---------- play engine ---------- */
 function dots(){$('count').textContent=`${round} of ${cur.total} done`;$('dots').innerHTML=Array.from({length:cur.total},(_,i)=>`<i class="${i<round?'on':i===round?'now':''}"></i>`).join('')}
 function helper(text,mood){return `<div class="helper">${pip(mood)}<span id="htxt">${text}</span></div>`}
-function setHelp(t,mood='happy'){const h=document.querySelector('#stage .helper');if(h){h.querySelector('svg').outerHTML=pip(mood);$('htxt').textContent=t}say(t)}
+function setHelp(t,mood='happy'){const h=document.querySelector('#stage .helper');if(h){h.querySelector('svg').outerHTML=pip(mood);if(mood==='proud')h.querySelector('svg').classList.add('hop');$('htxt').textContent=t}say(t)}
 function start(id){
   const a=ACTS.find(x=>x.id===id);if(!a)return;
   cur={...a,level:lv(id),total:id==='breathe'?5:+S.rounds,deck:[]};round=0;first=0;
-  $('ptitle').textContent=a.name;$('plvl').textContent=`Level ${cur.level}`;
+  $('ptitle').textContent=a.name;$('plvl').textContent=id==='story'?'':`Level ${cur.level}`;
   document.body.classList.add('playing');scrollTo(0,0);next();
 }
 function good(msg){
@@ -379,14 +458,16 @@ function win(){
   const id=cur.id,s=stat(id);s.plays++;s.last=Date.now();
   S.stars[id]=(S.stars[id]||0)+1;
   let up=false;
-  if(S.lock==='auto'){const l=Math.min(3,Math.max(1,S.level[id]||1)),acc=first/cur.total;
+  if(id==='story'){s.seen=s.seen&&typeof s.seen==='object'?s.seen:{};s.seen[cur.sid]=(s.seen[cur.sid]||0)+1}
+  else if(S.lock==='auto'){const l=Math.min(3,Math.max(1,S.level[id]||1)),acc=first/cur.total;
     if(id==='breathe'){if(l<3){S.level[id]=l+1;up=true}}
     else if(acc>=.8&&l<3){S.level[id]=l+1;up=true}
     else if(acc<.5&&l>1)S.level[id]=l-1;}
-  save();QG.target=null;
-  $('stage').innerHTML=`<div class="win stage" id="win" style="padding:0"><svg viewBox="-80 -140 160 160" aria-hidden="true"><ellipse cx="0" cy="0" rx="70" ry="14" fill="var(--soil)"/>${flower(0,0,cur.color,1.6)}</svg>
-  <h2>You grew a flower!</h2><p class="q" style="font-size:22px">It is in the ${cur.name} patch of your garden.${up?` Next time, ${cur.name.toLowerCase()} will be a little more of a challenge.`:''}</p>
-  <div class="row"><button class="opt" id="again">Play again</button><button class="opt main" id="toG">See my garden</button></div></div>`;
+  save();QG.target=null;grew=id;
+  const sparks=[[-50,-60,0],[46,-80,.6],[-30,-110,1.2],[58,-30,1.8],[0,-128,.9]].map(([x,y,d])=>`<g transform="translate(${x} ${y})"><path class="spark" style="animation-delay:${d}s" d="M0 -7 L2 -2 L7 0 L2 2 L0 7 L-2 2 L-7 0 L-2 -2Z" fill="#e9b937"/></g>`).join('');
+  $('stage').innerHTML=`<div class="win stage" id="win" style="padding:0"><svg viewBox="-80 -150 160 170" aria-hidden="true"><ellipse cx="0" cy="0" rx="70" ry="14" fill="var(--soil)"/><g class="grow">${flower(0,0,cur.color,1.6)}</g>${sparks}</svg>
+  <h2>You grew a flower!</h2><p class="q" style="font-size:22px">${id==='story'?`You watched “${cur.st.title}”. `:''}It is in the ${cur.name} patch of your garden.${up?` Next time, ${cur.name.toLowerCase()} will be a little more of a challenge.`:''}</p>
+  <div class="row"><button class="opt" id="again">${id==='story'?'Watch another':'Play again'}</button><button class="opt main" id="toG">See my garden</button></div></div>`;
   $('dots').innerHTML='';$('count').textContent='';say('You grew a flower!');chime('win');
   $('again').onclick=()=>start(cur.id);$('toG').onclick=home;$('toG').focus();
 }
@@ -478,6 +559,7 @@ const R={
     x=>{if(L===3){chime(true);setHelp(x.why,'proud');then(()=>follow(s))}else good(x.why)},x=>x.why);
   $('stage').innerHTML=helper(s.q,'think')+(s.face?face(s.face):'')+`<p class="q">What could you say or do?</p>`+o.html;o.bind();say(s.q+' What could you say or do?');
  },
+ story(){storyPicker()},
  breathe(){
   if(round===0&&!cur.go){
     $('stage').innerHTML=helper('Let’s breathe slowly together. Smell the flower, then blow out the candle.')+`<div class="breath"><div></div></div><p class="btxt">Ready?</p><button class="opt main" id="bgo">Start breathing</button>`;
@@ -522,6 +604,172 @@ const SOCIAL=[
  {short:'joining in',q:'A new child wants to play with you.',who:'The new child',after:'happy',ask:'You asked them to play. How might the new child feel?',opts:[{t:'“Do you want to play blocks?”',ok:1,why:'Yes! Inviting someone to play is very kind.'},{t:'Hide all the toys',why:'Then nobody can play. Let’s pick another.'},{t:'Tell them to go away',why:'That could make them sad. Let’s pick another.'}]}
 ];
 
+/* ---------- story time: short animated social stories ---------- */
+const INK='#24363d',FONT='font-family="Atkinson Hyperlegible,sans-serif" font-weight="700"';
+/* original anime-style cast: big shiny eyes, bold hair, gentle reaction marks */
+function animeHead(mood,o){
+  const {skin='#f6d6b0',hair='#2f6fb3',style='spiky',eye='#3b6fb0'}=o,D='#2a2230',sh='#e7b98f';
+  const L=-12,R=12,EY=-125;
+  const openEye=(cx,big)=>`<ellipse cx="${cx}" cy="${EY}" rx="${big?7.5:6.5}" ry="${big?10:8.5}" fill="${D}"/><ellipse cx="${cx}" cy="${EY+2.5}" rx="${big?5.4:4.6}" ry="${big?6.6:5.6}" fill="${eye}"/><circle cx="${cx+2.2}" cy="${EY-3.4}" r="${big?3:2.6}" fill="#fff"/><circle cx="${cx-2.4}" cy="${EY+4}" r="1.3" fill="#fff"/>`;
+  const shut=cx=>`<path d="M${cx-7} ${EY} Q${cx} ${EY+6} ${cx+7} ${EY}" stroke="${D}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  const eyes=mood==='calm'?shut(L)+shut(R):openEye(L,mood==='surprised')+openEye(R,mood==='surprised');
+  const brows={happy:'M-19 -140 Q-12 -144 -5 -140 M5 -140 Q12 -144 19 -140',calm:'M-19 -139 Q-12 -142 -5 -139 M5 -139 Q12 -142 19 -139',
+    sad:'M-19 -137 Q-11 -138 -5 -143 M5 -143 Q11 -138 19 -137',scared:'M-19 -138 Q-11 -139 -5 -144 M5 -144 Q11 -139 19 -138',
+    surprised:'M-19 -144 Q-12 -149 -5 -144 M5 -144 Q12 -149 19 -144',angry:'M-19 -143 L-5 -138 M5 -138 L19 -143'}[mood]||'';
+  const mouth={happy:`<path d="M-8 -110 Q0 -100 8 -110 Z" fill="#8a3442"/><path d="M-4 -104.5 Q0 -102 4 -104.5 Q0 -106.5 -4 -104.5Z" fill="#e88a94"/>`,
+    calm:`<path d="M-5 -109 Q0 -105 5 -109" stroke="${D}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`,
+    sad:`<path d="M-6 -104 Q0 -110 6 -104" stroke="${D}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`,
+    scared:`<path d="M-7 -106 q2.3 -3 4.6 0 t4.6 0 t4.6 0" stroke="${D}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`,
+    surprised:`<ellipse cx="0" cy="-106" rx="4" ry="5" fill="#8a3442"/>`,
+    angry:`<path d="M-6 -105 H6" stroke="${D}" stroke-width="2.5" stroke-linecap="round"/>`}[mood]||'';
+  const blush=mood==='happy'||mood==='calm'?`<ellipse cx="-20" cy="-114" rx="6" ry="3" fill="#f39aa6" opacity=".55"/><ellipse cx="20" cy="-114" rx="6" ry="3" fill="#f39aa6" opacity=".55"/>`:'';
+  const tear=mood==='sad'?`<path d="M${R+5} -118 Q${R+1} -111 ${R+5} -108 Q${R+9} -111 ${R+5} -118Z" fill="#7fbde6"/>`:'';
+  const back={bob:`<path d="M-35 -128 Q-38 -168 0 -166 Q38 -168 35 -128 L36 -106 Q30 -100 24 -104 L-24 -104 Q-30 -100 -36 -106Z" fill="${hair}"/>`,
+    buns:`<circle cx="-27" cy="-160" r="12" fill="${hair}"/><circle cx="27" cy="-160" r="12" fill="${hair}"/>`,
+    tail:`<path d="M24 -150 Q52 -146 46 -112 Q42 -126 30 -132Z" fill="${hair}"/>`}[style]||'';
+  const front={
+    spiky:`M-33 -118 L-40 -144 L-26 -142 L-30 -170 L-12 -156 L-3 -180 L8 -158 L24 -174 L24 -150 L40 -152 L33 -118 Q30 -138 20 -142 L13 -136 L8 -146 L1 -137 L-6 -147 L-12 -137 L-19 -144 Q-29 -138 -33 -118Z`,
+    messy:`M-33 -116 Q-40 -150 -24 -160 Q-20 -172 -4 -166 Q8 -176 20 -164 Q38 -160 34 -116 Q30 -134 22 -140 Q18 -134 12 -142 Q6 -134 -2 -144 Q-8 -134 -14 -142 Q-22 -134 -33 -116Z M-2 -164 Q4 -184 16 -180 Q8 -176 4 -164Z`,
+    buns:`M-32 -120 Q-36 -162 0 -162 Q36 -162 32 -120 L30 -138 L-30 -138Z`,
+    bob:`M-32 -122 Q-30 -162 0 -162 Q34 -162 32 -122 Q28 -142 10 -144 Q-6 -140 -18 -146 Q-28 -140 -32 -122Z`,
+    neat:`M-32 -122 Q-34 -162 2 -162 Q34 -160 32 -122 Q30 -146 14 -148 Q-4 -148 -12 -140 Q-24 -150 -32 -122Z`,
+    tail:`M-32 -122 Q-34 -162 0 -162 Q34 -162 32 -122 Q24 -146 4 -144 Q-14 -146 -32 -122Z`}[style];
+  const emote=mood==='surprised'?`<g transform="translate(44 -176)"><g class="st-emote"><path d="M-3 -14 L3 -14 L1.5 4 L-1.5 4Z" fill="#e0475f"/><circle cy="10" r="3" fill="#e0475f"/></g></g>`
+    :mood==='scared'?`<g transform="translate(38 -150)"><g class="st-emote"><path d="M0 -10 Q-7 2 0 6 Q7 2 0 -10Z" fill="#9fd3f2" stroke="#4f95cf" stroke-width="1.5"/></g></g>`:'';
+  return `${back}<ellipse cx="-31" cy="-126" rx="5" ry="7" fill="${sh}"/><ellipse cx="31" cy="-126" rx="5" ry="7" fill="${sh}"/>
+  <ellipse cx="0" cy="-130" rx="31" ry="30" fill="${skin}"/>${blush}<path d="${brows}" stroke="${D}" stroke-width="2.6" fill="none" stroke-linecap="round"/>${eyes}${tear}${mouth}
+  <path d="${front}" fill="${hair}"/>${emote}`;
+}
+function sparkles(){return [[-46,-168,1],[48,-140,.75],[-40,-120,.6]].map(([x,y,s],i)=>`<g transform="translate(${x} ${y}) scale(${s})"><path class="st-twinkle" style="animation-delay:${i*.6}s" d="M0 -9 Q1.5 -1.5 9 0 Q1.5 1.5 0 9 Q-1.5 1.5 -9 0 Q-1.5 -1.5 0 -9Z" fill="#f4c75a"/></g>`).join('')}
+function person(x,y,o={}){
+  const {mood='happy',shirt='#4f95cf',coat=0,arms='down',ears=0,s=.78,cls='',skin='#f6d6b0',scarf=0}=o,top=coat?'#fff':shirt;
+  const hand=(cx,cy)=>`<circle cx="${cx}" cy="${cy}" r="7" fill="${skin}"/>`;
+  const limb=(x1,y1,x2,y2)=>`<path d="M${x1} ${y1} L${x2} ${y2}" stroke="${top}" stroke-width="11" stroke-linecap="round"/>${hand(x2,y2+(y2>y1?2:-4))}`;
+  const down=d=>limb(27*d,-90,31*d,-50);
+  const armL=arms==='ears'?limb(-27,-92,-34,-120):down(-1);
+  const armR=arms==='ears'?limb(27,-92,34,-120):arms==='wave'?`<g class="st-wave">${limb(27,-92,44,-136)}</g>`:down(1);
+  const sc=scarf?`<g transform="translate(-14 -98)"><g class="st-scarf"><path d="M0 0 Q-22 6 -34 24 L-24 28 Q-16 14 2 8Z" fill="${scarf}"/></g></g><rect x="-22" y="-104" width="44" height="12" rx="6" fill="${scarf}"/>`:'';
+  return `<g transform="translate(${x} ${y}) scale(${s})"><g class="${cls}">
+  <ellipse cx="0" cy="3" rx="28" ry="5" fill="#000" opacity=".12"/>
+  <rect x="-15" y="-44" width="12" height="44" rx="5" fill="#3d5a80"/><rect x="3" y="-44" width="12" height="44" rx="5" fill="#3d5a80"/>
+  <ellipse cx="-10" cy="0" rx="10" ry="5" fill="#2b2b2b"/><ellipse cx="10" cy="0" rx="10" ry="5" fill="#2b2b2b"/>
+  <rect x="-23" y="-100" width="46" height="62" rx="15" fill="${top}"${coat?' stroke="#c9d6da" stroke-width="3"':''}/>
+  ${coat?'<path d="M-8 -100 L0 -84 L8 -100" fill="#7fbde6"/><rect x="6" y="-72" width="11" height="12" rx="2" fill="none" stroke="#9db7bd" stroke-width="2"/><path d="M0 -84 V-42" stroke="#c9d6da" stroke-width="2"/>':'<path d="M-23 -62 H23" stroke="#fff" stroke-width="5" opacity=".35"/>'}
+  ${sc}${armL}${armR}${animeHead(mood,o)}
+  ${ears?'<path d="M-36 -126 Q-38 -174 0 -174 Q38 -174 36 -126" stroke="#7d6cc4" stroke-width="6" fill="none"/><rect x="-43" y="-140" width="13" height="26" rx="6" fill="#7d6cc4"/><rect x="30" y="-140" width="13" height="26" rx="6" fill="#7d6cc4"/>':''}
+  ${arms==='wave'&&mood==='happy'?sparkles():''}
+  </g></g>`;
+}
+const SAM={shirt:'#4f95cf',hair:'#2f6fb3',style:'spiky',eye:'#2f8a6f',skin:'#f6d6b0',scarf:'#d6677c'},
+  GROWN={shirt:'#e58fa6',hair:'#3b2a20',style:'bob',eye:'#7a4a2a',skin:'#e8b88f',s:.95},
+  TEACH={shirt:'#5f9e57',hair:'#a0603a',style:'tail',eye:'#5b7d3a',skin:'#f6d6b0',s:.95},
+  DOC={coat:1,hair:'#2b2b2b',style:'neat',eye:'#4a3a6a',skin:'#b97a52',s:.95},
+  MIA={shirt:'#e9b937',hair:'#d0587a',style:'buns',eye:'#9a4fb0',skin:'#c98d62'},
+  LEO={shirt:'#7d6cc4',hair:'#5a3b8c',style:'messy',eye:'#c97b3d',skin:'#f2c9a0'};
+const who=(x,w,o={})=>person(x,205,{...w,...o});
+const BG={
+  room:(wall='#f4ecdc')=>`<rect width="400" height="240" fill="${wall}"/><rect y="192" width="400" height="48" fill="#d8c2a0"/><rect y="190" width="400" height="4" fill="#c4ab86"/>`,
+  park:(sky='#cfe6ef',sun='#f4c75a',sy=44)=>`<rect width="400" height="240" fill="${sky}"/><g transform="translate(340 ${sy})"><circle r="30" fill="${sun}" opacity=".3" class="st-pulse"/><circle r="19" fill="${sun}"/></g>${cloud(90,46)}${cloud(230,70)}<path d="M0 160 C100 128 220 136 400 158 V240 H0Z" fill="#b5d8a3"/><rect y="192" width="400" height="48" fill="#9ccb86"/>`,
+  school:()=>BG.room('#eef3e6')+`<rect x="30" y="34" width="150" height="86" rx="6" fill="#4f6f5f" stroke="#a9845f" stroke-width="5"/><path d="M50 60 h40 M50 76 h70 M50 92 h52" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>`
+};
+function cloud(x,y){return `<g transform="translate(${x} ${y})"><g class="st-drift"><ellipse rx="34" ry="12" fill="#fff"/><ellipse cx="14" cy="-8" rx="20" ry="12" fill="#fff"/></g></g>`}
+function windowS(x,y,rain){
+  const drops=rain?`<g clip-path="url(#wc)"><g class="st-rain">${Array.from({length:27},(_,i)=>`<line x1="${8+(i%9)*10+(i>8?5:0)}" y1="${-10+Math.floor(i/9)*30}" x2="${4+(i%9)*10+(i>8?5:0)}" y2="${2+Math.floor(i/9)*30}" stroke="#e8f1f7" stroke-width="2" stroke-linecap="round"/>`).join('')}</g></g>`
+    :`<circle cx="70" cy="26" r="11" fill="#f4c75a"/>`;
+  return `<g transform="translate(${x} ${y})"><defs><clipPath id="wc"><rect x="6" y="6" width="88" height="68"/></clipPath></defs><rect width="100" height="80" rx="6" fill="#fff"/><rect x="6" y="6" width="88" height="68" rx="3" fill="${rain?'#8fa6b8':'#cfe6ef'}"/>${rain?'<ellipse cx="40" cy="18" rx="30" ry="10" fill="#c9d3dc"/>':''}${drops}<rect x="48" y="6" width="4" height="68" fill="#fff"/><rect x="6" y="38" width="88" height="4" fill="#fff"/></g>`;
+}
+function bubble(x,y,text){const w=Math.round(text.length*7.4+26);x=Math.min(x,394-w);
+  return `<g transform="translate(${x} ${y})"><g class="st-pop"><rect width="${w}" height="30" rx="12" fill="#fff" stroke="${INK}" stroke-width="2"/><path d="M16 29 L10 42 L28 29" fill="#fff" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><rect x="13" y="26" width="16" height="4" fill="#fff"/><text x="${w/2}" y="20" text-anchor="middle" font-size="13" ${FONT} fill="${INK}">${text}</text></g></g>`}
+function think(x,y,inner){return `<g class="st-pop"><circle cx="${x-46}" cy="${y+46}" r="5" fill="#fff" stroke="${INK}" stroke-width="2"/><circle cx="${x-36}" cy="${y+33}" r="8" fill="#fff" stroke="${INK}" stroke-width="2"/><ellipse cx="${x}" cy="${y}" rx="46" ry="32" fill="#fff" stroke="${INK}" stroke-width="2"/>${inner}</g>`}
+function swingIcon(x,y){return `<path d="M${x-18} ${y+18} L${x-12} ${y-16} H${x+12} L${x+18} ${y+18}" stroke="#8a6142" stroke-width="3" fill="none"/><path d="M${x-6} ${y-16} V${y+6} M${x+6} ${y-16} V${y+6}" stroke="#5b6f75" stroke-width="2"/><rect x="${x-9}" y="${y+5}" width="18" height="5" rx="2" fill="#d6677c"/>`}
+function blocks(x,y,n){const c=['#d6677c','#4f95cf','#e9b937','#5f9e57','#7d6cc4','#e58fa6'];
+  return Array.from({length:n},(_,i)=>`<g transform="translate(${x+(i%2?4:-4)} ${y-24*(i+1)})"><g class="st-drop" style="animation-delay:${i*.45}s"><rect x="-16" width="32" height="24" rx="4" fill="${c[i%6]}"/><rect x="-16" width="32" height="5" rx="2" fill="#fff" opacity=".3"/></g></g>`).join('')}
+function breatheC(x,y){return `<g transform="translate(${x} ${y})"><circle r="34" fill="none" stroke="#7d6cc4" stroke-width="2" stroke-dasharray="4 5"/><circle r="19" fill="#b3a6ee" class="st-breathe"/></g>`}
+function waves(x,y,faint){return `<g transform="translate(${x} ${y})" opacity="${faint?.35:1}">${[22,36,50].map((r,i)=>`<path d="M${-r*.7} ${r*.7} A${r} ${r} 0 0 1 ${-r*.7} ${-r*.7}" stroke="#d6677c" stroke-width="4" fill="none" stroke-linecap="round" class="st-pulse" style="animation-delay:${i*.3}s"/>`).join('')}</g>`}
+function bell(x,y){return `<g transform="translate(${x} ${y})"><g class="st-ring"><path d="M-20 14 C-20 -14 -12 -22 0 -22 C12 -22 20 -14 20 14 Z" fill="#e9b937"/><rect x="-24" y="12" width="48" height="6" rx="3" fill="#c99a1f"/><circle cy="22" r="5" fill="#c99a1f"/></g></g>`}
+function heart(x,y,s=1,cls='st-pulse'){return `<g transform="translate(${x} ${y}) scale(${s})"><path class="${cls}" d="M0 14 C-18 2 -20 -8 -16 -14 C-12 -20 -4 -20 0 -12 C4 -20 12 -20 16 -14 C20 -8 18 2 0 14Z" fill="#d6677c"/></g>`}
+function star(x,y,r){const p=Array.from({length:10},(_,i)=>{const a=Math.PI/5*i-Math.PI/2,rr=i%2?r*.45:r;return `${(Math.cos(a)*rr).toFixed(1)},${(Math.sin(a)*rr).toFixed(1)}`}).join(' ');
+  return `<g transform="translate(${x} ${y})"><g class="st-spin"><polygon points="${p}" fill="#e9b937" stroke="#c99a1f" stroke-width="3" stroke-linejoin="round"/><circle r="${r*.25}" fill="#fff" opacity=".5"/></g></g>`}
+function building(x){return `<g transform="translate(${x} 205)"><rect x="-62" y="-120" width="124" height="120" fill="#fff" stroke="#c9d6da" stroke-width="3"/><path d="M-72 -118 L0 -160 L72 -118Z" fill="#7fbde6"/><rect x="-16" y="-52" width="32" height="52" rx="3" fill="#4f95cf"/><rect x="-44" y="-104" width="88" height="28" rx="7" fill="#ece8fb"/><text y="-84" text-anchor="middle" font-size="15" ${FONT} fill="${INK}">Doctor</text><path d="M-4 -146 h8 v-8 h8 v8 h8 v8 h-8 v8 h-8 v-8 h-8z" fill="#d6677c" transform="translate(-8 4)"/></g>`}
+function house(x){return `<g transform="translate(${x} 205)"><rect x="-40" y="-70" width="80" height="70" fill="#f4ecdc" stroke="#c4ab86" stroke-width="3"/><path d="M-50 -68 L0 -108 L50 -68Z" fill="#d6677c"/><rect x="-10" y="-40" width="20" height="40" fill="#a9845f"/></g>`}
+function chairs(x){return [0,56].map(d=>`<g transform="translate(${x+d} 205)"><rect x="-20" y="-30" width="40" height="8" rx="3" fill="#7fbde6"/><rect x="-20" y="-62" width="8" height="40" rx="3" fill="#7fbde6"/><rect x="-18" y="-24" width="5" height="24" fill="#5b6f75"/><rect x="13" y="-24" width="5" height="24" fill="#5b6f75"/></g>`).join('')}
+function swing(x,rider){return `<path d="M${x-58} 205 L${x-36} 62 H${x+36} L${x+58} 205" stroke="#8a6142" stroke-width="7" fill="none" stroke-linejoin="round"/>
+  <g class="st-swing"><path d="M${x-14} 62 V164 M${x+14} 62 V164" stroke="#5b6f75" stroke-width="3"/><rect x="${x-22}" y="162" width="44" height="7" rx="3" fill="#d6677c"/>${rider?person(x,168,{...rider,s:.55}):''}</g>`}
+function countUp(x,y){return Array.from({length:10},(_,i)=>{const a=Math.PI*(1.1+i*.8/9);return `<g transform="translate(${(x+Math.cos(a)*80).toFixed(0)} ${(y+Math.sin(a)*46).toFixed(0)})"><text class="st-pop" style="animation-delay:${i*.35}s" text-anchor="middle" font-size="18" ${FONT} fill="#7d6cc4">${i+1}</text></g>`}).join('')}
+function ball(x){return `<g transform="translate(${x} 192)"><g class="st-ball"><circle r="11" fill="#d6677c"/><path d="M-11 0 H11 M0 -11 C6 -4 6 4 0 11" stroke="#fff" stroke-width="2" fill="none"/></g></g>`}
+function corner(){return BG.room('#e6e0f3')+`<g transform="translate(300 205)"><rect x="-3" y="-120" width="6" height="120" fill="#a9845f"/><path d="M-22 -120 L22 -120 L14 -146 L-14 -146Z" fill="#f4c75a"/><circle cy="-112" r="34" fill="#f4c75a" opacity=".25" class="st-pulse"/></g><ellipse cx="170" cy="200" rx="62" ry="22" fill="#b3a6ee"/><ellipse cx="170" cy="190" rx="50" ry="14" fill="#c9bff3"/>`}
+
+const STORIES=[
+ {id:'plans',title:'When plans change',color:'#4f95cf',scenes:[
+  ['Today I want to go to the park.',()=>BG.room()+windowS(270,40)+who(130,SAM)+think(230,74,swingIcon(230,72))],
+  ['Oh! It is raining. We can’t go to the park today.',()=>BG.room()+windowS(270,40,1)+who(150,SAM,{mood:'surprised'})],
+  ['Plans can change. I might feel sad or cross. That is okay.',()=>BG.room()+windowS(270,40,1)+who(150,SAM,{mood:'sad'})],
+  ['I take three slow breaths. In, and out.',()=>BG.room()+who(140,SAM,{mood:'calm'})+breatheC(270,110)],
+  ['A grown-up helps me choose a new plan.',()=>BG.room()+who(110,SAM)+who(270,GROWN)+bubble(150,12,'Let’s build a tower inside!')],
+  ['We build a tall tower. The park can wait for another day.',()=>BG.room()+who(120,SAM,{arms:'wave'})+blocks(260,205,5)]]},
+ {id:'doctor',title:'Going to the doctor',color:'#7fbde6',scenes:[
+  ['Today I am going to the doctor.',()=>BG.park()+building(300)+who(80,GROWN,{cls:'st-walk'})+who(140,SAM,{cls:'st-walk'})],
+  ['First we wait. I can play with a toy while I wait.',()=>BG.room('#eaf4f2')+chairs(60)+who(170,SAM,{mood:'calm'})+blocks(230,205,2)+who(320,GROWN)],
+  ['The doctor says hello. Doctors help people stay well.',()=>BG.room('#eaf4f2')+who(120,SAM,{mood:'calm'})+who(270,DOC,{arms:'wave'})+bubble(180,24,'Hello, Sam!')],
+  ['The doctor listens to my heart. It feels cold, but it does not hurt.',()=>BG.room('#eaf4f2')+who(140,SAM,{mood:'calm'})+who(250,DOC)+`<path d="M232 120 C210 150 175 148 150 138" stroke="${INK}" stroke-width="3" fill="none"/><circle cx="148" cy="137" r="6" fill="#9db7bd"/>`+heart(190,70,1.2)],
+  ['All done! I get a sticker.',()=>BG.room('#eaf4f2')+who(140,SAM,{arms:'wave'})+star(270,100,40)],
+  ['Then we go home. I did it!',()=>BG.park()+house(320)+who(120,GROWN,{cls:'st-walk'})+who(180,SAM,{cls:'st-walk'})]]},
+ {id:'loud',title:'Loud noises',color:'#d6677c',scenes:[
+  ['Sometimes there is a loud noise, like a bell.',()=>BG.school()+who(130,SAM)+blocks(200,205,3)+bell(320,70)+waves(282,70)],
+  ['Loud noises can feel too big. I can cover my ears.',()=>BG.school()+who(150,SAM,{mood:'scared',arms:'ears'})+bell(320,70)+waves(282,70)],
+  ['I can wear my ear defenders to make it quieter.',()=>BG.school()+who(150,SAM,{mood:'calm',ears:1})+bell(320,70)+waves(282,70,1)],
+  ['I can tell a grown-up: “It is too loud.”',()=>BG.school()+who(120,SAM,{mood:'calm',ears:1})+who(280,TEACH)+bubble(140,20,'It is too loud.')],
+  ['I can go to a quiet place and breathe slowly.',()=>corner()+who(170,SAM,{mood:'calm',ears:1})+breatheC(70,110)],
+  ['The noise stops. I feel calm again.',()=>BG.school()+who(130,SAM)+blocks(220,205,4)]]},
+ {id:'turns',title:'Taking turns',color:'#e9b937',scenes:[
+  ['There is one swing. My friend is on it.',()=>BG.park()+swing(270,MIA)+who(100,SAM,{mood:'calm'})],
+  ['I ask: “Can I have a turn next?”',()=>BG.park()+swing(270,MIA)+who(100,SAM)+bubble(110,18,'Can I have a turn next?')],
+  ['I wait and count to ten. Waiting can be hard. I can do it.',()=>BG.park()+swing(270,MIA)+who(100,SAM,{mood:'calm'})+countUp(110,84)],
+  ['Now it is my turn! My friend waits for me.',()=>BG.park()+swing(270,SAM)+who(100,MIA)],
+  ['Taking turns means we both get to play.',()=>BG.park()+who(150,SAM,{arms:'wave'})+who(250,MIA,{arms:'wave'})+heart(200,80,1.4)]]},
+ {id:'friend',title:'Making a friend',color:'#7d6cc4',scenes:[
+  ['A new child is at the park.',()=>BG.park()+who(100,SAM,{mood:'calm'})+who(290,LEO,{mood:'calm'})+`<circle cx="320" cy="194" r="11" fill="#d6677c"/>`],
+  ['I can wave and say “Hi!”',()=>BG.park()+who(100,SAM,{arms:'wave'})+who(290,LEO)+bubble(110,30,'Hi!')],
+  ['I can ask: “Do you want to play?”',()=>BG.park()+who(100,SAM)+who(290,LEO)+bubble(110,24,'Do you want to play ball?')],
+  ['We play ball together. Playing together is fun.',()=>BG.park()+who(100,SAM)+who(290,LEO)+ball(140)],
+  ['Time to go home. We wave goodbye. See you next time!',()=>BG.park('#f6d2a8','#f08a5d',150)+who(120,SAM,{arms:'wave'})+who(280,LEO,{arms:'wave'})]]}
+];
+const scene=(st,i,cls='')=>`<svg class="${cls}" viewBox="0 0 400 240" ${cls==='thumb'?'aria-hidden="true"':`role="img" aria-label="${esc(st.scenes[i][0])}"`}>${st.scenes[i][1]()}</svg>`;
+const sceneMs=t=>Math.max(4500,t.split(' ').length*560);
+let vt=null;
+function storyPicker(){
+  const seen=stat('story').seen||{};
+  $('stage').innerHTML=helper('Pick a story to watch. Press Play when you are ready.')+`<div class="stories">${STORIES.map(st=>`<button class="story" data-s="${st.id}">${scene(st,0,'thumb')}<span><b>${st.title}</b><small>${st.scenes.length} parts${seen[st.id]?', watched':''}</small></span></button>`).join('')}</div>`;
+  const bs=[...document.querySelectorAll('#stage .story')];QG.target=bs[0];
+  bs.forEach(b=>b.onclick=()=>openStory(b.dataset.s));
+  $('dots').innerHTML='';$('count').textContent='';
+}
+function openStory(id){
+  const st=STORIES.find(s=>s.id===id);if(!st)return;
+  cur.sid=id;cur.st=st;cur.total=st.scenes.length;cur.playing=false;cur.color=st.color;
+  $('ptitle').textContent=st.title;
+  $('stage').innerHTML=`<div class="tv" id="tv"></div><div class="segs" id="segs" aria-hidden="true"></div><p class="cap" id="vCap"></p>
+  <div class="ctrl"><button class="pill" id="vPrev">Back</button><button class="pill main" id="vPlay" aria-pressed="false">Play</button><button class="pill" id="vNext">Next</button></div>`;
+  $('vPrev').onclick=()=>{if(cur.si>0)showScene(cur.si-1)};
+  $('vNext').onclick=()=>{if(cur.si<cur.total-1)showScene(cur.si+1);else{clearTimeout(vt);win()}};
+  $('vPlay').onclick=()=>setPlaying(!cur.playing);
+  showScene(0);
+}
+function showScene(i){
+  clearTimeout(vt);cur.si=i;round=i;const st=cur.st,[text]=st.scenes[i],last=i===cur.total-1;
+  $('tv').innerHTML=scene(st,i,'scene-in');$('vCap').textContent=text;
+  $('vPrev').disabled=i===0;$('vNext').textContent=last?'The end':'Next';
+  $('count').textContent=`Part ${i+1} of ${cur.total}`;
+  $('dots').innerHTML=Array.from({length:cur.total},(_,k)=>`<i class="${k<i?'on':k===i?'now':''}"></i>`).join('');
+  QG.target=$('vNext');say(text);segs();
+  if(cur.playing){if(last)vt=setTimeout(()=>setPlaying(false),D(sceneMs(text)));else vt=setTimeout(()=>{if(cur&&cur.sid===st.id)showScene(i+1)},D(sceneMs(text)))}
+}
+function segs(){const ms=sceneMs(cur.st.scenes[cur.si][0]);
+  $('segs').innerHTML=cur.st.scenes.map((_,k)=>`<i class="${k<cur.si?'done':k===cur.si?'now':''}">${k===cur.si?`<b style="animation-duration:${QG.fast?0:ms}ms"></b>`:''}</i>`).join('');
+  $('segs').classList.toggle('run',!!cur.playing)}
+function setPlaying(p){if(!cur||!cur.st)return;cur.playing=p;const b=$('vPlay');b.textContent=p?'Pause':'Play';b.setAttribute('aria-pressed',String(p));
+  if(p){if(cur.si===cur.total-1&&cur.ended)showScene(0);else showScene(cur.si)}else{clearTimeout(vt);segs();cur.ended=cur.si===cur.total-1}}
+
 /* ---------- settings + events ---------- */
 const dlg=$('setDlg');
 function applyStill(){document.body.classList.toggle('still',!!S.still)}
@@ -542,6 +790,7 @@ $('feelrow').onclick=e=>{const b=e.target.closest('button');if(b)checkIn(b.datas
 $('home-btn').onclick=home;
 addEventListener('keydown',e=>{
   if(!document.body.classList.contains('playing')||e.ctrlKey||e.metaKey||e.altKey||dlg.open)return;
+  if(cur&&cur.st&&$('vNext')){if(e.key==='ArrowRight'){e.preventDefault();$('vNext').click()}else if(e.key==='ArrowLeft'&&!$('vPrev').disabled){e.preventDefault();$('vPrev').click()}return}
   const n=+e.key;if(!(n>=1&&n<=9))return;
   const bs=[...$('stage').querySelectorAll('.opts .opt:not(.gone):not([disabled]),.cards .opt:not(.gone):not([disabled]),.basket:not(.gone):not([disabled])')];
   if(bs[n-1]){e.preventDefault();bs[n-1].focus();bs[n-1].click()}

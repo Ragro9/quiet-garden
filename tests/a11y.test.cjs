@@ -14,13 +14,15 @@ async function axe(page) {
 
 for (const theme of ['light', 'dark']) {
   test(`no serious accessibility problems (${theme})`, async () => {
-    const { page, ctx } = await open({ theme, state: { lock: '3' } });
+    // reduced motion so contrast is measured on the settled screen, not mid-fade
+    const { page, ctx } = await open({ theme, state: { lock: '3' }, reducedMotion: true });
     await page.click('#feelrow [data-f=sad]');
     assert.deepEqual(await axe(page), [], 'home');
     for (const id of ACTS) {
       await page.click(`[data-a=${id}]`);
       if (id === 'breathe') await page.click('#bgo');
       assert.deepEqual(await axe(page), [], id);
+      if (id === 'story') { await page.click('#stage .story'); assert.deepEqual(await axe(page), [], 'story player'); }
       await page.click('#home-btn');
     }
     await page.click('#openSet');

@@ -4,10 +4,10 @@ const { open, closeBrowser, saved, play, clickWrong, overflow, ACTS } = require(
 
 after(closeBrowser);
 
-test('home screen shows the garden, check-in and six activities with no errors', async () => {
+test('home screen shows the garden, check-in and seven activities with no errors', async () => {
   const { page, ctx, errors } = await open();
-  assert.equal(await page.locator('#acts .act').count(), 6);
-  assert.equal(await page.locator('#garden .plot').count(), 6);
+  assert.equal(await page.locator('#acts .act').count(), 7);
+  assert.equal(await page.locator('#garden .plot').count(), 7);
   assert.equal(await page.locator('#feelrow button').count(), 5);
   assert.match(await page.textContent('#prog'), /Not played yet/);
   assert.deepEqual(errors, []);
@@ -20,7 +20,7 @@ for (const level of [1, 2, 3]) {
     for (const id of ACTS) {
       await play(page, id);
       assert.match(await page.textContent('#win h2'), /You grew a flower/);
-      assert.match(await page.textContent('#plvl'), new RegExp(`Level ${level}`));
+      if (id !== 'story') assert.match(await page.textContent('#plvl'), new RegExp(`Level ${level}`));
       await page.click('#toG');
     }
     const s = await saved(page);
@@ -307,6 +307,7 @@ for (const width of [320, 360, 390, 700]) {
     for (const id of ACTS) {
       await page.click(`[data-a=${id}]`);
       if (id === 'breathe') await page.click('#bgo');
+      if (id === 'story') await page.click('#stage .story');
       assert.ok(await overflow(page) <= 0, id);
       const clash = await page.evaluate(() => {
         const r = [...document.querySelectorAll('.bar > *')].filter(e => e.offsetWidth).map(e => e.getBoundingClientRect());

@@ -67,4 +67,4 @@ async function play(page, id, { missesPerQuestion = 0 } = {}) {
 // Width of content wider than the viewport (0 = no sideways scroll).
 const overflow = page => page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
 
-module.exports = { open, closeBrowser, saved, play, clickWrong, overflow, ACTS: ['feel', 'sort', 'route', 'pat', 'kind', 'breathe'] };
+module.exports = { open, closeBrowser, saved, play, clickWrong, overflow, ACTS: ['feel', 'sort', 'route', 'pat', 'kind', 'breathe', 'story'] };
