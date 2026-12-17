@@ -1,0 +1,6 @@
+# Only the game is served; tests and tooling stay in the repository.
+tests/
+.github/
+package.json
+package-lock.json
+README.md
