@@ -6,8 +6,8 @@ after(closeBrowser);
 
 test('home screen shows the garden, check-in and seven activities with no errors', async () => {
   const { page, ctx, errors } = await open();
-  assert.equal(await page.locator('#acts .act').count(), 7);
-  assert.equal(await page.locator('#garden .plot').count(), 7);
+  assert.equal(await page.locator('#acts .act').count(), 10);
+  assert.equal(await page.locator('#garden .plot').count(), 10);
   assert.equal(await page.locator('#feelrow button').count(), 5);
   assert.match(await page.textContent('#prog'), /Not played yet/);
   assert.deepEqual(errors, []);

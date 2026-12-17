@@ -5,9 +5,9 @@ const { open, closeBrowser, saved } = require('./helpers.cjs');
 
 after(closeBrowser);
 
-const STORY_IDS = ['plans', 'doctor', 'loud', 'turns', 'friend'];
+const STORY_IDS = ['plans', 'doctor', 'loud', 'turns', 'friend', 'haircut', 'lose', 'food', 'lost'];
 
-test('the picker lists five stories and nothing plays until Play is pressed', async () => {
+test('the picker lists nine stories and nothing plays until Play is pressed', async () => {
   const { page, ctx } = await open();
   await page.click('[data-a=story]');
   assert.deepEqual(await page.$$eval('#stage .story', b => b.map(x => x.dataset.s)), STORY_IDS);
@@ -89,8 +89,8 @@ test('finishing a story grows a flower and records it as watched', async () => {
   assert.equal(s.stars.story, 1);
   assert.deepEqual(s.stats.story.seen, { doctor: 1 });
   assert.equal(s.level.story, undefined, 'stories have no levels');
-  assert.match(await page.textContent('[data-a=story]'), /1 of 5 watched/);
-  assert.match(await page.textContent('[data-prog=story]'), /Watched 1 of 5: Going to the doctor/);
+  assert.match(await page.textContent('[data-a=story]'), /1 of 9 watched/);
+  assert.match(await page.textContent('[data-prog=story]'), /Watched 1 of 9: Going to the doctor/);
   await ctx.close();
 });
 

@@ -1,8 +1,9 @@
 # Quiet Garden
 
-A calm learning game for young autistic children. Six short activities practise
-feelings, sorting, daily routines, patterns, kind words and breathing, and Story time
-plays five short animated social stories. Each finished activity grows a flower in the
+A calm learning game for young autistic children. Nine short activities practise
+feelings, sorting, daily routines, patterns, kind words, following someone's gaze
+(Look and find), noticing body signals (My body), following spoken instructions
+(Listen and do) and breathing, and Story time plays nine short animated social stories. Each finished activity grows a flower in the
 child's garden.
 
 Play it at https://quiet-garden-two.vercel.app
@@ -10,8 +11,10 @@ Play it at https://quiet-garden-two.vercel.app
 - No timers, no losing, no buzzers. A wrong choice fades, and after two tries the right one glows.
 - Three levels per activity that adjust to the child, or can be locked by a grown-up.
 - Feelings check-in, progress view, read-aloud, soft sounds and a no-movement setting.
-- Story time: animated stories about plans changing, the doctor, loud noises, taking turns
-  and making a friend, with captions, narration and Play, Pause, Back and Next. They never start on their own.
+- Story time: animated stories about plans changing, the doctor, loud noises, taking turns,
+  making a friend, getting a haircut, losing a game, trying a new food and asking for help, with captions, narration and Play, Pause, Back and Next. They never start on their own.
+- An original anime-style cast (Sam, Mia, Leo, Zoe, Gran, Kai and Biscuit the dog) with
+  small reaction marks for feelings.
 - Gentle animation (swaying flowers, drifting clouds, butterflies, a growing flower when one is won).
   Turn off movement, or the device's reduce-motion setting, stops all of it.
 - Everything is saved only in the browser on the device; nothing is sent to a server.
