@@ -85,6 +85,15 @@ body.playing #home{display:none}body.playing #play{display:flex}
 .tail{display:flex;gap:10px;align-items:center}
 .seq.long{gap:8px}.seq.long .shape,.seq.long .slot{width:clamp(34px,7.4vw,58px)}
 .slot{width:clamp(42px,10vw,64px);aspect-ratio:1;border-radius:16px;border:3px dashed var(--soft);display:grid;place-items:center;font:600 30px Fredoka,sans-serif;color:var(--soft)}
+.bells{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:14px;width:min(560px,100%)}
+.bellb{min-width:0;padding:10px}.bellb svg{width:clamp(56px,16vw,84px);height:auto}
+@keyframes ringb{0%{transform:scale(1);box-shadow:0 0 0 0 var(--lav)}35%{transform:scale(1.12);box-shadow:0 0 0 10px var(--lavbg)}100%{transform:scale(1);box-shadow:0 0 0 0 transparent}}
+.bellb.ring{animation:ringb .6s ease-out;border-color:var(--lav);background:var(--lavbg)}
+.drums{display:flex;gap:28px;align-items:flex-end;justify-content:center}.drum svg{width:clamp(90px,26vw,140px);height:auto;display:block}#bellv svg{width:clamp(56px,16vw,80px)}
+@keyframes hit{0%{transform:scale(1)}30%{transform:scale(1.14) translateY(4px)}100%{transform:scale(1)}}
+.drum.hit{animation:hit .4s ease-out;filter:brightness(1.2) drop-shadow(0 0 8px var(--lav))}
+.tally{display:flex;gap:10px;min-height:22px}.tally i{width:22px;height:22px;border-radius:50%;background:#c0627e}
+.speaker svg{width:clamp(110px,30vw,160px);height:auto;display:block}.speaker .waves{opacity:.25;transition:opacity .3s}.speaker.on .waves{opacity:1}
 .gscene{width:min(600px,100%);height:auto;border-radius:22px;border:3px solid var(--line);display:block}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:min(480px,100%)}
 .tile{position:relative;min-width:0;padding:10px}.tile .shape{width:clamp(48px,14vw,72px);height:auto}
@@ -203,7 +212,7 @@ body.still *{transition:none!important;animation:none!important}
     <h1 data-t="Quiet Garden">Quiet Garden</h1>
     <div class="hbtns"><button class="pill" id="langBtn" lang="sq">Shqip</button><button class="pill" id="openSet" data-t="Grown-up settings">Grown-up settings</button></div>
   </header>
-  <svg id="garden" viewBox="0 0 1200 420" role="img" data-ta="Your garden. Each finished activity grows a flower in its patch." aria-label="Your garden. Each finished activity grows a flower in its patch."></svg>
+  <svg id="garden" viewBox="0 0 1200 470" role="img" data-ta="Your garden. Each finished activity grows a flower in its patch." aria-label="Your garden. Each finished activity grows a flower in its patch."></svg>
   <section class="band check" aria-labelledby="checkH"><div class="wrap">
     <h2 id="checkH" data-t="How do you feel right now?">How do you feel right now?</h2>
     <div class="feelrow" id="feelrow"></div>
@@ -223,6 +232,9 @@ body.still *{transition:none!important;animation:none!important}
       <li data-th="<b>Look and find</b>: following where someone looks (joint attention). Level 1 adds a pointing hand; at level 3 the child works out what a friend wants from their eyes alone."><b>Look and find</b>: following where someone looks (joint attention). Level 1 adds a pointing hand; at level 3 the child works out what a friend wants from their eyes alone.</li>
       <li data-th="<b>My body</b>: noticing body signals such as hunger, thirst, tiredness, cold, heat, needing the toilet or a racing heart, and choosing what helps."><b>My body</b>: noticing body signals such as hunger, thirst, tiredness, cold, heat, needing the toilet or a racing heart, and choosing what helps.</li>
       <li data-th="<b>Listen and do</b>: following spoken instructions, from one step to two steps in order, then instructions with “before”."><b>Listen and do</b>: following spoken instructions, from one step to two steps in order, then instructions with “before”.</li>
+      <li data-th="<b>Echo bells</b>: listening to a short tune and playing it back in order (auditory memory). The tune grows from 2 to 4 notes."><b>Echo bells</b>: listening to a short tune and playing it back in order (auditory memory). The tune grows from 2 to 4 notes.</li>
+      <li data-th="<b>Count the beats</b>: counting drum beats by ear. At level 3 a bell rings in between and only the drum counts."><b>Count the beats</b>: counting drum beats by ear. At level 3 a bell rings in between and only the drum counts.</li>
+      <li data-th="<b>Loud and quiet</b>: telling loud from quiet and high from low, then choosing the right voice for a place, like a whisper in the library."><b>Loud and quiet</b>: telling loud from quiet and high from low, then choosing the right voice for a place, like a whisper in the library.</li>
       <li data-th="<b>Breathing</b>: five slow breaths, growing from three to five seconds each."><b>Breathing</b>: five slow breaths, growing from three to five seconds each.</li>
       <li data-th="<b>Story time</b>: nine short animated social stories, from plans changing and visiting the doctor to haircuts, losing a game, new food and asking for help. They only play when the child presses Play."><b>Story time</b>: nine short animated social stories, from plans changing and visiting the doctor to haircuts, losing a game, new food and asking for help. They only play when the child presses Play.</li>
     </ul>
@@ -320,7 +332,7 @@ const SQ={
  'There are no timers and no buzzers. After each right answer the game waits for the child to press Next, so nothing moves on by surprise, and sounds start quiet and can be turned up or off. A wrong choice fades so the child can try again, and after two tries the right answer glows. Levels move up when most answers are right the first time and down when a round is hard; you can lock a level in settings. Number keys 1 to 4 pick answers, and the arrow keys move through stories. All movement is slow and soft, and Turn off movement stops it completely. Progress is kept only on this device. This game supports, and does not replace, the work of therapists and teachers.':
   'Nuk ka kohëmatës dhe as zile. Pas çdo përgjigjeje të saktë loja pret që fëmija të shtypë Tjetra, që asgjë të mos ndryshojë papritur, dhe tingujt fillojnë të ulët e mund të rriten ose të fiken. Një zgjedhje e gabuar zbehet që fëmija të provojë përsëri, dhe pas dy provash përgjigjja e saktë shkëlqen. Niveli ngrihet kur shumica e përgjigjeve janë të sakta herën e parë dhe ulet kur një raund është i vështirë; mund ta bllokoni nivelin te cilësimet. Tastet 1 deri në 4 zgjedhin përgjigjet dhe shigjetat lëvizin nëpër histori. Çdo lëvizje është e ngadaltë dhe e butë, dhe Fik lëvizjet i ndalon plotësisht. Përparimi ruhet vetëm në këtë pajisje. Kjo lojë mbështet, dhe nuk zëvendëson, punën e terapistëve dhe mësuesve.',
  // activities
- 'Feelings':'Ndjenjat','How does Sam feel?':'Si ndihet Sami?','Sorting':'Renditja','Put each shape in its basket':'Vendos çdo formë në shportën e saj',
+ 'Feelings':'Ndjenjat','How does Sam feel?':'Si ndihet Arbi?','Sorting':'Renditja','Put each shape in its basket':'Vendos çdo formë në shportën e saj',
  'My routines':'Rutinat e mia','What happens first, next, last?':'Çfarë vjen së pari, pastaj, në fund?','Patterns':'Modelet','What comes next?':'Çfarë vjen më pas?',
  'Kind words':'Fjalë të mira','What could you say?':'Çfarë mund të thuash?','Look and find':'Shiko dhe gjej','Looking':'Shikimi','What is my friend looking at?':'Çfarë po shikon shoku im?',
  'My body':'Trupi im','What does my body need?':'Çfarë i duhet trupit tim?','Listen and do':'Dëgjo dhe bëj','Listening':'Dëgjimi','Tap what you hear':'Prek atë që dëgjon',
@@ -344,10 +356,10 @@ const SQ={
  'You grew a flower!':'Rrite një lule!','You watched “{0}”. ':'Pe “{0}”. ','It is in the {0} patch of your garden.':'Është te pjesa “{0}” e kopshtit tënd.',
  ' Next time, {0} will be a little more of a challenge.':' Herën tjetër, “{0}” do të jetë pak më sfiduese.','Watch another':'Shiko një tjetër','Play again':'Luaj përsëri','See my garden':'Shiko kopshtin tim',
  // feelings
- 'Listen to what happened.':'Dëgjo çfarë ndodhi.','How might Sam feel?':'Si mund të ndihet Sami?','Yes. Sam feels {0}.':'Po. Sami ndihet {0}.',
- 'Think about what happened to Sam. Try another.':'Mendo çfarë i ndodhi Samit. Provo një tjetër.','Look at Sam’s eyes and mouth. Try another.':'Shiko sytë dhe gojën e Samit. Provo një tjetër.',
- 'Sam got a present from a friend.':'Sami mori një dhuratë nga një shok.','Sam dropped their ice cream.':'Samit i ra akullorja.','Someone knocked down Sam’s tower on purpose.':'Dikush ia rrëzoi Samit kullën me qëllim.',
- 'Sam opened a box and a toy jumped out.':'Sami hapi një kuti dhe një lodër kërceu jashtë.','Sam heard a loud bang in the dark.':'Sami dëgjoi një krismë të fortë në errësirë.','Sam is lying in the grass, listening to birds.':'Sami është shtrirë në bar dhe dëgjon zogjtë.',
+ 'Listen to what happened.':'Dëgjo çfarë ndodhi.','How might Sam feel?':'Si mund të ndihet Arbi?','Yes. Sam feels {0}.':'Po. Arbi ndihet {0}.',
+ 'Think about what happened to Sam. Try another.':'Mendo çfarë i ndodhi Arbit. Provo një tjetër.','Look at Sam’s eyes and mouth. Try another.':'Shiko sytë dhe gojën e Arbit. Provo një tjetër.',
+ 'Sam got a present from a friend.':'Arbi mori një dhuratë nga një shok.','Sam dropped their ice cream.':'Arbit i ra akullorja.','Someone knocked down Sam’s tower on purpose.':'Dikush ia rrëzoi Arbit kullën me qëllim.',
+ 'Sam opened a box and a toy jumped out.':'Arbi hapi një kuti dhe një lodër kërceu jashtë.','Sam heard a loud bang in the dark.':'Arbi dëgjoi një krismë të fortë në errësirë.','Sam is lying in the grass, listening to birds.':'Arbi është shtrirë në bar dhe dëgjon zogjtë.',
  // sorting
  'Sort by colour':'Rendit sipas ngjyrës','Sort by shape':'Rendit sipas formës','Which basket is {0}?':'Cila shportë është {0}?','Which basket has the {0}?':'Cila shportë ka {0}?',
  'Sort by colour. Which basket is {0}?':'Rendit sipas ngjyrës. Cila shportë është {0}?','Sort by shape. Which basket has the {0}?':'Rendit sipas formës. Cila shportë ka {0}?',
@@ -400,7 +412,7 @@ const SQ={
  'Yes! {0} is looking at {1}.':'Po! {0} po shikon {1}.','Yes! {0} is looking at {1}, so {2} wants {1}.':'Po! {0} po shikon {1}, pra do {1}.',
  'Follow {0}’s hand and eyes. Try another.':'Ndiq dorën dhe sytë e {0}. Provo një tjetër.','Look at {0}’s eyes. Which way are they looking?':'Shiko sytë e {0}. Nga po shikojnë?','{0} is looking at one of the toys':'{0} po shikon një nga lodrat',
  // my body
- 'Sam says: “{0}”':'Sami thotë: “{0}”','What could Sam do?':'Çfarë mund të bëjë Sami?','Yes! When {0}, I can {1}.':'Po! Kur {0}, mund të {1}.','That helps when {0}. Try another.':'Kjo ndihmon kur {0}. Provo një tjetër.',
+ 'Sam says: “{0}”':'Arbi thotë: “{0}”','What could Sam do?':'Çfarë mund të bëjë Arbi?','Yes! When {0}, I can {1}.':'Po! Kur {0}, mund të {1}.','That helps when {0}. Try another.':'Kjo ndihmon kur {0}. Provo një tjetër.',
  // listen and do
  'Tap {0}.':'Prek {0}.','Tap {0}, then tap {1}.':'Prek {0}, pastaj prek {1}.','Before you tap {1}, tap {0}.':'Para se të prekësh {1}, prek {0}.','Hear it again':'Dëgjoje përsëri',
  'Yes! You tapped {0}.':'Po! Preke {0}.','Yes! You did both, in the right order.':'Po! I bëre të dyja, me radhën e duhur.','Yes! Now tap {0}.':'Po! Tani prek {0}.',
@@ -429,17 +441,79 @@ const SQ={
  'Today Gran is taking me to get a haircut.':'Sot gjyshja më çon te berberi.','I sit in the big chair. A cape keeps the hair off my clothes.':'Ulem në karrigen e madhe. Një mantel i mbron rrobat nga flokët.',
  'The clippers buzz. Buzzing can feel tickly or loud.':'Makina e qethjes zukat. Zukatja mund të gudulisë ose të duket e fortë.','I hold my teddy and count. I can say “Stop, please” if I need a break.':'Mbaj arushin dhe numëroj. Mund të them “Ndalo, të lutem” nëse kam nevojë për pushim.',
  'Snip, snip. Bits of hair fall down. Cutting hair does not hurt.':'Krrap, krrap. Copa flokësh bien poshtë. Qethja nuk dhemb.','All done! I look in the mirror. I did it!':'Mbaruam! Shikohem në pasqyrë. Ia dola!',
- 'Zoe and I play a board game.':'Unë dhe Zoja luajmë një lojë me tabelë.','Zoe gets to the end first. Zoe wins this time.':'Zoja arrin e para në fund. Këtë herë fiton Zoja.',
+ 'Zoe and I play a board game.':'Unë dhe Era luajmë një lojë me tabelë.','Zoe gets to the end first. Zoe wins this time.':'Era arrin e para në fund. Këtë herë fiton Era.',
  'I wanted to win. I feel cross. My hands feel tight.':'Doja të fitoja. Ndihem i inatosur. Duart më shtrëngohen.','I squeeze my hands, then let them go. I take a slow breath.':'I shtrëngoj duart, pastaj i lëshoj. Marr frymë ngadalë.',
- 'I say: “Good game!” Zoe smiles.':'Them: “Lojë e bukur!” Zoja buzëqesh.','We play again. Sometimes I win and sometimes my friend wins.':'Luajmë përsëri. Ndonjëherë fitoj unë dhe ndonjëherë fiton shoqja ime.',
+ 'I say: “Good game!” Zoe smiles.':'Them: “Lojë e bukur!” Era buzëqesh.','We play again. Sometimes I win and sometimes my friend wins.':'Luajmë përsëri. Ndonjëherë fitoj unë dhe ndonjëherë fiton shoqja ime.',
  'There is a new food on my plate. It is green and bumpy.':'Në pjatë kam një ushqim të ri. Është i gjelbër dhe me gunga.','New food can feel strange. I might not want it yet. That is okay.':'Ushqimi i ri mund të duket i çuditshëm. Mund të mos e dua ende. Kjo është në rregull.',
  'First I look at it. Then I smell it.':'Së pari e shikoj. Pastaj i marr erë.','I can touch it, then take a tiny bite.':'Mund ta prek, pastaj të kafshoj një copëz të vogël.',
- 'If I don’t like it, I can say “No, thank you.”':'Nëse nuk më pëlqen, mund të them “Jo, faleminderit.”','Trying something new is brave! Biscuit thinks so too.':'Të provosh diçka të re është guxim! Edhe Biskota mendon kështu.',
+ 'If I don’t like it, I can say “No, thank you.”':'Nëse nuk më pëlqen, mund të them “Jo, faleminderit.”','Trying something new is brave! Biscuit thinks so too.':'Të provosh diçka të re është guxim! Edhe Bobi mendon kështu.',
  'Gran and I go to the shop.':'Unë dhe gjyshja shkojmë në dyqan.','Oh! I can’t see Gran. I feel worried.':'Oh! Nuk e shoh gjyshen. Ndihem i shqetësuar.','I stay where I am and take a slow breath.':'Qëndroj aty ku jam dhe marr frymë ngadalë.',
  'I look for a helper with a name badge.':'Kërkoj një punonjës me kartë emri.','I say: “I need help. I can’t find my Gran.”':'Them: “Kam nevojë për ndihmë. Nuk e gjej gjyshen.”',
  'The helper calls Gran, and Gran comes. Asking for help was the right thing to do!':'Punonjësi e thërret gjyshen dhe gjyshja vjen. Kërkimi i ndihmës ishte gjëja e duhur!',
- 'Let’s build a tower inside!':'Le të ndërtojmë një kullë brenda!','Hello, Sam!':'Përshëndetje, Sam!','It is too loud.':'Ka shumë zhurmë.','Can I have a turn next?':'A mund të vij unë pas teje?','Hi!':'Tung!',
- 'Do you want to play ball?':'Do të luajmë me top?','Hi Sam, I’m Kai.':'Tung Sam, unë jam Kai.','Stop, please.':'Ndalo, të lutem.','Good game!':'Lojë e bukur!','No, thank you.':'Jo, faleminderit.','I need help. I can’t find my Gran.':'Më duhet ndihmë. Nuk e gjej gjyshen.',
+ 'Let’s build a tower inside!':'Le të ndërtojmë një kullë brenda!','Hello, Sam!':'Përshëndetje, Arbi!','It is too loud.':'Ka shumë zhurmë.','Can I have a turn next?':'A mund të vij unë pas teje?','Hi!':'Tung!',
+ 'Do you want to play ball?':'Do të luajmë me top?','Hi Sam, I’m Kai.':'Tung Arbi, unë jam Agimi.','Stop, please.':'Ndalo, të lutem.','Good game!':'Lojë e bukur!','No, thank you.':'Jo, faleminderit.','I need help. I can’t find my Gran.':'Më duhet ndihmë. Nuk e gjej gjyshen.',
+ 'Echo bells':'Jehona e kambanave',
+ 'Listen, then play the tune back':'Dëgjo, pastaj luaje melodinë',
+ 'Count the beats':'Numëro goditjet',
+ 'Beats':'Goditjet',
+ 'How many drum beats?':'Sa herë ra daullja?',
+ 'Loud and quiet':'Fort dhe butë',
+ 'Loud & quiet':'Fort e butë',
+ 'Listen to the sound':'Dëgjo tingullin',
+ 'Listen to the bells. Then play the same tune.':'Dëgjo kambanat. Pastaj luaj të njëjtën melodi.',
+ '{0} bell':'Kambana {0}',
+ 'Listen':'Dëgjo',
+ 'Listen…':'Dëgjo…',
+ 'Keep going! {0} more.':'Vazhdo! Edhe {0}.',
+ 'Your turn! Play the tune.':'Radha jote! Luaje melodinë.',
+ 'Yes! You played the whole tune.':'Po! E luajte gjithë melodinë.',
+ 'Yes! {0} more.':'Po! Edhe {0}.',
+ 'Not that one. You can press “Hear it again”.':'Jo ajo. Mund të shtypësh “Dëgjoje përsëri”.',
+ 'How many times did the drum play?':'Sa herë ra daullja?',
+ 'Yes! The drum played 1 time.':'Po! Daullja ra 1 herë.',
+ 'Yes! The drum played {0} times.':'Po! Daullja ra {0} herë.',
+ 'Good try. Listen again and count with me.':'Provë e mirë. Dëgjo përsëri dhe numëro me mua.',
+ 'Count only the drum. Do not count the bell.':'Numëro vetëm daullen. Mos e numëro kambanën.',
+ 'Listen and count the drum beats.':'Dëgjo dhe numëro goditjet e daulles.',
+ 'Play the drum':'Bjeri daulles',
+ 'Yes! A whisper fits here.':'Po! Këtu shkon pëshpëritja.',
+ 'Yes! A talking voice fits here.':'Po! Këtu shkon zëri i zakonshëm.',
+ 'Yes! A loud voice is okay here.':'Po! Këtu mund të flasësh me zë të lartë.',
+ 'Think about who is near and what they are doing. Try another.':'Mendo kush është afër dhe çfarë po bën. Provo një tjetër.',
+ 'Which voice fits?':'Cili zë shkon këtu?',
+ 'Was it loud or quiet?':'Ishte i fortë apo i butë?',
+ 'Was it high or low?':'Ishte i hollë apo i trashë?',
+ 'Loud':'I fortë',
+ 'Quiet':'I butë',
+ 'High, like a bird':'I hollë, si zog',
+ 'Low, like a bear':'I trashë, si ari',
+ 'Yes! That was loud.':'Po! Ishte i fortë.',
+ 'Yes! That was quiet.':'Po! Ishte i butë.',
+ 'Yes! That was high.':'Po! Ishte i hollë.',
+ 'Yes! That was low.':'Po! Ishte i trashë.',
+ 'Listen again. Try another.':'Dëgjo përsëri. Provo një tjetër.',
+ 'Press Play and listen.':'Shtyp Luaj dhe dëgjo.',
+ 'In the library, people are reading quietly.':'Në bibliotekë njerëzit po lexojnë në heshtje.',
+ 'Your baby brother is asleep.':'Vëllai yt i vogël po fle.',
+ 'You are at the dinner table with your family.':'Je në tryezën e darkës me familjen.',
+ 'You want to ask your teacher a question.':'Do t’i bësh një pyetje mësueses.',
+ 'You are cheering at a football match.':'Po brohoret në një ndeshje futbolli.',
+ 'Your friend is far away across the playground.':'Shoku yt është larg, në anën tjetër të oborrit.',
+ 'Whisper':'Pëshpëritje',
+ 'Talking voice':'Zë i zakonshëm',
+ 'Loud voice':'Zë i lartë',
+ 'tunes of 2 notes':'melodi me 2 nota',
+ 'tunes of 3 notes':'melodi me 3 nota',
+ 'tunes of 4 notes':'melodi me 4 nota',
+ 'counting only the drum':'numërimi vetëm i daulles',
+ 'counting up to 5':'numërimi deri në 5',
+ 'counting up to 3':'numërimi deri në 3',
+ 'loud or quiet':'fort apo butë',
+ 'high or low':'i hollë apo i trashë',
+ 'choosing a voice for the place':'zgjedhja e zërit për vendin',
+ '<b>Echo bells</b>: listening to a short tune and playing it back in order (auditory memory). The tune grows from 2 to 4 notes.':'<b>Jehona e kambanave</b>: të dëgjosh një melodi të shkurtër dhe ta luash përsëri me radhë (kujtesa dëgjimore). Melodia rritet nga 2 në 4 nota.',
+ '<b>Count the beats</b>: counting drum beats by ear. At level 3 a bell rings in between and only the drum counts.':'<b>Numëro goditjet</b>: të numërosh goditjet e daulles me vesh. Në nivelin 3 ndërmjet tyre bie edhe një kambanë dhe numërohet vetëm daullja.',
+ '<b>Loud and quiet</b>: telling loud from quiet and high from low, then choosing the right voice for a place, like a whisper in the library.':'<b>Fort dhe butë</b>: të dallosh zërin e fortë nga i buti dhe të hollin nga i trashi, pastaj të zgjedhësh zërin e duhur për një vend, si pëshpëritja në bibliotekë.',
  // tricky-item names shown in Progress
  'happy':'i lumtur','sad':'i trishtuar','angry':'i zemëruar','surprised':'i habitur','scared':'i frikësuar','calm':'i qetë',
  'sorting by colour':'renditja sipas ngjyrës','sorting by shape':'renditja sipas formës','washing hands':'larja e duarve','brushing teeth':'larja e dhëmbëve','getting dressed':'veshja','bedtime':'koha e gjumit','going to the park':'shkojmë në park',
@@ -451,7 +525,7 @@ const SQ={
 const SQ_SHAPE={circle:{n:'rrethi',a:'rrethin',i:'rreth',g:'m'},square:{n:'katrori',a:'katrorin',i:'katror',g:'m'},tri:{n:'trekëndëshi',a:'trekëndëshin',i:'trekëndësh',g:'m'},heart:{n:'zemra',a:'zemrën',i:'zemër',g:'f'}};
 const SQ_COL={berry:['','rozë'],blue:['','blu'],yel:['art','verdhë'],leaf:['art','gjelbër']};
 const SQ_FEEL={happy:'i lumtur',sad:'i trishtuar',angry:'i zemëruar',surprised:'i habitur',scared:'i frikësuar',calm:'i qetë'};
-const SQ_NAME={Sam:{n:'Sami',g:'Samit'},Mia:{n:'Mia',g:'Mias'},Leo:{n:'Leo',g:'Leos'},Zoe:{n:'Zoja',g:'Zojës'}};
+const SQ_NAME={Sam:{n:'Arbi',g:'Arbit'},Mia:{n:'Lira',g:'Lirës'},Leo:{n:'Dreni',g:'Drenit'},Zoe:{n:'Era',g:'Erës'}};
 const SQ_THING={ball:['Topi','topin'],apple:['Molla','mollën'],teddy:['Arushi','arushin'],book:['Libri','librin'],kite:['Balona e letrës','balonën e letrës'],drum:['Daullja','daullen'],cup:['Filxhani','filxhanin'],car:['Makina','makinën']};
 const SQ_BODY={
  hungry:{clue:'Më gurgullon barku.',me:'kam uri',you:'ke uri',need:'Ha diçka',needI:'ha diçka'},
@@ -568,6 +642,9 @@ const ICON={
  look:`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="34" cy="50" r="22" fill="#fff" stroke="#24363d" stroke-width="4"/><circle cx="42" cy="50" r="10" fill="#3fa89a"/><circle cx="44" cy="48" r="4" fill="#24363d"/><path d="M62 50 H76" stroke="#24363d" stroke-width="4" stroke-linecap="round" stroke-dasharray="4 6"/><circle cx="86" cy="50" r="9" fill="#d6677c"/></svg>`,
  body:`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="24" r="14" fill="#f6d6b0"/><rect x="32" y="40" width="36" height="44" rx="14" fill="#f08a5d"/><path d="M50 70 C40 63 38 57 41 53 C44 49 48 50 50 54 C52 50 56 49 59 53 C62 57 60 63 50 70Z" fill="#fff"/><path d="M18 60 q-6 -6 0 -12 M82 60 q6 -6 0 -12" stroke="#9db7bd" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`,
  listen:`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 18 C52 10 72 26 70 46 C69 58 60 60 58 70 C56 82 46 88 38 82" stroke="#5b8fd6" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M42 44 C42 34 56 34 56 44 C56 52 48 52 48 60" stroke="#5b8fd6" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M80 30 q8 14 0 28 M88 22 q14 22 0 44" stroke="#e9b937" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`,
+ echo:`<svg viewBox="0 0 100 100" aria-hidden="true">${[['#d6677c',22],['#4f95cf',50],['#e9b937',78]].map(([c,x],i)=>`<g transform="translate(${x} ${i===1?40:56})"><path d="M-12 10 C-12 -8 -7 -14 0 -14 C7 -14 12 -8 12 10Z" fill="${c}"/><rect x="-15" y="9" width="30" height="5" rx="2.5" fill="${c}"/><circle cy="18" r="3.5" fill="${c}"/></g>`).join('')}</svg>`,
+ beats:`<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="20" y="42" width="60" height="36" fill="#c0627e"/><ellipse cx="50" cy="42" rx="30" ry="10" fill="#f3dcc0" stroke="#9a4560" stroke-width="3"/><ellipse cx="50" cy="78" rx="30" ry="10" fill="#9a4560"/><path d="M20 48 L35 72 L50 48 L65 72 L80 48" stroke="#fff" stroke-width="3" fill="none"/><path d="M30 10 L46 36 M72 12 L56 36" stroke="#8a6142" stroke-width="5" stroke-linecap="round"/></svg>`,
+ voice:`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M14 40 H30 L50 22 V78 L30 60 H14Z" fill="#56b3c9"/><path d="M60 40 q8 10 0 20 M70 30 q16 20 0 40 M80 20 q24 30 0 60" stroke="#56b3c9" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`,
  breathe:`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="#cfe6ef"/><circle cx="50" cy="50" r="26" fill="#b3a6ee"/><circle cx="50" cy="50" r="12" fill="#7d6cc4"/></svg>`
 };
 const ACTS=[
@@ -579,6 +656,9 @@ const ACTS=[
  {id:'look',name:'Look and find',g:'Looking',sub:'What is my friend looking at?',color:'#3fa89a'},
  {id:'body',name:'My body',sub:'What does my body need?',color:'#f08a5d'},
  {id:'listen',name:'Listen and do',g:'Listening',sub:'Tap what you hear',color:'#5b8fd6'},
+ {id:'echo',name:'Echo bells',g:'Echo bells',sub:'Listen, then play the tune back',color:'#9b7fd9'},
+ {id:'beats',name:'Count the beats',g:'Beats',sub:'How many drum beats?',color:'#c0627e'},
+ {id:'voice',name:'Loud and quiet',g:'Loud & quiet',sub:'Listen to the sound',color:'#56b3c9'},
  {id:'breathe',name:'Breathing',sub:'Five slow breaths with Pip',color:'#7fbde6'},
  {id:'story',name:'Story time',g:'Stories',sub:'Short stories to watch',color:'#e0796f'}
 ];
@@ -592,7 +672,7 @@ let grew=null;
 const bfly=(x,y,c,d)=>`<g transform="translate(${x} ${y})"><g class="fly" style="animation-delay:${d}s"><g class="wings"><ellipse cx="-7" cy="-2" rx="8" ry="10" fill="${c}"/><ellipse cx="7" cy="-2" rx="8" ry="10" fill="${c}"/><ellipse cx="-5" cy="8" rx="5" ry="6" fill="${c}"/><ellipse cx="5" cy="8" rx="5" ry="6" fill="${c}"/></g><rect x="-1.5" y="-8" width="3" height="18" rx="1.5" fill="#24363d"/></g></g>`;
 function drawGarden(){
   const plots=ACTS.map((a,i)=>{
-    const x=66+i*118.7,y=360,n=Math.min(S.stars[a.id]||0,5);
+    const back=i<7,x=back?100+i*167:183+(i-7)*167,y=back?322:410,n=Math.min(S.stars[a.id]||0,5);
     let g=`<g class="plot" data-p="${a.id}" data-n="${n}"><ellipse cx="${x}" cy="${y+6}" rx="56" ry="18" fill="var(--soil)"/><ellipse cx="${x}" cy="${y}" rx="52" ry="12" fill="#000" opacity=".08"/>`;
     if(!n)g+=sprout(x,y);
     const xs=[0,-30,30,-15,16];
@@ -600,12 +680,12 @@ function drawGarden(){
     g+=`<g transform="translate(${x} ${y+30})"><rect x="-56" y="-14" width="112" height="30" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><text text-anchor="middle" y="7" font-size="16" font-family="Atkinson Hyperlegible,sans-serif" font-weight="700" fill="var(--ink)">${tr(a.g||a.name)}</text></g></g>`;
     return g}).join('');
   $('garden').innerHTML=`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient></defs>
-  <rect width="1200" height="420" fill="url(#sk)"/>
+  <rect width="1200" height="470" fill="url(#sk)"/>
   <circle cx="1060" cy="80" r="54" fill="var(--sun)"/><circle cx="1060" cy="80" r="72" fill="var(--sun)" opacity=".25"/>
   <g fill="#fff" opacity=".7"><g class="drift"><ellipse cx="220" cy="80" rx="70" ry="22"/><ellipse cx="260" cy="66" rx="44" ry="24"/></g><g class="drift" style="animation-delay:-9s"><ellipse cx="640" cy="110" rx="60" ry="18"/><ellipse cx="670" cy="98" rx="34" ry="18"/></g></g>
-  <path d="M0 250 C200 190 380 200 560 240 C760 285 960 200 1200 230 V420 H0Z" fill="var(--hill)" opacity=".7"/>
-  <path d="M0 300 C220 260 420 270 640 300 C860 330 1020 280 1200 290 V420 H0Z" fill="var(--hill2)"/>
-  <path d="M0 330 C300 318 900 318 1200 330 V420 H0Z" fill="var(--hill)"/>
+  <path d="M0 250 C200 190 380 200 560 240 C760 285 960 200 1200 230 V470 H0Z" fill="var(--hill)" opacity=".7"/>
+  <path d="M0 300 C220 260 420 270 640 300 C860 330 1020 280 1200 290 V470 H0Z" fill="var(--hill2)"/>
+  <path d="M0 330 C300 318 900 318 1200 330 V470 H0Z" fill="var(--hill)"/><path d="M0 380 C300 370 900 370 1200 380 V470 H0Z" fill="var(--hill2)" opacity=".55"/>
   ${plots}
   <g transform="translate(600 175) scale(.7)"><g class="bob">${pip('happy',100).replace(/<svg[^>]*>|<\/svg>/g,'')}</g></g>
   ${bfly(180,200,'#f08a5d',0)}${bfly(760,150,'#b3a6ee',-12)}`;
@@ -647,7 +727,7 @@ function drawProg(){
     return `<div class="prow" data-prog="${a.id}"><b>${tr('{0}, level {1}',tr(a.name),lv(a.id))}</b><div class="track" role="img" aria-label="${a.id==='breathe'?plural(s.plays,'{0} breathing session','{0} breathing sessions'):tr('{0}% right first time',pct)}"><i style="width:${a.id==='breathe'?Math.min(100,s.plays*20):pct}%"></i></div>${right}</div>`}).join('');
   $('checks').innerHTML=S.checkins.length?`<ul>${S.checkins.slice(0,6).map(c=>`<li>${esc(when(c.t))}: ${esc(tr((CHECK.find(x=>x.f===c.f)||{label:c.f}).label))}</li>`).join('')}</ul>`:`<p class="empty">${tr('No check-ins yet. They appear here when the child picks a feeling on the home screen.')}</p>`;
 }
-function home(){document.body.classList.remove('playing');clearTimeout(vt);cur=null;QG.target=null;try{speechSynthesis.cancel()}catch(e){}clearTimeout(bt);drawGarden();drawActs();drawProg();scrollTo(0,0)}
+function home(){document.body.classList.remove('playing');clearTimeout(vt);clearTimeout(sgT);cur=null;QG.target=null;try{speechSynthesis.cancel()}catch(e){}clearTimeout(bt);drawGarden();drawActs();drawProg();scrollTo(0,0)}
 
 /* ---------- play engine ---------- */
 function dots(){$('count').textContent=tr('{0} of {1} done',round,cur.total);$('dots').innerHTML=Array.from({length:cur.total},(_,i)=>`<i class="${i<round?'on':i===round?'now':''}"></i>`).join('')}
@@ -834,6 +914,63 @@ const R={
       else{chime(true);miss=0;QG.target=tb(seq[done]);setHelp(tr('Yes! Now tap {0}.',na(seq[done])),'proud')}}
     else if(seq.indexOf(x)>done)soft(b,tr('That one comes second. ')+tr(flip?'“Before” means do the other one first.':'Which one comes first?'),true)
     else soft(b,tr('You tapped {0}. Listen again: {1}',na(x),text))});
+ },
+
+ echo(){
+  const L=cur.level,bells=BELLS.slice(0,L===1?3:4),len=L+1;
+  const tune=[];while(tune.length<len){const i=Math.random()*bells.length|0;if(!(L===1&&tune.at(-1)===i))tune.push(i)}
+  cur.key=`tunes of ${len} notes`;let pos=0,ready=false;
+  $('stage').innerHTML=helper(tr('Listen to the bells. Then play the same tune.'))+`<div class="bells">${bells.map((b,i)=>`<button class="opt bellb" data-i="${i}" aria-label="${tr('{0} bell',sq()?colName(b.c):cap(colName(b.c)))}" disabled>${bellSvg(b.c)}</button>`).join('')}</div><button class="pill main" id="listen">${tr('Listen')}</button>`;
+  const bs=[...document.querySelectorAll('#stage .bellb')],lb=$('listen');
+  const ring=(i)=>{note(bells[i].f);const e=bs[i];e.classList.remove('ring');void e.offsetWidth;e.classList.add('ring');setTimeout(()=>e.classList.remove('ring'),450)};
+  const playTune=()=>{ready=false;QG.target=null;lb.disabled=true;bs.forEach(b=>b.disabled=true);setHelp(tr('Listen…'));
+    sequence(tune.map(i=>()=>ring(i)),L===3?600:750,()=>{ready=true;lb.disabled=false;lb.textContent=tr('Hear it again');bs.forEach(b=>b.disabled=false);
+      QG.target=bs[tune[pos]];setHelp(pos?tr('Keep going! {0} more.',len-pos):tr('Your turn! Play the tune.'))})};
+  lb.onclick=playTune;QG.target=lb;say(tr('Listen to the bells. Then play the same tune.'));
+  bs.forEach(b=>b.onclick=()=>{if(!ready)return;const i=+b.dataset.i;ring(i);
+    if(i===tune[pos]){b.classList.remove('hint');pos++;miss=0;
+      if(pos===len){ready=false;bs.forEach(x=>x.disabled=true);lb.disabled=true;good(tr('Yes! You played the whole tune.'))}
+      else{QG.target=bs[tune[pos]];setHelp(tr('Yes! {0} more.',len-pos),'proud')}}
+    else soft(b,tr('Not that one. You can press “Hear it again”.'),true)});
+ },
+ beats(){
+  const L=cur.level,n=L===1?1+(Math.random()*3|0):L===2?2+(Math.random()*4|0):2+(Math.random()*3|0),m=L===3?1+(Math.random()*2|0):0;
+  const ev=L===3?shuffle([...Array(n).fill('d'),...Array(m).fill('b')]):Array(n).fill('d');
+  if(L===3&&ev[0]==='b'){const k=ev.indexOf('d');[ev[0],ev[k]]=[ev[k],ev[0]]}
+  cur.key=L===3?'counting only the drum':L===2?'counting up to 5':'counting up to 3';
+  let ch=L===1?[1,2,3]:L===2?[n-1,n,n+1,n+2].map(x=>x<1?x+4:x):[n,n+m,...shuffle([1,2,3,4,5,6].filter(x=>x!==n&&x!==n+m)).slice(0,2)];
+  ch=[...new Set(ch)].sort((a,b)=>a-b);
+  const q=tr(L===3?'How many times did the drum play?':'How many drum beats?');
+  const o=opts(ch.map(x=>({label:String(x),say:String(x),v:x})),x=>x.v===n,()=>good(tr(n===1?'Yes! The drum played 1 time.':'Yes! The drum played {0} times.',n)),tr('Good try. Listen again and count with me.'));
+  $('stage').innerHTML=helper(tr(L===3?'Count only the drum. Do not count the bell.':'Listen and count the drum beats.'))+
+    `<div class="drums"><div class="drum" id="drum">${drumSvg}</div>${L===3?`<div class="drum" id="bellv">${bellSvg('yel')}</div>`:''}</div>${L===1?'<div class="tally" id="tally" aria-hidden="true"></div>':''}<button class="pill main" id="listen">${tr('Play the drum')}</button><p class="q">${q}</p>`+o.html;
+  o.bind();const tgt=QG.target,bs=[...document.querySelectorAll('#stage .opts .opt')],lb=$('listen');let heard=false;
+  bs.forEach(b=>b.disabled=true);QG.target=lb;
+  const hit=id=>{const e=$(id);if(!e)return;e.classList.remove('hit');void e.offsetWidth;e.classList.add('hit');setTimeout(()=>e.classList.remove('hit'),380)};
+  lb.onclick=()=>{lb.disabled=true;if($('tally'))$('tally').innerHTML='';
+    sequence(ev.map(e=>()=>{if(e==='d'){drumHit();hit('drum');if($('tally'))$('tally').insertAdjacentHTML('beforeend','<i></i>')}else{bellHit();hit('bellv')}}),L===2?560:760,()=>{
+      lb.disabled=false;lb.textContent=tr('Hear it again');if(!heard){heard=true;bs.forEach(b=>b.disabled=false);QG.target=tgt}setHelp(q)})};
+  say(tr(L===3?'Count only the drum. Do not count the bell.':'Listen and count the drum beats.'));
+ },
+ voice(){
+  const L=cur.level;
+  if(L===3){const p=deal(PLACES);cur.key='choosing a voice for the place';
+    const o=opts(Object.keys(VOICES).map(k=>({label:vIcon(k==='talk'?'talk':k)+tr(VOICES[k]),say:tr(VOICES[k]),v:k})),x=>x.v===p.v,
+      ()=>good(tr({whisper:'Yes! A whisper fits here.',talk:'Yes! A talking voice fits here.',loud:'Yes! A loud voice is okay here.'}[p.v])),tr('Think about who is near and what they are doing. Try another.'));
+    const q=tr('Which voice fits?');
+    $('stage').innerHTML=helper(tr(p.q),'think')+`<p class="q">${q}</p>`+o.html;o.bind();say(tr(p.q)+' '+q);return}
+  const kind=L===1?pick(['loud','quiet']):pick(['high','low']);cur.key=L===1?'loud or quiet':'high or low';
+  const ch=L===1?[['loud','Loud','loudS'],['quiet','Quiet','quietS']]:[['high','High, like a bird','high'],['low','Low, like a bear','low']];
+  const q=tr(L===1?'Was it loud or quiet?':'Was it high or low?');
+  const o=opts(ch.map(([v,t,ic])=>({label:vIcon(ic)+tr(t),say:tr(t),v})),x=>x.v===kind,()=>good(tr({loud:'Yes! That was loud.',quiet:'Yes! That was quiet.',high:'Yes! That was high.',low:'Yes! That was low.'}[kind])),tr('Listen again. Try another.'));
+  $('stage').innerHTML=helper(tr('Press Play and listen.'))+`<div class="speaker" id="spk">${speakerSvg}</div><button class="pill main" id="listen">${tr('Play')}</button><p class="q">${q}</p>`+o.html;
+  o.bind();const tgt=QG.target,bs=[...document.querySelectorAll('#stage .opts .opt')],lb=$('listen');let heard=false;
+  bs.forEach(b=>b.disabled=true);QG.target=lb;
+  const tune=kind==='high'?[1047,1319,1175]:kind==='low'?[131,147,165]:[523,659,587],vol=kind==='loud'?.3:kind==='quiet'?.025:.14;
+  lb.onclick=()=>{lb.disabled=true;$('spk').classList.add('on');
+    sequence(tune.map(f=>()=>note(f,.6,vol,kind==='low'?'triangle':'sine')),500,()=>{$('spk').classList.remove('on');lb.disabled=false;lb.textContent=tr('Hear it again');
+      if(!heard){heard=true;bs.forEach(b=>b.disabled=false);QG.target=tgt}setHelp(q)})};
+  say(tr('Press Play and listen.'));
  },
  story(){storyPicker()},
  breathe(){
@@ -1143,6 +1280,38 @@ function bodyScene(c){const X=200,G=215,sc=.92,Y=v=>G+v*sc;
   }[c.fx]||'';
   return `<svg class="gscene" viewBox="0 0 400 240" role="img" aria-label="${esc(c.clue)}">${BG.room('#f4f0f8')}${person(X,G,{...SAM,mood:c.mood||'calm',s:sc,cls:c.fx==='cold'?'st-shiver':'',arms:c.fx==='noise'?'ears':'down'})}${fx}</svg>`;
 }
+
+/* ---------- sound games: built-in soft sounds, no audio files ---------- */
+// These games play their own sounds even when "Soft sounds" is off; the Sound level setting still applies.
+// Every sound is paired with something to see, and nothing plays until the child presses a button.
+let sgT=null;
+function actx(){if(QG.fast)return null;try{ac=ac||new AudioContext();ac.resume?.();return ac}catch(e){return null}}
+const lvlVol=v=>v*(S.vol==='normal'?1:.6);
+function note(f,len=.55,vol=.12,type='sine'){const a=actx();if(a)tone(f,0,len,lvlVol(vol),type)}
+function drumHit(){const a=actx();if(!a)return;const t=a.currentTime,o=a.createOscillator(),g=a.createGain();
+  o.frequency.setValueAtTime(170,t);o.frequency.exponentialRampToValueAtTime(55,t+.28);g.gain.setValueAtTime(lvlVol(.4),t);g.gain.exponentialRampToValueAtTime(.001,t+.4);
+  o.connect(g).connect(a.destination);o.start(t);o.stop(t+.45)}
+function bellHit(){note(1319,.7,.05,'triangle');note(2637,.4,.012)}
+// runs steps one after another, then done(); leaving the game stops it
+function sequence(steps,gap,done){clearTimeout(sgT);const c=cur;let i=0;
+  const go=()=>{if(cur!==c)return;if(i<steps.length){steps[i++]();sgT=setTimeout(go,D(gap))}else done()};go()}
+const BELLS=[{c:'berry',f:523},{c:'blue',f:659},{c:'yel',f:784},{c:'leaf',f:988}];
+const bellSvg=c=>`<svg viewBox="-30 -34 60 64" aria-hidden="true"><path d="M-20 14 C-20 -14 -12 -24 0 -24 C12 -24 20 -14 20 14Z" fill="${COLORS[c].hex}"/><rect x="-25" y="12" width="50" height="7" rx="3.5" fill="${COLORS[c].hex}"/><circle cy="24" r="5" fill="${COLORS[c].hex}"/><ellipse cx="-7" cy="-10" rx="4" ry="8" fill="#fff" opacity=".35"/></svg>`;
+const drumSvg=`<svg viewBox="-50 -46 100 92" aria-hidden="true"><rect x="-38" y="-14" width="76" height="44" fill="#c0627e"/><ellipse cy="-14" rx="38" ry="12" fill="#f3dcc0" stroke="#9a4560" stroke-width="3"/><ellipse cy="30" rx="38" ry="12" fill="#9a4560"/><path d="M-38 -8 L-19 24 L0 -8 L19 24 L38 -8" stroke="#fff" stroke-width="3" fill="none"/></svg>`;
+const speakerSvg=`<svg viewBox="0 0 120 100" aria-hidden="true"><path d="M10 38 H30 L56 14 V86 L30 62 H10Z" fill="#56b3c9"/><g class="waves"><path d="M70 38 q10 12 0 24 M82 28 q18 22 0 44 M94 18 q26 32 0 64" stroke="#56b3c9" stroke-width="6" fill="none" stroke-linecap="round"/></g></svg>`;
+const VOICE_IC={whisper:`<path d="M-20 -6 Q-20 -18 -8 -18 H8 Q20 -18 20 -6 V2 Q20 14 8 14 H-2 L-12 22 V14 Q-20 12 -20 2Z" fill="#cfe6ef"/><path d="M-6 -2 H8" stroke="#56b3c9" stroke-width="3" stroke-linecap="round"/>`,
+ talk:`<path d="M-20 -6 Q-20 -18 -8 -18 H8 Q20 -18 20 -6 V2 Q20 14 8 14 H-2 L-12 22 V14 Q-20 12 -20 2Z" fill="#9fd3e0"/><path d="M-10 -6 H10 M-10 2 H6" stroke="#2f7f93" stroke-width="3" stroke-linecap="round"/>`,
+ loud:`<path d="M-22 -8 Q-22 -22 -8 -22 H8 Q22 -22 22 -8 V4 Q22 18 8 18 H-2 L-14 26 V18 Q-22 16 -22 4Z" fill="#56b3c9"/><path d="M-12 -10 H12 M-12 -2 H12 M-12 6 H6" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path d="M24 -16 l6 -6 M26 -4 h8" stroke="#56b3c9" stroke-width="3" stroke-linecap="round"/>`,
+ loudS:`<path d="M-22 -8 H-10 L4 -20 V20 L-10 8 H-22Z" fill="#56b3c9"/><path d="M10 -8 q6 8 0 16 M16 -14 q12 14 0 28 M22 -20 q18 20 0 40" stroke="#56b3c9" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,
+ quietS:`<path d="M-22 -8 H-10 L4 -20 V20 L-10 8 H-22Z" fill="#9fd3e0"/><path d="M10 -5 q4 5 0 10" stroke="#9fd3e0" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+ high:`<path d="M-14 6 Q-14 -10 0 -10 Q10 -10 12 -2 L22 -2 L14 4 Q12 14 0 14 Q-14 14 -14 6Z" fill="#e9b937"/><circle cx="4" cy="-4" r="2" fill="#24363d"/><path d="M-6 2 q6 -8 12 0" stroke="#c99a1f" stroke-width="2" fill="none"/><path d="M-18 -18 l6 6 M-10 -22 v8" stroke="#e9b937" stroke-width="2.5" stroke-linecap="round"/>`,
+ low:`<circle cx="-14" cy="-14" r="7" fill="#8a6142"/><circle cx="14" cy="-14" r="7" fill="#8a6142"/><circle r="18" fill="#a9845f"/><ellipse cy="6" rx="9" ry="7" fill="#f3dcc0"/><circle cx="-7" cy="-4" r="2.4" fill="#24363d"/><circle cx="7" cy="-4" r="2.4" fill="#24363d"/><circle cy="3" r="2.6" fill="#24363d"/>`};
+const vIcon=k=>`<svg class="mini" viewBox="-26 -26 52 52" aria-hidden="true">${VOICE_IC[k]}</svg>`;
+const PLACES=[
+ {q:'In the library, people are reading quietly.',v:'whisper'},{q:'Your baby brother is asleep.',v:'whisper'},
+ {q:'You are at the dinner table with your family.',v:'talk'},{q:'You want to ask your teacher a question.',v:'talk'},
+ {q:'You are cheering at a football match.',v:'loud'},{q:'Your friend is far away across the playground.',v:'loud'}];
+const VOICES={whisper:'Whisper',talk:'Talking voice',loud:'Loud voice'};
 /* ---------- Listen and do: following spoken instructions ---------- */
 function sayNow(t){$('live').textContent=t;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.8;u.pitch=1.1;voiceFor(u);speechSynthesis.speak(u)}catch(e){}}
 const scene=(st,i,cls='')=>`<svg class="${cls}" viewBox="0 0 400 240" ${cls==='thumb'?'aria-hidden="true"':`role="img" aria-label="${esc(tr(st.scenes[i][0]))}"`}>${st.scenes[i][1]()}</svg>`;
